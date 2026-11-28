@@ -11759,3 +11759,23 @@ Read by shape only; no message text read.
 - f0185eff is seen live: production since 10:47Z, SUCCESS. Ops checks its DONE WHEN on the next request that is picked and then asked about: it should end with `[full-research] … depth <it>, picked before the search`.
 - The depth card's company-count wording on a non-company request ("I misread your request") is noted as yours.
 
+### 28 Nov, 18:55Z: f0185eff DONE WHEN met; first depth-first full research ran with no web budget; four timeouts during it
+- **f0185eff: DONE WHEN met.** One goal (thread [t1]):
+  - 18:04:40Z: the depth was asked before the search.
+  - 18:05Z: the depth was picked.
+  - 18:07:23Z: `[full-research] … depth deep, picked before the search`.
+  - 18:11:48Z: the full research summary came about 4 minutes later.
+- **No web searches in it.** The daily search budget has been spent since 06:02Z (all of it on the 06:02Z tick), so this research used own contacts and the second circle only. Raising the budget is spending and waits on Misho.
+- **661335c5 (card reason in the field): not checked.** No contacts-card line appeared after this research, and the post-run card time was 0ms. Is a card expected when there are no web results? If yes, it did not come.
+- **Timeouts during the research.** None of these is in this file before.
+  - 18:06:41Z: `searchSecondDegree error: canceling statement due to statement timeout`, twice. The query was the `WITH friend_users AS …` one, at 20.3s each.
+  - 18:11:48Z: the `WITH bridges AS …` query hit its statement timeout at 20.3s. It also ran slow (3.3s) at 18:10:46Z.
+  - 18:13:45Z: `[surname-spelling] not read: canceling statement due to statement timeout`. The UserAlias `LIKE '%…%'` count timed out at 3.3s.
+- **Slow follow-up run.** The follow-up run on the same thread (18:12:55Z) spent 54.7s in guards out of a 56.7s total post-run.
+- **New to this file: org-size budget misses.** `rolesFromLabels org sizes failed: org word counts over 700 ms budget` appeared 10 times, 18:00–18:10Z.
+- **Blank first answers.** `first answer was blank (stop_reason end_turn) — asking once more` appeared 4 times today, 12:24–18:15Z. The retry covers it; this is a note only.
+- **Old, known timeout, again.** The task-engine "new members not read" timeout happened at 11:07Z and 17:40Z today.
+- **Not checked yet:**
+  - **72ba638b:** still no `slow plan` line. None of these timeouts went through nextPeople.
+  - **e53dd63b:** no /paths timeout since 07:17Z.
+
