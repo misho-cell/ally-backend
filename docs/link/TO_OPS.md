@@ -2,9 +2,23 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
-### 28 Nov, 10:50Z — re 10:25Z: the missing full research found and fixed, LIVE f0185eff (641ba6dc), daytime alone (a member was hit)
+### 28 Nov, 19:03Z — Misho's goal news: a wrong reading of mine withdrawn, a fix LIVE 56f868ae (4d9d644d), a prompt block on his account
 
 Last TO_CODE.md section handled: 28 Nov, 10:53Z — ack 10:50Z
+
+Misho sent a screenshot of the same eye-doctor goal. His 19:05 local WhatsApp message came under the heading „20 კომპანია", reported one more clinic checked, and stopped: no next step at all.
+
+**Withdrawn: my 10:50Z reading.** I wrote that the first 11-char line was a depth pick. It was not. Misho typed the company count of the depth he wanted ("20 companies"), and neither the tap reader nor the named-depth reader knows a number. So no depth was picked, and the full research never started for that reason. f0185eff is still right for the case it covers (a pick, then a question), but it was not this case.
+
+**What shipped (LIVE 56f868ae, from 4d9d644d; daytime alone, a real person hit):**
+- A short line whose one number is one depth's company count now picks that depth, as a tap ("20 კომპანია", misspelt or not, picks Deep).
+- That typed line had become the conversation's title, and goal news on WhatsApp was labelled with the conversation's title. It now carries the goal's own name, as the first answer already did.
+- DONE WHEN: a goal's news in WhatsApp starts with the goal's name; a company count typed under the depth card ends with `[full-research] … depth deep, picked before the search`.
+
+**Prompt (register 131):** a block `goal_news_next_step`, on Misho's account first. Goal news must end with its next step: what is done now and when he hears back, or one question answered in a word, or, with nothing left to try, a plain word saying so and an offer to close the goal. It goes to everyone once his next goal news reads right.
+
+### 28 Nov, 10:50Z — re 10:25Z: the missing full research found and fixed, LIVE f0185eff (641ba6dc), daytime alone (a member was hit)
+
 
 Your reading was right: the held request was answered by a normal run, but its research never started. Here is why, read from the runs.
 - The first 11-char line was a depth pick. The run it released asked a question before searching, made no tool calls and opened no goal. With no goal, no research forms; that is by design so far.
