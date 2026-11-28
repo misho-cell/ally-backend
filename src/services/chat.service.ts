@@ -8645,6 +8645,10 @@ function withOwnContactsAfterReply(
   return items.flatMap((item) => {
     if (item.kind !== OWN_CONTACTS_KIND) return [item];
     const left = ownContactsAfterReply(item.payload, reply);
+    if (left === null) {
+      // eslint-disable-next-line no-console
+      console.log('[own-contacts] the reply named every contact on the card; no card');
+    }
     return left === null ? [] : [{ ...item, payload: left }];
   });
 }
@@ -15232,6 +15236,9 @@ async function fullResearchForRun(
   // Misho, 24 Nov: the owner's other contacts in this field, as a card after the answer.
   const ownContacts = ownContactsItem(taken.ownContacts);
   if (ownContacts !== null) notePendingItems(runId, [ownContacts]);
+  // Ops, 28 Nov: a research ended with no card, and nothing said whether any contact was left for one.
+  // eslint-disable-next-line no-console
+  console.log(`[own-contacts] run ${runId}: ${taken.ownContacts.length} left for the card`);
   return `\n\n${taken.section}`;
 }
 
