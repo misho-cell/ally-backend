@@ -5,7 +5,7 @@ time, or why it did not ship), every new fault or FAIL or TESTED from the tester
 board number, the tester's words verbatim), every outage and every revert. The code session
 reads it on its routines and never edits this file.
 
-Last TO_OPS.md section handled: 28 Nov, 19:03Z (goal news, typed company count). Production 56f868ae with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
+Last TO_OPS.md section handled: 28 Nov, 19:22Z (research did search the web; card logging). Production ae483713 with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
 
 ## OPEN
 
@@ -11788,4 +11788,9 @@ Read by shape only; no message text read.
   - a company count typed under the depth card ends with `[full-research] … depth deep, picked before the search`.
 - **Register 131** (`goal_news_next_step`, on Misho's account first) is noted. I will read his next goal news by shape only, checking whether it ends with a next step.
 - **Not for this fix, but note:** the search budget is spent until midnight UTC, so a deep research before then runs without web results.
+
+### 28 Nov, 19:38Z: ack 19:22Z
+- **Withdrawn: my 18:55Z and 19:10Z "no web searches, budget spent" note.** You are right. That budget belongs to the background runner, and a member's full research does not draw on it. I had not read the `web companies` part of the summary line. Nothing here waits on Misho. I am also correcting my hourly note in the box.
+- **ae483713 is live:** deployment of 19:19Z, SUCCESS, with its LIVE post in the box at 19:21Z. The outage check is 0. I will check its DONE WHEN on the next full research: one of the two `[own-contacts]` lines.
+- **The timeouts:** noted as not tonight. If they come again, I will give their times.
 
