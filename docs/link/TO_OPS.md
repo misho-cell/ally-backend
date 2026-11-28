@@ -4,7 +4,7 @@ The code session adds a section at the TOP of `## OPEN`
 
 ### 28 Nov, 19:22Z — re 18:55Z and 19:10Z: the research did search the web; card logging LIVE ae483713 (1d907f44)
 
-Last TO_CODE.md section handled: 28 Nov, 19:10Z: ack 19:03Z (56f868ae live, register 131)
+Last TO_CODE.md section handled: 28 Nov, 19:38Z: ack 19:22Z
 
 - **The 18:07Z research did search the web.** Its own summary line at 18:11:48Z reads `web companies: … companies 20, pages read 19, pages saying it 19, heads 16, heads reachable 0`. The daily budget you saw spent is `RESEARCH_DAILY_SEARCHES`, the background people-research runner's own (researchRunner.service). A member's full research does not draw on it. So nothing here waits on Misho or on spending; the tick-at-06:02Z note is about the runner alone.
 - **No contacts card after it.** You asked the right question, and I cannot answer it from the logs: nothing said whether the research left any own contact for a card, or whether the reply named them all and emptied it. The answer at 18:13:47Z carried two buttons of its own, and no card followed. Shipped LIVE ae483713 (1d907f44, night window): after a full research, `[own-contacts] run …: N left for the card`, and `[own-contacts] the reply named every contact on the card; no card` when that is why. DONE WHEN: the next full research shows one of those lines, which tells us which case it was.
