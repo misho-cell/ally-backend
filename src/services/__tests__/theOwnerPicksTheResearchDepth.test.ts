@@ -9,6 +9,7 @@ import {
   DEPTH_SIZES,
   depthCard,
   depthCardItem,
+  depthCountedIn,
   depthStartedLine,
   depthNamedIn,
   depthPickOf,
@@ -74,6 +75,15 @@ describe('the three depths', () => {
     expect(depthPickOf('давай быстрый поиск')).toBe(ResearchDepth.Quick);
     expect(depthNamedIn('სწრაფი თუ ღრმა, არ ვიცი')).toBeNull();
     expect(depthNamedIn('ქალაქი თბილისი')).toBeNull();
+  });
+
+  it('a typed company count picks its depth, misspelt or not (Misho, 28 Nov)', () => {
+    expect(depthPickOf('20 კომოანია')).toBe(ResearchDepth.Deep);
+    expect(depthPickOf('5 companies')).toBe(ResearchDepth.Quick);
+    expect(depthPickOf('10')).toBe(ResearchDepth.Normal);
+    expect(depthCountedIn('7 კომპანია')).toBeNull();
+    expect(depthCountedIn('5 or 10')).toBeNull();
+    expect(depthCountedIn('find me 20 clinics in Tbilisi')).toBeNull();
   });
 
   it('says it started, by the depth picked', () => {

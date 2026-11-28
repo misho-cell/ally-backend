@@ -672,7 +672,8 @@ export async function wakeTask(
           Number(ownerId),
           thread.id,
           scrubText(result.reply).trim(),
-          thread.title ?? null,
+          // Misho, 28 Nov: the goal's name, not the conversation's („20 კომპანია" on top).
+          task.title,
         );
       }
       return 'woken';
