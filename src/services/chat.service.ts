@@ -790,6 +790,7 @@ import {
 import {
   depthCard,
   depthCardItem,
+  depthCountedIn,
   depthStartedLine,
   depthNamedIn,
   depthPickOf,
@@ -16251,7 +16252,8 @@ async function answerDepthTap(
   runId: string,
   intent: RunIntent | undefined,
 ): Promise<ChatResult | null> {
-  const tapped = depthTapOf(userMessage);
+  // A typed company count („20 კომპანია") is a tap too: it carries no words of its own.
+  const tapped = depthTapOf(userMessage) ?? depthCountedIn(userMessage);
   const depth = tapped ?? depthNamedIn(userMessage);
   if (depth === null) return null;
   // A pick in words travels with the research: „…give me the results first".

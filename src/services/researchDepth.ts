@@ -183,7 +183,23 @@ export function depthNamedIn(message: string): ResearchDepth | null {
 
 /** Pure: the owner's pick — a tap, or a line that names one depth. */
 export function depthPickOf(message: string): ResearchDepth | null {
-  return depthTapOf(message) ?? depthNamedIn(message);
+  return depthTapOf(message) ?? depthNamedIn(message) ?? depthCountedIn(message);
+}
+
+const NUMBER_RE = /\d+/gu;
+
+/**
+ * Misho, 28 Nov: under the card he typed the company count of the depth he
+ * wanted („20 კომპანია"), not its name, and it was read as a new line. Pure:
+ * a short line whose one number is the company count of one depth picks it.
+ */
+export function depthCountedIn(message: string): ResearchDepth | null {
+  const words = message.trim().split(/\s+/u);
+  if (words.length > MAX_TYPED_PICK_WORDS) return null;
+  const numbers = message.match(NUMBER_RE) ?? [];
+  if (numbers.length !== 1) return null;
+  const count = Number(numbers[0]);
+  return ORDER.find((depth) => DEPTH_SIZES[depth].companies === count) ?? null;
 }
 
 /** The server's line once the owner has picked. */
