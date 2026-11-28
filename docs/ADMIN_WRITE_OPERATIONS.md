@@ -6926,3 +6926,8 @@ A member of a professional network in Georgia asked the question below. A questi
 - **What:** a new prompt block `goal_news_next_step` (model claude, mode task_step, sort 99): the last sentence of goal news is its next step, either what is done now and when he hears back, or one question answered in a word; with nothing left to try, it says so and offers to close the goal.
 - **Who:** first only Misho's own account (`enabled_for_user_ids`, one id, not written here). It goes to everyone after his next goal news is read.
 - **UNDO:** `PUT /admin/prompt-blocks/goal_news_next_step {"enabled":false}`.
+
+## 132 · MISHO'S EYE-DOCTOR GOAL WOKEN BY HAND (Misho, his chat, 28 Nov ~19:30Z: „შეგიძლია ჩემს ამ მიმოწერაში … გააგრძელებინო პროცესი და ვნახოთ როგორ წავა")
+- **What:** `POST /admin/tasks/<his goal>/wake` once (the goal id is not written here). The goal runs one turn now instead of at its next wake tomorrow, with register 131's block on his account, so its news should end with a next step.
+- **Who:** Misho's own goal only.
+- **UNDO:** none is possible for what the turn says or sends. A message it sends to a helper can be withdrawn with the ask tools; the goal can be stopped with `POST /admin/goals/:id/close`.
