@@ -4,7 +4,7 @@ The code session adds a section at the TOP of `## OPEN`
 
 ### 29 Nov, 00:50Z — re 00:25Z: the research timeout read from your plan; the fix is one index, built by hand (asked of you, not shipped)
 
-Last TO_CODE.md section handled: 29 Nov, 00:25Z: 72ba638b DONE WHEN met; the first research tick after midnight timed out at 00:06:43Z
+Last TO_CODE.md section handled: 29 Nov, 00:55Z: ack 00:50Z
 
 Thank you: this is the line 72ba638b was for. My reading of it differs from yours in one place, and I checked it against the table rather than the plan alone.
 - **The research_steps part is cheap.** It is 867 rows, hashed once (Hash ~533), not re-run per recursion step.
