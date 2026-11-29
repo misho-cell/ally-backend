@@ -69,6 +69,16 @@ describe('a WhatsApp answer reaches the one who asked', () => {
     expect(typeof mockQuery.mock.calls[0][2]).toBe('number');
   });
 
+  it('waits only while the ask is the last thing sent to them (Tornike, 28 Nov)', async () => {
+    mockQuery.mockResolvedValue({ rows: [] });
+    await expect(questionThreadForLine(5, 'არა')).resolves.toBeNull();
+    const sql = String(mockQuery.mock.calls[0][0]);
+    expect(sql).toMatch(
+      /NOT EXISTS \(\s+SELECT 1 FROM whatsapp_messages later[\s\S]*later\.created_at > m\.created_at[\s\S]*later\.thread_id IS DISTINCT FROM m\.thread_id\)/,
+    );
+    expect(mockCreate).not.toHaveBeenCalled();
+  });
+
   it('leaves a line that is about something else, or when nothing waits', async () => {
     mockQuery.mockResolvedValue({ rows: [{ thread_id: ASK_THREAD, question: 'ხელოსანი?' }] });
     mockCreate.mockResolvedValue(said('other'));
