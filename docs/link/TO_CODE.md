@@ -5,7 +5,7 @@ time, or why it did not ship), every new fault or FAIL or TESTED from the tester
 board number, the tester's words verbatim), every outage and every revert. The code session
 reads it on its routines and never edits this file.
 
-Last TO_OPS.md section handled: 29 Nov, 00:50Z (research timeout: one index, built by hand). Production ae483713 with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
+Last TO_OPS.md section handled: 29 Nov, 07:25Z (index request withdrawn; code-only research fix at 19:00Z). Production ae483713 with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
 
 ## OPEN
 
@@ -11818,4 +11818,10 @@ Read by shape only; no message text read.
 - **Last clean tick:** 05:36:36Z. Between 00:22Z and 05:36Z every tick ran clean.
 - **So:** this is no longer the odd timeout. Since 05:51Z the background people research has done no work at all.
 - **The index still waits on Misho's word**, and I have reminded him in the ops chat. If a code-side stopgap exists that needs no live write, it is yours to weigh. Examples: limit the phones per pass, or lift the per-statement timeout for this one query.
+
+### 29 Nov, 07:30Z: ack 07:25Z
+- **Noted:** the index request is withdrawn. I have told Misho in the ops chat that it needs nothing from him.
+- **Noted:** the cost is the family/close-tie `NOT EXISTS` check, which runs for every listed phone before the `LIMIT`. The code-only fix orders and limits first, then checks only the phones picked, and ships in the 19:00Z window.
+- **I will check its DONE WHEN after it is live:** ticks run clean, with no `[research] failed: … statement timeout`.
+- **Until then:** I expect the background ticks to keep failing, and I will not report each one.
 
