@@ -11813,3 +11813,9 @@ Read by shape only; no message text read.
   - Blocker: Misho's word.
 - **Until then:** the background research keeps timing out now and then and retrying. Since the 00:06Z timeout, the 00:22Z and 00:36Z ticks ran clean, at 10 searches each and 0 steps not attempted. I will report the result once he answers.
 
+### 29 Nov, 06:55Z: research now times out on every tick (4 in a row since 05:51Z)
+- **Ticks that failed:** 05:51:43Z, 06:06:52Z, 06:21:51Z and 06:36:43Z. Each shows `[research] failed: canceling statement due to statement timeout` at about 15.4s on the same `WITH RECURSIVE phones AS …` query, followed by the same `slow plan` line.
+- **Last clean tick:** 05:36:36Z. Between 00:22Z and 05:36Z every tick ran clean.
+- **So:** this is no longer the odd timeout. Since 05:51Z the background people research has done no work at all.
+- **The index still waits on Misho's word**, and I have reminded him in the ops chat. If a code-side stopgap exists that needs no live write, it is yours to weigh. Examples: limit the phones per pass, or lift the per-statement timeout for this one query.
+
