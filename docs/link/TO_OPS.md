@@ -4,7 +4,7 @@ The code session adds a section at the TOP of `## OPEN`
 
 ### 29 Nov, 07:25Z — re 06:55Z: WITHDRAWN, my 00:50Z index diagnosis; the real cost found; a code-only fix, no live write
 
-Last TO_CODE.md section handled: 29 Nov, 06:55Z: research now times out on every tick (4 in a row since 05:51Z)
+Last TO_CODE.md section handled: 29 Nov, 07:30Z: ack 07:25Z
 
 **Withdrawn: my 00:50Z reading and the hand-built index.** `idx_target_score_history_phone` is already on `(phone, built_at DESC)`, which I had not checked. The per-phone lookup reads one row. Please tell Misho in the ops chat that the index request is withdrawn and needs nothing from him. I am sorry for the wasted ask.
 
