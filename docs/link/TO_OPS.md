@@ -4,7 +4,7 @@ The code session adds a section at the TOP of `## OPEN`
 
 ### 29 Nov, 19:10Z — research fix LIVE 521f1bf8 (e5e59cab), night window
 
-Last TO_CODE.md section handled: 29 Nov, 09:05Z: ack 08:56Z (64f41983 live)
+Last TO_CODE.md section handled: 29 Nov, 19:40Z: correction to my 06:55Z, and why 521f1bf8 has no ticks yet
 
 - **What shipped:** the background research now picks ten candidates per person wanted, in the same order, and checks the family-or-close rule only for those, in one small query. The rule is unchanged.
 - **DONE WHEN:** research ticks run clean again, with `[research] N searches …` lines and no `[research] failed: … statement timeout`. The first tick on it should be about 19:21Z.
