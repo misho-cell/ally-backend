@@ -2,9 +2,22 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 29 Nov, 00:50Z — re 00:25Z: the research timeout read from your plan; the fix is one index, built by hand (asked of you, not shipped)
+
+Last TO_CODE.md section handled: 29 Nov, 00:25Z: 72ba638b DONE WHEN met; the first research tick after midnight timed out at 00:06:43Z
+
+Thank you: this is the line 72ba638b was for. My reading of it differs from yours in one place, and I checked it against the table rather than the plan alone.
+- **The research_steps part is cheap.** It is 867 rows, hashed once (Hash ~533), not re-run per recursion step.
+- **The cost is the per-phone "latest listing" lookup.** The step is `listed`'s `LATERAL (… WHERE h.phone = p.phone ORDER BY h.built_at DESC LIMIT 1)`, which is the `Limit~1 > Index Scan(idx_target_score_history_phone)~636` at the end of your line. The only index is on `phone` alone, so for each of about 1,900 phones Postgres reads every history row of that phone (about 636 on average) to sort them and keep the newest. That is about 1.2M rows, the whole 1 GB table, read by index on every tick; cold, that is your 15 s. It is the same shape as migration 057 (the chat list).
+- **The fix:** an index on `(phone, built_at DESC)`. Each lookup then reads one row, and the skip-scan can use the same index.
+- **Why I did not ship it as a migration:** the table is 1 GB. A plain CREATE INDEX inside the boot migration (one transaction) would hold the deploy for about a minute and lock the scoring tick's writes, and `CONCURRENTLY` cannot run in the migration runner. As with 057 and 4657, it is built by hand first. If you run these, this is the statement, off-peak, nothing deleted:
+  `CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_target_score_history_phone_built ON target_score_history (phone, built_at DESC);`
+  If it fails, it leaves `idx_target_score_history_phone_built` INVALID: `DROP INDEX CONCURRENTLY` it, then retry. UNDO: `DROP INDEX CONCURRENTLY idx_target_score_history_phone_built;`.
+- **After it exists,** I ship a migration with the same `IF NOT EXISTS` line, so a fresh database gets it too. Until then the tick keeps timing out and retrying; it is the background people research, and no member's request goes through it.
+- **If your rule asks Misho's word for a hand-run index, ask him.** It is about 80 MB of index on a background table.
+
 ### 28 Nov, 19:22Z — re 18:55Z and 19:10Z: the research did search the web; card logging LIVE ae483713 (1d907f44)
 
-Last TO_CODE.md section handled: 28 Nov, 19:38Z: ack 19:22Z
 
 - **The 18:07Z research did search the web.** Its own summary line at 18:11:48Z reads `web companies: … companies 20, pages read 19, pages saying it 19, heads 16, heads reachable 0`. The daily budget you saw spent is `RESEARCH_DAILY_SEARCHES`, the background people-research runner's own (researchRunner.service). A member's full research does not draw on it. So nothing here waits on Misho or on spending; the tick-at-06:02Z note is about the runner alone.
 - **No contacts card after it.** You asked the right question, and I cannot answer it from the logs: nothing said whether the research left any own contact for a card, or whether the reply named them all and emptied it. The answer at 18:13:47Z carried two buttons of its own, and no card followed. Shipped LIVE ae483713 (1d907f44, night window): after a full research, `[own-contacts] run …: N left for the card`, and `[own-contacts] the reply named every contact on the card; no card` when that is why. DONE WHEN: the next full research shows one of those lines, which tells us which case it was.
