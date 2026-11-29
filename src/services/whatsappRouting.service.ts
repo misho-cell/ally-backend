@@ -262,6 +262,14 @@ export async function questionAwaitingAnswer(userId: number): Promise<WaitingQue
         AND t.type IN ('incoming_ask', 'incoming_request')
         AND m.created_at > NOW() - make_interval(hours => $2)
         AND (a.id IS NOT NULL OR ir.id IS NOT NULL)
+        -- Tornike, 28 Nov: his own goal asked him something after Misho's ask had
+        -- reached him; his „no" answered his goal and was sent to Misho. An ask
+        -- waits for this line only while it is the last thing sent to them.
+        AND NOT EXISTS (
+          SELECT 1 FROM whatsapp_messages later
+           WHERE later.user_id = m.user_id AND later.direction = 'out'
+             AND later.created_at > m.created_at
+             AND later.thread_id IS DISTINCT FROM m.thread_id)
       ORDER BY m.created_at DESC
       LIMIT 1`,
     [userId, WAITING_QUESTION_HOURS],
