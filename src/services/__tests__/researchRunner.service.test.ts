@@ -67,11 +67,18 @@ let statements: string[] = [];
 interface Rows {
   searchesToday?: number;
   due?: string[];
+  /** Numbers somebody marked family or close. */
+  privateTies?: string[];
 }
 
-function withDatabase({ searchesToday = 0, due = [PHONE] }: Rows = {}): void {
-  mockQuery.mockImplementation((sql: string) => {
+function withDatabase({ searchesToday = 0, due = [PHONE], privateTies = [] }: Rows = {}): void {
+  mockQuery.mockImplementation((sql: string, params?: unknown[]) => {
     statements.push(sql);
+    if (sql.includes('FROM contact_relationship_scores')) {
+      const asked = (params?.[0] ?? []) as string[];
+      const tied = asked.filter((phone) => privateTies.includes(phone));
+      return Promise.resolve({ rows: tied.map((phone) => ({ phone })) }) as never;
+    }
     if (sql.includes("status <> 'not_attempted'") && sql.includes('COUNT(*)')) {
       return Promise.resolve({ rows: [{ n: String(searchesToday) }] }) as never;
     }
@@ -114,6 +121,25 @@ beforeEach(() => {
 afterEach(() => {
   delete process.env.RESEARCH_RUNNER;
   delete process.env.RESEARCH_DAILY_SEARCHES;
+});
+
+describe('who the runner picks (ops, 29 Nov: every tick timed out)', () => {
+  it('passes over a number marked family or close, checking only the candidates picked', async () => {
+    const OTHER = '+995500000002';
+    withDatabase({ due: [OTHER, PHONE], privateTies: [OTHER] });
+
+    await runResearchOnce();
+
+    const tiesAsked = mockQuery.mock.calls.find(([sql]) =>
+      String(sql).includes('FROM contact_relationship_scores'),
+    );
+    expect(tiesAsked?.[1]).toEqual([
+      [OTHER, PHONE],
+      ['family', 'close'],
+    ]);
+    const looked = readLabels.mock.calls[0]?.[0] as string[];
+    expect(looked).toEqual([PHONE]);
+  });
 });
 
 describe('the research runner spends nothing it was not told to spend', () => {

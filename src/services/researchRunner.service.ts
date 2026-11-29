@@ -170,25 +170,37 @@ const NEXT_PEOPLE_SQL = `WITH RECURSIVE ${LATEST_LISTING_SQL}
                 AND NOT EXISTS (
                   SELECT 1 FROM "UserPhone" up JOIN "User" u ON u.id = up."userId"
                    WHERE up.phone = l.phone AND u."deletedAt" IS NULL)))
-       AND NOT EXISTS (
-         SELECT 1 FROM contact_relationship_scores cr
-          WHERE cr.contact_phone = l.phone AND cr.relationship_type = ANY($3::text[]))
      ORDER BY r.last_run ASC NULLS FIRST, l.rank ASC
      LIMIT $1::int`;
 
-async function nextPeople(limit: number, refreshDays: number): Promise<{ phone: string }[]> {
-  const params = [limit, refreshDays, PRIVATE_RELATIONSHIPS];
+/**
+ * Ops, 29 Nov: every tick timed out at 15 s. The family-or-close check ran for
+ * all ~3,900 listed phones before the limit, and its table (428 MB) is indexed
+ * by phone alone. It now runs for the few candidates picked, in one query.
+ */
+const PRIVATE_TIES_SQL = `SELECT DISTINCT cr.contact_phone AS phone
+     FROM contact_relationship_scores cr
+     WHERE cr.contact_phone = ANY($1::text[]) AND cr.relationship_type = ANY($2::text[])`;
+
+/** Candidates read per person wanted, so those with a private tie can be passed over. */
+const CANDIDATES_PER_PERSON = 10;
+
+async function timedRead(sql: string, params: unknown[]): Promise<{ phone: string }[]> {
   try {
-    const result = await backgroundQuery<{ phone: string }>(
-      NEXT_PEOPLE_SQL,
-      params,
-      QUERY_TIMEOUT_MS,
-    );
-    return result.rows;
+    return (await backgroundQuery<{ phone: string }>(sql, params, QUERY_TIMEOUT_MS)).rows;
   } catch (err) {
-    if (TIMEOUT_RE.test((err as Error).message)) await logPlanOf(NEXT_PEOPLE_SQL, params);
+    if (TIMEOUT_RE.test((err as Error).message)) await logPlanOf(sql, params);
     throw err;
   }
+}
+
+async function nextPeople(limit: number, refreshDays: number): Promise<{ phone: string }[]> {
+  const candidates = await timedRead(NEXT_PEOPLE_SQL, [limit * CANDIDATES_PER_PERSON, refreshDays]);
+  if (candidates.length === 0) return [];
+  const phones = candidates.map((c) => c.phone);
+  const tied = await timedRead(PRIVATE_TIES_SQL, [phones, PRIVATE_RELATIONSHIPS]);
+  const privateTies = new Set(tied.map((t) => t.phone));
+  return candidates.filter((c) => !privateTies.has(c.phone)).slice(0, limit);
 }
 
 /** Postgres's message when a statement ran past its timeout. */
