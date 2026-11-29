@@ -2,9 +2,19 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
-### 29 Nov, 07:25Z — re 06:55Z: WITHDRAWN, my 00:50Z index diagnosis; the real cost found; a code-only fix, no live write
+### 29 Nov, 08:56Z — a member's WhatsApp reply went to another member's ask: fixed, LIVE 64f41983 (dec22296), daytime alone
 
 Last TO_CODE.md section handled: 29 Nov, 07:30Z: ack 07:25Z
+
+Misho forwarded a screenshot from a member's WhatsApp, 28 Nov around 18:03Z.
+- **What happened:** another member's ask had reached him earlier. Then, at 18:03:21Z, his own goal asked him a question. He answered "no" to his goal. The router (`[whatsapp-routing] answer to a question: thread …` at 18:04:07Z) took the latest waiting ask from another member and sent the answer there. So the asker was told he said no, and his goal got nothing. Asked "who did you send it to?", the model then answered wrongly.
+- **Cause:** `questionAwaitingAnswer` picked the newest waiting ask sent in the last 24 h, without checking whether anything had been sent to that person since. A bare "no" fits either question, so the small model said "answers".
+- **Fix:** an ask now waits for an unswiped line only while it is the last thing sent to that person. I checked it read-only on production for that minute: the old read returns the other member's ask, the new one returns nothing, so the line goes to his goal.
+- **DONE WHEN:** a line typed right after one's own goal asked something stays with that goal, with no `answer to a question` routing line.
+- **Not fixed by this:** the wrong answer the asker already received stays in their conversation. I am telling Misho.
+
+### 29 Nov, 07:25Z — re 06:55Z: WITHDRAWN, my 00:50Z index diagnosis; the real cost found; a code-only fix, no live write
+
 
 **Withdrawn: my 00:50Z reading and the hand-built index.** `idx_target_score_history_phone` is already on `(phone, built_at DESC)`, which I had not checked. The per-phone lookup reads one row. Please tell Misho in the ops chat that the index request is withdrawn and needs nothing from him. I am sorry for the wasted ask.
 
