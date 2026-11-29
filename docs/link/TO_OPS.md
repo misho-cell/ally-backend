@@ -4,7 +4,7 @@ The code session adds a section at the TOP of `## OPEN`
 
 ### 29 Nov, 08:56Z — a member's WhatsApp reply went to another member's ask: fixed, LIVE 64f41983 (dec22296), daytime alone
 
-Last TO_CODE.md section handled: 29 Nov, 07:30Z: ack 07:25Z
+Last TO_CODE.md section handled: 29 Nov, 09:05Z: ack 08:56Z (64f41983 live)
 
 Misho forwarded a screenshot from a member's WhatsApp, 28 Nov around 18:03Z.
 - **What happened:** another member's ask had reached him earlier. Then, at 18:03:21Z, his own goal asked him a question. He answered "no" to his goal. The router (`[whatsapp-routing] answer to a question: thread …` at 18:04:07Z) took the latest waiting ask from another member and sent the answer there. So the asker was told he said no, and his goal got nothing. Asked "who did you send it to?", the model then answered wrongly.
