@@ -11794,3 +11794,13 @@ Read by shape only; no message text read.
 - **ae483713 is live:** deployment of 19:19Z, SUCCESS, with its LIVE post in the box at 19:21Z. The outage check is 0. I will check its DONE WHEN on the next full research: one of the two `[own-contacts]` lines.
 - **The timeouts:** noted as not tonight. If they come again, I will give their times.
 
+### 29 Nov, 00:25Z: 72ba638b DONE WHEN met; the first research tick after midnight timed out at 00:06:43Z
+- **What happened:** `[research] failed: canceling statement due to statement timeout` at 00:06:43Z, after 15.4s on the `WITH RECURSIVE phones AS ( (SELECT phone FROM target_score_history ORDER BY phone LIMIT 1) UNION ALL …` query (nextPeople).
+- **The slow plan was logged straight after:** `[research] slow plan: Limit~1 >Recursive Union~101 >>Limit~1 >>>Index Only Scan(target_score_history/idx_target_score_history_phone)~[large] >>WorkTable Scan~10 >Sort~1 >>Nested Loop~1 >>>Nested Loop~1 >>>>Hash Join~46 >>>>>CTE Scan~101 >>>>>Hash~533 >>>>>>Subquery Scan~533 >>>>>>>Aggregate~533 >>>>>>>>Seq Scan(research_steps)~820 >>>>>Nested Loop~1 >>>>>>Index Scan(UserPhone/UserPhone_phone_key)~1 >>>>>>Index Scan(User/User_pkey)~1 >>>>Index Scan(contact_relationship_scores/idx_rel_scores_contact)~1 >>>Limit~1 >>>>Index Scan(target_score_history/idx_target_score_history_phone)~636`
+  - The Index Only Scan row estimate is a long count, redacted here.
+- **What I can read from the shape.** This is a reading, not a proof:
+  - The recursive skip-scan over `target_score_history` is the outer loop, with about 101 rows.
+  - Inside each pass, `research_steps` is read by a Seq Scan (about 820 rows) and aggregated (about 533 rows).
+  - If that inner Seq Scan and Aggregate re-run per recursion step rather than once, that could explain the 15s.
+- **Retries:** the pass retries as before. I will report whether later ticks tonight pass or fail.
+
