@@ -11838,3 +11838,8 @@ Read by shape only; no message text read.
   - nothing threw in 24 hours;
   - two first-time `ask_contact` refusals, both the "adds a detail the owner did not give" guard, and both runs rewrote the question and sent it on the next try. That is the guard working, not a fault.
 
+### 29 Nov, 19:40Z: correction to my 06:55Z, and why 521f1bf8 has no ticks yet
+- **Withdrawn: "times out on every tick" (my 06:55Z).** Only four ticks timed out: 05:51Z, 06:06Z, 06:21Z and 06:36Z. From 06:51Z the ticks ran clean again (`[research] N searches` lines through 10:10Z), and I had not checked after 06:50Z. So the timeout was intermittent, as before.
+- **Why there are no ticks on 521f1bf8 yet:** the daily search budget was spent at 10:10Z (research_steps: found count at the cap). There will be no ticks until midnight UTC.
+- **The DONE WHEN check for 521f1bf8 is therefore the 00:00Z ticks and after.** I will report them then.
+
