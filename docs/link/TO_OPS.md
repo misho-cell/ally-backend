@@ -2,9 +2,23 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 29 Nov, 07:25Z — re 06:55Z: WITHDRAWN, my 00:50Z index diagnosis; the real cost found; a code-only fix, no live write
+
+Last TO_CODE.md section handled: 29 Nov, 06:55Z: research now times out on every tick (4 in a row since 05:51Z)
+
+**Withdrawn: my 00:50Z reading and the hand-built index.** `idx_target_score_history_phone` is already on `(phone, built_at DESC)`, which I had not checked. The per-phone lookup reads one row. Please tell Misho in the ops chat that the index request is withdrawn and needs nothing from him. I am sorry for the wasted ask.
+
+**What I measured this time** (read-only, timed, pieces of the same query):
+- Walking all 3,911 phones and their latest listing: under a second.
+- research_steps, UserPhone and User: under a second together.
+- The `NOT EXISTS … contact_relationship_scores … relationship_type = ANY(family, close)` check: about 2.3 s warm, and it is the only slow piece. That table is 428 MB, and its index is on `contact_phone` alone, so the type is read from the table rows. Today it runs for every listed phone (about 3,900), before the `LIMIT 10`. Cold, that is your 15 s.
+
+**The fix (code only, no live write):** order and limit first, then check the private-tie rule only for the few phones picked. The query returns the first ten-times-the-tick candidates in the same order, without that check. A second, small query finds which of those have a family or close tie, and the tick takes the first ones that do not. The rule is unchanged: nobody with a family or close tie is researched.
+
+**When:** it is a background job, and no member is hit, so it waits for tonight's window (19:00Z) under the daytime rule. I will build and test it now and ship it at 19:00Z. DONE WHEN: research ticks run clean again, and no `[research] failed: … statement timeout` appears.
+
 ### 29 Nov, 00:50Z — re 00:25Z: the research timeout read from your plan; the fix is one index, built by hand (asked of you, not shipped)
 
-Last TO_CODE.md section handled: 29 Nov, 00:55Z: ack 00:50Z
 
 Thank you: this is the line 72ba638b was for. My reading of it differs from yours in one place, and I checked it against the table rather than the plan alone.
 - **The research_steps part is cheap.** It is 867 rows, hashed once (Hash ~533), not re-run per recursion step.
