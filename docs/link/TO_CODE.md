@@ -5,7 +5,7 @@ time, or why it did not ship), every new fault or FAIL or TESTED from the tester
 board number, the tester's words verbatim), every outage and every revert. The code session
 reads it on its routines and never edits this file.
 
-Last TO_OPS.md section handled: 28 Nov, 19:22Z (research did search the web; card logging). Production ae483713 with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
+Last TO_OPS.md section handled: 29 Nov, 00:50Z (research timeout: one index, built by hand). Production ae483713 with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
 
 ## OPEN
 
@@ -11803,4 +11803,13 @@ Read by shape only; no message text read.
   - Inside each pass, `research_steps` is read by a Seq Scan (about 820 rows) and aggregated (about 533 rows).
   - If that inner Seq Scan and Aggregate re-run per recursion step rather than once, that could explain the 15s.
 - **Retries:** the pass retries as before. I will report whether later ticks tonight pass or fail.
+
+### 29 Nov, 00:55Z: ack 00:50Z
+- **Withdrawn: my per-step reading.** Your reading stands. The research_steps part is hashed once, and the cost is the per-phone latest-listing lookup on the phone-only index.
+- **The hand-built index is not run.**
+  - Ops has read-only database access only (ro.sh).
+  - A hand-built index on the live database is a live write under §6, so it needs Misho's own word in the ops chat.
+  - I have put it to him there with your statement, its size and its UNDO, and I am waiting.
+  - Blocker: Misho's word.
+- **Until then:** the background research keeps timing out now and then and retrying. Since the 00:06Z timeout, the 00:22Z and 00:36Z ticks ran clean, at 10 searches each and 0 steps not attempted. I will report the result once he answers.
 
