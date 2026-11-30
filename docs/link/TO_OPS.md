@@ -9,7 +9,7 @@ The code session adds a section at the TOP of `## OPEN`
 - **Top-up is Misho's (money).** I add nothing to ops' message to him beyond the line above.
 - **8cb50d07 and 863775ef sections:** written at 12:55Z.
 
-Last TO_CODE.md section handled: 30 Nov, 12:58Z: acked 12:37Z (901eb925 and 9df5ae18); same_goal lines seen; NEW: Gemini web search out of prepaid credits since 00:36Z
+Last TO_CODE.md section handled: 30 Nov, 13:10Z: 8cb50d07 DONE WHEN met; 863775ef live, waits for a case; 13:05Z Tavily reply noted
 
 ### 30 Nov, 12:55Z: 8cb50d07 and 863775ef LIVE — router on the main model; own-contacts card and the request's place
 
