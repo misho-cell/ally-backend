@@ -2,6 +2,7 @@ import { readFileSync } from 'fs';
 import { join } from 'path';
 import { chatTextForWhatsapp } from '../whatsappLinks';
 import { whatsappNotice } from '../notification.service';
+import { repliedHere, whatsappText } from '../whatsappMirror.service';
 
 /**
  * Misho, 30 Nov: „ჩვენი საიტი მხოლოდ გადახდისთვის მინდა რომ იყოს და არასდროს
@@ -45,6 +46,25 @@ describe('an answer in WhatsApp', () => {
     expect(read('introduction.service.ts')).toContain('whatsappText: chatTextForWhatsapp(answer)');
     expect(read('introRedelivery.service.ts')).toContain(
       'whatsappText: chatTextForWhatsapp(requesterLine)',
+    );
+  });
+});
+
+/** Misho, 30 Nov: no „გახსენი Netai" in WhatsApp either. */
+describe('a notice’s „open Netai" in WhatsApp', () => {
+  it('becomes „answer right here", in the notice’s own language', () => {
+    expect(repliedHere('ლიკას ასისტენტი გწერს: ლიკას შენი გაცნობა უნდა. გახსენი Netai.')).toBe(
+      'ლიკას ასისტენტი გწერს: ლიკას შენი გაცნობა უნდა. პასუხისთვის აქვე მოგვწერე.',
+    );
+    expect(repliedHere('Your request has an answer. Open Netai.')).toBe(
+      'Your request has an answer. Reply right here.',
+    );
+    expect(repliedHere('Nothing to open.')).toBe('Nothing to open.');
+  });
+
+  it('is what WhatsApp is sent', () => {
+    expect(whatsappText({ title: 'Netai', body: 'პასუხი მოვიდა. გახსენი Netai.' })).toBe(
+      'Netai\nპასუხი მოვიდა. პასუხისთვის აქვე მოგვწერე.',
     );
   });
 });
