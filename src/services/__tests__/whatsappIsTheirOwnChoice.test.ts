@@ -78,9 +78,9 @@ describe("WhatsApp's own limits", () => {
 });
 
 describe('a notice in WhatsApp', () => {
-  it('carries the link that opens it in Netai, and its conversation', () => {
+  it('carries no link to the site (Misho, 30 Nov), and keeps its conversation', () => {
     const notice = { title: 'Netai', body: 'პასუხი მზადაა', url: '/chat/12' };
-    expect(whatsappText(notice)).toBe('Netai\nპასუხი მზადაა\nhttps://www.netai.guru/chat/12');
+    expect(whatsappText(notice)).toBe('Netai\nპასუხი მზადაა');
     expect(threadOfUrl(notice.url)).toBe(12);
     expect(threadOfUrl('/people')).toBeNull();
   });

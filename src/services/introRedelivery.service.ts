@@ -1,3 +1,4 @@
+import { chatTextForWhatsapp } from './whatsappLinks';
 import { query } from '../db/postgres/client';
 import {
   deliverAcceptOutcome,
@@ -139,7 +140,7 @@ export async function redeliverAcceptedIntroduction(
   const mediatorName = mediator.rows[0]?.name?.trim() || 'შუამავალმა';
   const outcome = await deliverAcceptOutcome(row, mediatorName, row.intro_channel ?? 'direct');
 
-  let requesterCorrected = false;
+  let requesterLine = '';
   let mediatorCorrected = false;
   // By SIDE, not by type: row 305 (b)'s request lives in an ask thread and a
   // goal thread, and the correction belongs wherever the wrong line was written.
@@ -148,7 +149,7 @@ export async function redeliverAcceptedIntroduction(
     if (isRequesterSide(thread)) {
       const line = await requesterOutcomeText(row, 'accept', undefined, outcome);
       await saveThreadMessage(thread.id, thread.user_id, 'assistant', label + line);
-      requesterCorrected = true;
+      requesterLine = label + line;
     } else if (isMediatorSide(thread)) {
       await saveThreadMessage(
         thread.id,
@@ -159,16 +160,21 @@ export async function redeliverAcceptedIntroduction(
       mediatorCorrected = true;
     }
   }
-  if (requesterCorrected) {
+  if (requesterLine !== '') {
     const language = await userLanguage(String(row.requester_user_id));
-    await sendPushNotification(String(row.requester_user_id), {
-      ...introAnsweredPush(language, row.target_name, true),
-      url: await requesterConversationUrl(row.id, Number(row.requester_user_id)),
-    });
+    await sendPushNotification(
+      String(row.requester_user_id),
+      {
+        ...introAnsweredPush(language, row.target_name, true),
+        url: await requesterConversationUrl(row.id, Number(row.requester_user_id)),
+      },
+      // Misho, 30 Nov: the corrected answer itself in WhatsApp, not a link to it.
+      { whatsappText: chatTextForWhatsapp(requesterLine) },
+    );
   }
   return {
     target_is_member: await targetIsMember(row),
-    requester_corrected: requesterCorrected,
+    requester_corrected: requesterLine !== '',
     mediator_corrected: mediatorCorrected,
   };
 }

@@ -13,7 +13,6 @@ import { tellInWhatsapp, whatsappChannelOn } from './whatsappChannel.service';
  * the usual sweep.
  */
 const QUERY_TIMEOUT_MS = 4_000;
-const APP_URL = 'https://www.netai.guru';
 const HELD_RELEASED_PER_SWEEP = 50;
 const THREAD_URL_RE = /^\/chat\/(\d+)/u;
 
@@ -29,13 +28,18 @@ export function threadOfUrl(url: string | undefined): number | null {
   return match === null ? null : Number(match[1]);
 }
 
-/** What the person reads in WhatsApp: the notification, and the link that opens it in Netai. */
+/**
+ * What the person reads in WhatsApp: the notification, and no link.
+ *
+ * Misho, 30 Nov: „ჩვენი საიტი მხოლოდ გადახდისთვის მინდა რომ იყოს და არასდროს
+ * აღარ გაუგზავნო ლინკი საიტზე გადასვლის. პასუხი ყოველთვის იქ გააგზავნე
+ * საიდანაც გწერენ." The notice's `url` still names its conversation, so the
+ * message is recorded against it; it is never written out.
+ */
 export function whatsappText(notice: MirroredNotice): string {
-  const link =
-    notice.url !== undefined && notice.url.startsWith('/') ? `\n${APP_URL}${notice.url}` : '';
   const title = notice.title.trim();
   const body = notice.body.trim();
-  return `${title === '' || body.startsWith(title) ? '' : `${title}\n`}${body}${link}`;
+  return `${title === '' || body.startsWith(title) ? '' : `${title}\n`}${body}`;
 }
 
 /**

@@ -113,6 +113,21 @@ export interface PushOptions {
    * notice marked so rings the app only; WhatsApp gets nothing for it.
    */
   readonly notInWhatsapp?: boolean;
+  /**
+   * Misho, 30 Nov: „პასუხი ყოველთვის იქ გააგზავნე საიდანაც გწერენ". The
+   * answer itself, for WhatsApp, where the lock screen gets only the notice
+   * („an answer came, open Netai"). WhatsApp text, not Markdown.
+   */
+  readonly whatsappText?: string;
+}
+
+/** What WhatsApp is sent for this push: the answer itself when there is one, else the notice. */
+export function whatsappNotice(
+  payload: NotificationPayload,
+  whatsappText: string | undefined,
+): NotificationPayload {
+  const own = whatsappText?.trim() ?? '';
+  return own === '' ? payload : { ...payload, title: '', body: own };
 }
 
 /** The device the owner asked from is still connected: they are reading it there. */
@@ -438,7 +453,7 @@ export async function sendPushNotification(
     if (options.notInWhatsapp === true) return;
     void mirrorToWhatsapp(
       Number(userId),
-      payload,
+      whatsappNotice(payload, options.whatsappText),
       whatsappCopyHeldBack(options.askedFrom, askerReading),
       options.highValue === true,
     );
@@ -451,7 +466,7 @@ export async function sendPushNotification(
   if (options.notInWhatsapp !== true) {
     void mirrorToWhatsapp(
       Number(userId),
-      payload,
+      whatsappNotice(payload, options.whatsappText),
       whatsappCopyHeldBack(options.askedFrom, askerReading),
       options.highValue === true,
     );
