@@ -326,8 +326,16 @@ export function paidTemplateAllowed(
 /** Reads today's and the month's templates; fails towards no (a failed read sends nothing paid). */
 export async function paidTemplateMayGo(userId: number): Promise<boolean> {
   try {
+    // Lika's test, 30 Nov: Salome turned WhatsApp on at 11:58, the welcome took
+    // the day's one template, and Lika's question at 12:05 never reached her.
+    // The welcome is the setting confirming itself, not news: it does not count
+    // against the person's day (it still counts against the month's budget).
     const result = await query<{ today: number; month: number }>(
-      `SELECT COUNT(*) FILTER (WHERE user_id = $1 AND created_at >= ${START_OF_TODAY_SQL})::int AS today,
+      `SELECT GREATEST(0,
+                COUNT(*) FILTER (WHERE user_id = $1 AND created_at >= ${START_OF_TODAY_SQL})::int
+                - (SELECT COUNT(*)::int FROM whatsapp_consent c
+                    WHERE c.user_id = $1 AND c.welcome_sent_at >= ${START_OF_TODAY_SQL})
+              ) AS today,
               COUNT(*)::int AS month
          FROM whatsapp_messages
         WHERE direction = $2 AND kind = $3 AND created_at >= ${START_OF_MONTH_SQL}`,

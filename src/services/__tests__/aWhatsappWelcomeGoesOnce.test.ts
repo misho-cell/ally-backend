@@ -116,3 +116,30 @@ describe('the WhatsApp welcome', () => {
     expect(routes).toContain('welcome_status: welcome');
   });
 });
+
+/** Lika's test, 30 Nov: Meta's „failed" report was thrown away. */
+describe('a failed WhatsApp delivery', () => {
+  it('is read as its error code and title, nothing else', () => {
+    const { failedDeliveriesOf } = jest.requireActual('../whatsappSeen.service') as {
+      failedDeliveriesOf: (p: unknown) => string[];
+    };
+    const payload = {
+      entry: [
+        {
+          changes: [
+            {
+              value: {
+                statuses: [
+                  { id: 'a', status: 'failed', errors: [{ code: 131047, title: 'Re-engagement' }] },
+                  { id: 'b', status: 'read' },
+                ],
+              },
+            },
+          ],
+        },
+      ],
+    };
+    expect(failedDeliveriesOf(payload)).toEqual(['code 131047 (Re-engagement)']);
+    expect(failedDeliveriesOf(null)).toEqual([]);
+  });
+});

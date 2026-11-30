@@ -1,5 +1,5 @@
 import { query } from '../db/postgres/client';
-import { tellInWhatsapp, whatsappChannelOn } from './whatsappChannel.service';
+import { tellInWhatsapp, whatsappChannelOn, WhatsAppOutcome } from './whatsappChannel.service';
 
 /**
  * Misho, 25 Oct: every notification a person would get as a push also reaches
@@ -56,7 +56,13 @@ export async function mirrorToWhatsapp(
   const text = whatsappText(notice);
   const threadId = threadOfUrl(notice.url);
   try {
-    await tellInWhatsapp(userId, text, threadId, highValue);
+    const outcome = await tellInWhatsapp(userId, text, threadId, highValue);
+    // Lika's test, 30 Nov: a question that never reached WhatsApp left no line
+    // at all. A notice for somebody who chose WhatsApp and was not sent says why.
+    if (outcome === WhatsAppOutcome.Capped || outcome === WhatsAppOutcome.NotWorthATemplate) {
+      // eslint-disable-next-line no-console
+      console.log(`[whatsapp] notice for ${userId} not sent: ${outcome}`);
+    }
   } catch (err) {
     // eslint-disable-next-line no-console
     console.error(`[whatsapp] notice for ${userId} not mirrored:`, (err as Error).message);

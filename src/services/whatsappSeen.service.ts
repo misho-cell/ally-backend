@@ -12,17 +12,38 @@ const QUERY_TIMEOUT_MS = 4_000;
 interface RawStatus {
   readonly id?: string;
   readonly status?: string;
+  readonly errors?: readonly { readonly code?: number; readonly title?: string }[];
 }
 
-/** Pure: the ids of our messages that Meta reports as read in this delivery. */
-export function readReceiptsOf(payload: unknown): string[] {
+const FAILED_STATUS = 'failed';
+
+function statusesOf(payload: unknown): RawStatus[] {
   const entries = (payload as { entry?: unknown[] } | null)?.entry ?? [];
   return entries
     .flatMap((entry) => (entry as { changes?: unknown[] }).changes ?? [])
     .flatMap(
       (change) =>
         ((change as { value?: { statuses?: RawStatus[] } }).value?.statuses ?? []) as RawStatus[],
-    )
+    );
+}
+
+/**
+ * Lika's test, 30 Nov: a request „was sent" and never reached the person's
+ * WhatsApp. Meta accepts a message and may fail it later; that report was
+ * thrown away. Pure: each failed message's Meta error, as one log line (no number).
+ */
+export function failedDeliveriesOf(payload: unknown): string[] {
+  return statusesOf(payload)
+    .filter((s) => s.status === FAILED_STATUS)
+    .map((s) => {
+      const error = s.errors?.[0];
+      return `code ${error?.code ?? 'none'} (${error?.title ?? 'no title'})`;
+    });
+}
+
+/** Pure: the ids of our messages that Meta reports as read in this delivery. */
+export function readReceiptsOf(payload: unknown): string[] {
+  return statusesOf(payload)
     .filter((s) => s.status === READ_STATUS && typeof s.id === 'string' && s.id !== '')
     .map((s) => s.id as string);
 }
@@ -55,6 +76,10 @@ export async function seenInWhatsapp(userId: number, threadId: number): Promise<
 
 /** Every read receipt of one delivery marks the asks of its conversation seen. Never throws. */
 export async function recordReadReceipts(payload: unknown): Promise<void> {
+  for (const failure of failedDeliveriesOf(payload)) {
+    // eslint-disable-next-line no-console
+    console.warn(`[whatsapp] a message was not delivered: ${failure}`);
+  }
   for (const wamid of readReceiptsOf(payload)) {
     try {
       const sent = await ourMessage(wamid);
