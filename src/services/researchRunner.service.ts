@@ -184,6 +184,8 @@ const PRIVATE_TIES_SQL = `SELECT DISTINCT cr.contact_phone AS phone
 
 /** Candidates read per person wanted, so those with a private tie can be passed over. */
 const CANDIDATES_PER_PERSON = 10;
+/** Rounds of candidates one tick reads while the ones it read were all passed over. */
+const MAX_CANDIDATE_ROUNDS = 5;
 
 async function timedRead(sql: string, params: unknown[]): Promise<{ phone: string }[]> {
   try {
@@ -195,12 +197,44 @@ async function timedRead(sql: string, params: unknown[]): Promise<{ phone: strin
 }
 
 async function nextPeople(limit: number, refreshDays: number): Promise<{ phone: string }[]> {
-  const candidates = await timedRead(NEXT_PEOPLE_SQL, [limit * CANDIDATES_PER_PERSON, refreshDays]);
-  if (candidates.length === 0) return [];
-  const phones = candidates.map((c) => c.phone);
-  const tied = await timedRead(PRIVATE_TIES_SQL, [phones, PRIVATE_RELATIONSHIPS]);
-  const privateTies = new Set(tied.map((t) => t.phone));
-  return candidates.filter((c) => !privateTies.has(c.phone)).slice(0, limit);
+  const picked: { phone: string }[] = [];
+  for (let round = 0; round < MAX_CANDIDATE_ROUNDS && picked.length < limit; round += 1) {
+    const candidates = await timedRead(NEXT_PEOPLE_SQL, [
+      limit * CANDIDATES_PER_PERSON,
+      refreshDays,
+    ]);
+    if (candidates.length === 0) break;
+    const phones = candidates.map((c) => c.phone);
+    const tied = await timedRead(PRIVATE_TIES_SQL, [phones, PRIVATE_RELATIONSHIPS]);
+    const privateTies = new Set(tied.map((t) => t.phone));
+    // Recorded, they leave the front of the line, and the next round reads past them.
+    await recordPrivateTies([...privateTies]);
+    // A later round reads the untied ones again: they are not researched yet.
+    const seen = new Set(picked.map((p) => p.phone));
+    picked.push(...candidates.filter((c) => !privateTies.has(c.phone) && !seen.has(c.phone)));
+    if (privateTies.size === 0) break;
+  }
+  return picked.slice(0, limit);
+}
+
+/** The trigger and note of a person passed over for a family or close tie. */
+const PRIVATE_TIE_TRIGGER = 'private_tie';
+const PRIVATE_TIE_NOTE = 'not researched: somebody marked this number family or close';
+
+/**
+ * 30 Nov: a number passed over for a private tie left no row, so it stayed
+ * first in line and filled every candidate list; no tick found anyone. Like
+ * the people with nothing to search (27 Nov), it now leaves one row, not
+ * counted as a search, and the refresh moves past it.
+ */
+async function recordPrivateTies(phones: readonly string[]): Promise<void> {
+  if (phones.length === 0) return;
+  await backgroundQuery(
+    `INSERT INTO research_steps (phone, trigger, source, query, status, note)
+     SELECT p, $2, $3, '', $4, $5 FROM unnest($1::text[]) AS p`,
+    [phones, PRIVATE_TIE_TRIGGER, NOTHING_TO_SEARCH_SOURCE, NOT_ATTEMPTED, PRIVATE_TIE_NOTE],
+    QUERY_TIMEOUT_MS,
+  );
 }
 
 /** Postgres's message when a statement ran past its timeout. */
