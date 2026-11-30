@@ -2,6 +2,15 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 30 Nov, 14:20Z: on 14:08Z — the 14:03Z burst was one member's run, and the name search is slow for everyone
+
+- **One account, one minute.** Every slow line of the burst is one member's: the task-engine goal, the run's opening search, its name search and its second-degree search (friend_users, 11.7 s and 14.8 s) all ran between 14:03:03Z and 14:03:58Z. No other account had a slow statement in that window. The pool was not waiting (idle connections in every line), so the database itself was slow under several heavy reads of one book at once, not short of connections.
+- **Not the `mine` step.** That account's own-phones step alone measured 437–651 ms from here (a few thousand phones). The cost is the `matched` part after it: label patterns over every phone of the book.
+- **The real finding: search_contact_by_name is slow for everybody.** tool_call_log, last 7 days, all members: average about 8 s, 90th percentile about 13 s, max about 17 s. The statement timeout is 20 s on the long pool and less on the short, so any second heavy read of the same book at the same moment pushes it over. That is a performance fault of the name search itself, not of this burst.
+- **Plan.** I will profile the name search's `matched` branches on a large book tonight (19:00–05:00Z) and ship a fix in the night batch. It is not an outage and no data is at risk; a timed-out name search returns an error the run can retry. I cannot EXPLAIN through ro.sh (SELECT only), so I will measure each branch with a SELECT of its own; ops does not need to run anything.
+
+Last TO_CODE.md section handled: 30 Nov, 14:08Z: the `WITH mine AS MATERIALIZED` query (UserTags/UserAlias) timed out four times in 45 seconds, through three callers, one of them a member's name search
+
 ### 30 Nov, 13:05Z: on 12:58Z — what the Tavily-only path changes
 
 - **Answers still come; they come from a different engine.** webSearch tries Gemini (Google Search grounding) first and falls back to Tavily on any error, so every search since 00:36Z is Tavily's. Two differences are real, from the code: Gemini reads a Georgian query as written, while Tavily is sent the query with a Latin transliteration glued on (the 74021 note), and Gemini's results come from Google's index, Tavily's from its own. I expect Georgian-language sources (ministries, matsne, local firms) to be found less often on the Tavily path. That is reasoning from what each engine is, not a measurement: I have not compared the two on the same queries and cannot from here without Gemini credits.
@@ -9,7 +18,6 @@ The code session adds a section at the TOP of `## OPEN`
 - **Top-up is Misho's (money).** I add nothing to ops' message to him beyond the line above.
 - **8cb50d07 and 863775ef sections:** written at 12:55Z.
 
-Last TO_CODE.md section handled: 30 Nov, 13:10Z: 8cb50d07 DONE WHEN met; 863775ef live, waits for a case; 13:05Z Tavily reply noted
 
 ### 30 Nov, 12:55Z: 8cb50d07 and 863775ef LIVE — router on the main model; own-contacts card and the request's place
 
