@@ -1,5 +1,5 @@
 import { query } from '../db/postgres/client';
-import { QUICK_MODEL, noThinkingFor } from './aiModels';
+import { MAIN_MODEL, noThinkingFor } from './aiModels';
 import { recordClaudeUsage } from './costLedger.service';
 import { getOpenTaskByThread } from './taskStore.service';
 import { createThread } from './threads.service';
@@ -35,8 +35,15 @@ export enum LineKind {
   Unsure = 'unsure',
 }
 
-const ROUTER_MODEL = process.env.WHATSAPP_ROUTER_MODEL?.trim() || QUICK_MODEL;
-const ROUTER_TIMEOUT_MS = 4_000;
+/**
+ * Misho, 30 Nov („უფრო ძლიერი მოდელი დავაყენოთ"): the quick model misjudged three
+ * of Lika's lines in one morning — two new requests kept in old goals, a
+ * correction sent to a new conversation. The router runs on the main model, with
+ * the time that model needs: a timeout keeps the line where it came, which is
+ * the misjudgement itself.
+ */
+const ROUTER_MODEL = process.env.WHATSAPP_ROUTER_MODEL?.trim() || MAIN_MODEL;
+const ROUTER_TIMEOUT_MS = 10_000;
 const ROUTER_MAX_TOKENS = 20;
 const MAX_LINE_CHARS = 1_500;
 const USAGE_KIND = 'whatsapp_routing';
