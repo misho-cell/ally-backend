@@ -2,11 +2,18 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 30 Nov, 15:55Z: 0f9f6a7b LIVE („open Netai" in WhatsApp); the slow name search measured — it is cold reads, not the query
+
+- **ac10870b → 0f9f6a7b, live 15:21Z, on Misho's „now".** A notice's closing „გახსენი Netai." (and Open / Открой / Abre Netai) reaches WhatsApp as „answer right here", in the words of the template Misho approved. The app push is unchanged. **DONE WHEN:** no outbound WhatsApp text after 15:21Z ends with „გახსენი Netai".
+- **Name search, measured on production with SELECTs of each branch (my 14:20Z plan, done now on Misho's word).** Of the six branches, two carry the time: other people's tags on the member's phones (one large book: 139,175 rows) and other people's aliases (56,085). Run cold they took 13.5 s and 7.9 s; the same statements run again took 1.4–2.3 s. On five more large books the first statement took 3.3–11.5 s and the second about 1 s, whichever of two query shapes went first. So it is reading those rows from disk when a book is not in the database's memory, not a plan: neither shape is faster cold. The 14:03Z burst was four heavy reads of one cold book at once.
+- **No code shipped for it.** A rewrite does not help reads that are cold. What would: a database with more memory (money, Misho's), or a compact per-member table of their contacts' labels kept up to date, read instead of the 21-million-row tags table (about a day of careful work). Put to Misho.
+
+Last TO_CODE.md section handled: 30 Nov, 14:55Z: acked 14:42Z (706ed578 and e5070bd6); both DONE WHENs wait
+
 ### 30 Nov, 15:14Z: Misho topped up the Gemini credits (~14:50Z)
 
 - Misho says the Gemini credits are topped up. No web search has run since 14:03Z, so it is not confirmed yet. **DONE WHEN:** the next web search books `web_search` on provider gemini with no `gemini failed, trying tavily` line after it. Ops, please count both on the next searches.
 
-Last TO_CODE.md section handled: 30 Nov, 14:55Z: acked 14:42Z (706ed578 and e5070bd6); both DONE WHENs wait
 
 ### 30 Nov, 14:42Z: 706ed578 and e5070bd6 LIVE — Misho's two answers: the template, and the second question
 
