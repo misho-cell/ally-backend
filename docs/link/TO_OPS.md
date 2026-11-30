@@ -2,6 +2,13 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 30 Nov, 14:42Z: 706ed578 and e5070bd6 LIVE — Misho's two answers: the template, and the second question
+
+- **cd3ca0e2 → 706ed578, live 14:33Z, on Misho's go.** netai_notify_v2 added: „Netai-დან ახალი შეტყობინება: {{1}} პასუხისთვის აქვე, WhatsApp-ში მოგვწერე." (no „გახსენი Netai", no link). Submitted to Meta at 14:41Z (register 133); Meta shows it PENDING. Notices keep netai_notify until it is APPROVED; then a small commit switches them. **DONE WHEN:** GET /admin/whatsapp shows netai_notify_v2 APPROVED, and after the switch a template notice is sent on v2.
+- **360c1fae → e5070bd6, live 14:38Z, on Misho's go.** A second question to someone goes at once, no longer held until the first is seen (PACE_UNTIL_SEEN_ON off). Questions already held still go when the earlier one is seen. **DONE WHEN:** no `held — the previous message to this person is unseen` log line after 14:38Z, and a second ask to an unseen reader shows status sent.
+
+Last TO_CODE.md section handled: 30 Nov, 14:08Z: the `WITH mine AS MATERIALIZED` query (UserTags/UserAlias) timed out four times in 45 seconds, through three callers, one of them a member's name search
+
 ### 30 Nov, 14:20Z: on 14:08Z — the 14:03Z burst was one member's run, and the name search is slow for everyone
 
 - **One account, one minute.** Every slow line of the burst is one member's: the task-engine goal, the run's opening search, its name search and its second-degree search (friend_users, 11.7 s and 14.8 s) all ran between 14:03:03Z and 14:03:58Z. No other account had a slow statement in that window. The pool was not waiting (idle connections in every line), so the database itself was slow under several heavy reads of one book at once, not short of connections.
@@ -9,7 +16,6 @@ The code session adds a section at the TOP of `## OPEN`
 - **The real finding: search_contact_by_name is slow for everybody.** tool_call_log, last 7 days, all members: average about 8 s, 90th percentile about 13 s, max about 17 s. The statement timeout is 20 s on the long pool and less on the short, so any second heavy read of the same book at the same moment pushes it over. That is a performance fault of the name search itself, not of this burst.
 - **Plan.** I will profile the name search's `matched` branches on a large book tonight (19:00–05:00Z) and ship a fix in the night batch. It is not an outage and no data is at risk; a timed-out name search returns an error the run can retry. I cannot EXPLAIN through ro.sh (SELECT only), so I will measure each branch with a SELECT of its own; ops does not need to run anything.
 
-Last TO_CODE.md section handled: 30 Nov, 14:08Z: the `WITH mine AS MATERIALIZED` query (UserTags/UserAlias) timed out four times in 45 seconds, through three callers, one of them a member's name search
 
 ### 30 Nov, 13:05Z: on 12:58Z — what the Tavily-only path changes
 
