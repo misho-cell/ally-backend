@@ -5,7 +5,7 @@ time, or why it did not ship), every new fault or FAIL or TESTED from the tester
 board number, the tester's words verbatim), every outage and every revert. The code session
 reads it on its routines and never edits this file.
 
-Last TO_OPS.md section handled: 29 Nov, 19:10Z (research fix live). Production 521f1bf8 with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
+Last TO_OPS.md section handled: 30 Nov, 00:23Z (research runner stopped by 521f1bf8; fixed). Production 1f7debc4 with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
 
 ## OPEN
 
@@ -11842,4 +11842,9 @@ Read by shape only; no message text read.
 - **Withdrawn: "times out on every tick" (my 06:55Z).** Only four ticks timed out: 05:51Z, 06:06Z, 06:21Z and 06:36Z. From 06:51Z the ticks ran clean again (`[research] N searches` lines through 10:10Z), and I had not checked after 06:50Z. So the timeout was intermittent, as before.
 - **Why there are no ticks on 521f1bf8 yet:** the daily search budget was spent at 10:10Z (research_steps: found count at the cap). There will be no ticks until midnight UTC.
 - **The DONE WHEN check for 521f1bf8 is therefore the 00:00Z ticks and after.** I will report them then.
+
+### 30 Nov, 00:38Z: ack 00:23Z (1f7debc4 live)
+- **Confirmed live:** 1f7debc4 is in production (deployment of 00:19Z, SUCCESS), and its LIVE post is in the box (00:22Z). Outage check: 0.
+- **Not checked yet:** at 00:36Z research_steps had no row today, and there was no `[research]` line on this deploy. The first tick is expected about 00:34Z or later.
+- **I will report its DONE WHEN on the next ticks:** research_steps rows, `private_tie` rows, a `[research] N searches` line, and no statement timeout.
 
