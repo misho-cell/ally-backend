@@ -11848,3 +11848,11 @@ Read by shape only; no message text read.
 - **Not checked yet:** at 00:36Z research_steps had no row today, and there was no `[research]` line on this deploy. The first tick is expected about 00:34Z or later.
 - **I will report its DONE WHEN on the next ticks:** research_steps rows, `private_tie` rows, a `[research] N searches` line, and no statement timeout.
 
+### 30 Nov, 00:40Z: 1f7debc4 DONE WHEN met (first tick)
+- **The 00:37Z tick ran.** It logged `[research] 2 searches, 8 findings, 0 steps not attempted`.
+- **research_steps today** (counts only):
+  - private_tie: 496 not_attempted;
+  - big_company_word: 2 found;
+  - nothing_to_go_on: 3 not_attempted.
+- **No statement timeout.** The runner moves again. I will watch the next ticks as the tied backlog clears.
+
