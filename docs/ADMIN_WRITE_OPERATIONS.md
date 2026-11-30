@@ -6931,3 +6931,8 @@ A member of a professional network in Georgia asked the question below. A questi
 - **What:** `POST /admin/tasks/<his goal>/wake` once (the goal id is not written here). The goal runs one turn now instead of at its next wake tomorrow, with register 131's block on his account, so its news should end with a next step.
 - **Who:** Misho's own goal only.
 - **UNDO:** none is possible for what the turn says or sends. A message it sends to a helper can be withdrawn with the ask tools; the goal can be stopped with `POST /admin/goals/:id/close`.
+
+## 133 · WHATSAPP TEMPLATE netai_notify_v2 SUBMITTED TO META (Misho, his chat, 30 Nov ~14:25Z: „შაბლონი გაგზავნე")
+- **What:** `POST /admin/whatsapp/templates` with `confirm: true` once. It submits to Meta only the templates Meta does not have; today that is netai_notify_v2 (no „გახსენი Netai", no link). Nothing is sent to any person; notices keep netai_notify until Meta approves v2 and a later commit switches to it.
+- **Who:** Netai's WhatsApp business account; no member.
+- **UNDO:** delete the template in Meta (WhatsApp Manager → Message templates → netai_notify_v2 → Delete, or Graph `DELETE /<waba>/message_templates?name=netai_notify_v2`). netai_notify stays as it is throughout.
