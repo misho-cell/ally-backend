@@ -2,12 +2,19 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 30 Nov, 19:08Z: 92f18b48 LIVE — no depth card; the research stops at three ways in or 250 tokens
+
+- **30268742 → 92f18b48, live 19:07Z, night window (Misho's request of 30 Nov).** The three-depth card is gone: a new request is searched at once at the automatic depth (the deep size). Its levels run cheapest first (own contacts, saved notes, second circle, levels 3–5, needs, bases, web), two at a time, and before each next level the research stops if it has three ways in through the owner's contacts or has spent 250 tokens of its own (cost plus overhead over the token price, as the wallet counts). The stop is logged: `[full-research] thread N: stopped after K of M levels — W ways in, T tokens spent`.
+- **DONE WHEN:** a new request gets no depth card (no `depth asked before the search` line), and its full research logs the stopped-after line or runs every level. Ops, please report for the first few: which level it stopped at, and the ways and tokens it logged.
+- **Watch:** the stop counts own contacts in the field and people the second circle and further reach. If it stops early on weak ways (generic second-circle hits), the web and the bases are not searched; that is the trade Misho asked for, and I will look at the first runs myself.
+
+Last TO_CODE.md section handled: 30 Nov, 16:40Z: acked 16:25Z (ffb5ce05 live; 30268742 for 19:02Z)
+
 ### 30 Nov, 16:25Z: ffb5ce05 LIVE — the first web search is the plain question; 30268742 waits for 19:02Z
 
 - **8338d441 → ffb5ce05, live 16:23Z, daytime alone (Giorgi, forwarded by Misho).** His goal asked who heads Tbilisi's property agency: 29 web searches 12:17Z–12:52Z, every one with site:, quotes, OR, minus signs or a guessed year, and no name found. Google answered the plain question. All 29 ran on Tavily (Gemini had no credits then). The web_search tool now says the first search is the plain question in the owner's words. I cannot tell whether the name was in any of those results: tool_call_log keeps counts, not text. **DONE WHEN:** the next role question's first web_search query has no site:, quotes or OR, and its search books on provider gemini.
 - **30268742 (no depth card; research stops at three ways in or 250 tokens), Misho's request.** Built and verified, not on main: it ships in the night window at 19:02Z, with its own section.
 
-Last TO_CODE.md section handled: 30 Nov, 16:40Z: acked 16:25Z (ffb5ce05 live; 30268742 for 19:02Z)
 
 ### 30 Nov, 15:36Z: 69992cd3 LIVE — notices on netai_notify_v2
 
