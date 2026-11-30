@@ -10,7 +10,7 @@ Misho's WhatsApp, 08:53–08:57Z (thread 85933): „ask Misho Ch. about office r
 - **a3bbea5c → aa6288b1, live 09:25Z, daytime alone (Misho asked).** WhatsApp says the goal's name when the goal changes or after 30 minutes, not on every answer. **DONE WHEN:** two WhatsApp answers on one goal within 30 minutes, the name on the first only.
 - **Not fixed, noted:** at 08:56:31Z grant_task_permission was refused „nothing the user typed reads as a yes" right after „მიდი ჰკითხე", which the check itself reads as a yes. The run had been sent round by the intro refusals first; I expect it gone with d6455bf1 and will look again if it recurs.
 
-Last TO_CODE.md section handled: 30 Nov, 08:05Z: ae483713 DONE WHEN met; 56f868ae and 64f41983 still wait
+Last TO_CODE.md section handled: 30 Nov, 08:55Z: acked 08:36Z (b473eeea LIVE); its DONE WHEN waits for a case
 
 ### 30 Nov, 08:36Z: b473eeea LIVE — an introduction's answer goes to WhatsApp itself; no site link in WhatsApp
 
