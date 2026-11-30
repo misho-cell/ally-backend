@@ -23,7 +23,8 @@ describe('who the research runner picks', () => {
     );
     expect(next).toContain('cr.relationship_type = ANY($2::text[])');
     expect(next).toContain('await timedRead(PRIVATE_TIES_SQL, [phones, PRIVATE_RELATIONSHIPS]);');
-    expect(next).toContain('candidates.filter((c) => !privateTies.has(c.phone)).slice(0, limit)');
+    expect(next).toContain('!privateTies.has(c.phone) && !seen.has(c.phone)');
+    expect(next).toContain('return picked.slice(0, limit);');
   });
 
   it('researches a Netai user only when never researched before', () => {

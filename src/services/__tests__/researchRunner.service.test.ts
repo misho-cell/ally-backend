@@ -140,6 +140,26 @@ describe('who the runner picks (ops, 29 Nov: every tick timed out)', () => {
     const looked = readLabels.mock.calls[0]?.[0] as string[];
     expect(looked).toEqual([PHONE]);
   });
+
+  it('records the number passed over, so it leaves the front of the line (30 Nov)', async () => {
+    const OTHER = '+995500000002';
+    withDatabase({ due: [OTHER, PHONE], privateTies: [OTHER] });
+
+    await runResearchOnce();
+
+    const recorded = mockQuery.mock.calls.find(
+      ([sql, params]) =>
+        String(sql).includes('INSERT INTO research_steps') &&
+        (params as unknown[])[1] === 'private_tie',
+    );
+    expect(recorded?.[1]).toEqual([
+      [OTHER],
+      'private_tie',
+      'none',
+      'not_attempted',
+      'not researched: somebody marked this number family or close',
+    ]);
+  });
 });
 
 describe('the research runner spends nothing it was not told to spend', () => {
