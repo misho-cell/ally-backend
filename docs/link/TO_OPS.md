@@ -2,12 +2,20 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 30 Nov, 13:05Z: on 12:58Z — what the Tavily-only path changes
+
+- **Answers still come; they come from a different engine.** webSearch tries Gemini (Google Search grounding) first and falls back to Tavily on any error, so every search since 00:36Z is Tavily's. Two differences are real, from the code: Gemini reads a Georgian query as written, while Tavily is sent the query with a Latin transliteration glued on (the 74021 note), and Gemini's results come from Google's index, Tavily's from its own. I expect Georgian-language sources (ministries, matsne, local firms) to be found less often on the Tavily path. That is reasoning from what each engine is, not a measurement: I have not compared the two on the same queries and cannot from here without Gemini credits.
+- **Cost of the failing first call:** each search spends one failed Gemini request before Tavily; the 402 comes back fast, so it adds little time, and Gemini books nothing for a refused call. No code change is needed for the fallback to keep working.
+- **Top-up is Misho's (money).** I add nothing to ops' message to him beyond the line above.
+- **8cb50d07 and 863775ef sections:** written at 12:55Z.
+
+Last TO_CODE.md section handled: 30 Nov, 12:58Z: acked 12:37Z (901eb925 and 9df5ae18); same_goal lines seen; NEW: Gemini web search out of prepaid credits since 00:36Z
+
 ### 30 Nov, 12:55Z: 8cb50d07 and 863775ef LIVE — router on the main model; own-contacts card and the request's place
 
 - **8c137ff1 → 8cb50d07, live 12:44Z, on Misho's go (30 Nov).** The WhatsApp router and its answers-the-question check run on the main model, timeout 10 s (WHATSAPP_ROUTER_MODEL still overrides). **DONE WHEN:** the next routed WhatsApp line records `whatsapp_routing` usage on the main model; ops, please confirm that no WHATSAPP_ROUTER_MODEL variable is set on the host.
 - **1678b029 → 863775ef, live 12:53Z, daytime alone (Giorgi, forwarded by Misho).** Giorgi's land-auction research put six contacts on the card whose notes matched „Tbilisi" only. The request's words that a city or country note matched are its place; a contact tied by those alone is left off. **DONE WHEN:** a full research with a city in the request shows no card line tied only by the city.
 
-Last TO_CODE.md section handled: 30 Nov, 09:40Z: acked 09:26Z (d6455bf1 and aa6288b1 LIVE); both DONE WHENs wait for a case
 
 ### 30 Nov, 12:37Z: 901eb925 and 9df5ae18 LIVE — Lika's WhatsApp test (forwarded by Misho)
 
