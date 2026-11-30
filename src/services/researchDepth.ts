@@ -12,7 +12,16 @@ export enum ResearchDepth {
   Quick = 'quick',
   Normal = 'normal',
   Deep = 'deep',
+  /**
+   * Misho, 30 Nov: „remove the three choices": the research goes as far as the
+   * deep one, cheapest levels first, and stops once it has three ways in through
+   * the owner's contacts or has spent the ceiling (fullResearch.service).
+   */
+  Auto = 'auto',
 }
+
+/** Misho, 30 Nov: the depth card is gone; every request gets the automatic depth. */
+export const DEPTH_CARD_ON = false;
 
 export interface DepthSize {
   /** Companies the web level names. */
@@ -49,6 +58,14 @@ export const DEPTH_SIZES: Readonly<Record<ResearchDepth, DepthSize>> = {
     pagesRead: 20,
     farLevels: true,
   },
+  // As far as the deep search; where it stops is decided as it goes.
+  [ResearchDepth.Auto]: {
+    companies: 20,
+    peoplePerCompany: 5,
+    headLookups: 20,
+    pagesRead: 20,
+    farLevels: true,
+  },
 };
 
 export const RESEARCH_DEPTH_KIND = 'research_depth';
@@ -76,6 +93,7 @@ const TEXTS: Readonly<Record<RunLanguage, DepthTexts>> = {
       [ResearchDepth.Quick]: 'სწრაფი',
       [ResearchDepth.Normal]: 'ჩვეულებრივი',
       [ResearchDepth.Deep]: 'ღრმა',
+      [ResearchDepth.Auto]: 'ღრმა',
     },
     line: (s) => `${s.companies} კომპანია, თითოეულში ${s.peoplePerCompany} ადამიანი`,
     far: ', ნაცნობები 3-5 ხელამდე',
@@ -88,6 +106,7 @@ const TEXTS: Readonly<Record<RunLanguage, DepthTexts>> = {
       [ResearchDepth.Quick]: 'Quick',
       [ResearchDepth.Normal]: 'Standard',
       [ResearchDepth.Deep]: 'Deep',
+      [ResearchDepth.Auto]: 'Deep',
     },
     line: (s) => `${s.companies} companies, ${s.peoplePerCompany} people at each`,
     far: ', acquaintances up to 3-5 handshakes away',
@@ -100,6 +119,7 @@ const TEXTS: Readonly<Record<RunLanguage, DepthTexts>> = {
       [ResearchDepth.Quick]: 'Быстро',
       [ResearchDepth.Normal]: 'Обычно',
       [ResearchDepth.Deep]: 'Глубоко',
+      [ResearchDepth.Auto]: 'Глубоко',
     },
     line: (s) => `${s.companies} компаний, по ${s.peoplePerCompany} человека в каждой`,
     far: ', знакомые до 3-5 рукопожатий',
@@ -112,6 +132,7 @@ const TEXTS: Readonly<Record<RunLanguage, DepthTexts>> = {
       [ResearchDepth.Quick]: 'Rápida',
       [ResearchDepth.Normal]: 'Normal',
       [ResearchDepth.Deep]: 'Profunda',
+      [ResearchDepth.Auto]: 'Profunda',
     },
     line: (s) => `${s.companies} empresas, ${s.peoplePerCompany} personas en cada una`,
     far: ', conocidos hasta 3-5 apretones de manos',

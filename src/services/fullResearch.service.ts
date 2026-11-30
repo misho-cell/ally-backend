@@ -16,6 +16,7 @@ import { relatedTrades } from './tools/relatedTrades';
 import { searchSecondDegree } from './tools/searchSecondDegree';
 import { WordMeanings } from './tools/transliterate';
 import { withoutWithheldPeople } from './withoutWithheldPeople';
+import { researchHasEnough, researchSpentTokens } from './researchStop';
 
 /**
  * Misho, 13 Nov: „a request gets a quick first answer that says it is quick —
@@ -333,15 +334,79 @@ export async function inTurnsOf<T, R>(
   return results;
 }
 
+/** The levels whose people are ways in through the owner's contacts. */
+const WAY_LEVELS: ReadonlySet<ResearchLevel> = new Set([
+  ResearchLevel.Second,
+  ResearchLevel.Further,
+]);
+
+/**
+ * Misho, 30 Nov: the ways found so far through the owner's own contacts — own
+ * contacts in the field, and the people the second circle and further reach
+ * through them, as the answer would list them.
+ */
+export function waysFoundIn(findings: readonly LevelFindings[], words: string): number {
+  const own = findings.filter((f) => OWN_LEVELS.has(f.level)).flatMap(resultsOf);
+  const ownWays = ownContactsInField(own, words, () => true).length;
+  const reached = findings
+    .filter((f) => WAY_LEVELS.has(f.level))
+    .reduce((sum, f) => sum + peopleListed(narrowestFirst(f), LISTED_PER_LEVEL).length, 0);
+  return ownWays + reached;
+}
+
+/**
+ * Misho, 30 Nov: the automatic depth runs the levels in their order, cheapest
+ * first, and starts the next only while it has fewer than three ways in and has
+ * spent less than the ceiling. A level already running finishes.
+ */
+async function levelsUntilEnough(
+  request: ResearchRequest,
+  specs: readonly LevelSearch[],
+  run: (spec: LevelSearch) => Promise<LevelFindings>,
+  startedAt: Date,
+): Promise<LevelFindings[]> {
+  const done: LevelFindings[] = [];
+  let next = 0;
+  let stopped = false;
+  const enough = async (): Promise<boolean> => {
+    if (stopped) return true;
+    const ways = waysFoundIn(done, request.words);
+    const spent = await researchSpentTokens(request.threadId, startedAt);
+    stopped = researchHasEnough(ways, spent);
+    if (stopped) {
+      // eslint-disable-next-line no-console
+      console.info(
+        `[full-research] thread ${request.threadId}: stopped after ${done.length} of ` +
+          `${specs.length} levels — ${ways} ways in, ${spent} tokens spent`,
+      );
+    }
+    return stopped;
+  };
+  const worker = async (): Promise<void> => {
+    while (next < specs.length && !(await enough())) {
+      const spec = specs[next];
+      next += 1;
+      done.push(await run(spec));
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(LEVELS_AT_ONCE, specs.length) }, worker));
+  const order = new Map(specs.map((spec, i) => [spec.level, i]));
+  return done.sort((a, b) => (order.get(a.level) ?? 0) - (order.get(b.level) ?? 0));
+}
+
 export async function researchEveryLevel(
   request: ResearchRequest,
   now: number = Date.now(),
 ): Promise<Research> {
   const deadline = now + RESEARCH_BUDGET_MS;
   const words = await researchWordsFor(request);
-  const findings = await inTurnsOf(LEVELS_AT_ONCE, levelSearches(request, words), (spec) =>
-    searchLevel(spec, request.words, words.singles, deadline),
-  );
+  const specs = levelSearches(request, words);
+  const run = (spec: LevelSearch): Promise<LevelFindings> =>
+    searchLevel(spec, request.words, words.singles, deadline);
+  const findings =
+    request.depth === ResearchDepth.Auto
+      ? await levelsUntilEnough(request, specs, run, new Date(now))
+      : await inTurnsOf(LEVELS_AT_ONCE, specs, run);
   return {
     findings: findings.map((found) => withoutWithheld(found, request.withheld)),
     related: words.related,
