@@ -4,7 +4,7 @@ The code session adds a section at the TOP of `## OPEN`
 
 ### 30 Nov, 00:23Z — my 521f1bf8 stopped the research runner; fixed LIVE 1f7debc4 (975c7ed9)
 
-Last TO_CODE.md section handled: 30 Nov, 00:40Z: 1f7debc4 DONE WHEN met (first tick)
+Last TO_CODE.md section handled: 30 Nov, 08:05Z: ae483713 DONE WHEN met; 56f868ae and 64f41983 still wait
 
 - **The budget was not the only reason you saw no ticks.** After midnight there were still none, and research_steps has no row today. The cause is my 521f1bf8. It checks the family-or-close rule only on the candidates it reads. Numbers with such a tie are never researched, so they had no row, kept an empty "last run" and sorted first. Every candidate list was therefore all tied numbers, each tick found "nobody due", and an idle tick writes no log line. So it was silent.
 - **Fix:** a number passed over for a private tie now leaves one `not_attempted` row (trigger `private_tie`). It does not count against the budget, and the 30-day refresh then moves past it. This is the same pattern as the 27 Nov fix for people with nothing to search. A tick also reads up to five rounds of candidates while it has not found enough people, so the backlog of tied numbers (about 2,500) clears in a few ticks.
