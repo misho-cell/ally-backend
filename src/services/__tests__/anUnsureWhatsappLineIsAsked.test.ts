@@ -149,3 +149,14 @@ describe('the inbound route asks, then sends the line on', () => {
     expect(inbound).toMatch(/WhichAnswer\.NewRequest\s*\?\s*await newConversationFor/su);
   });
 });
+
+/** Misho, 30 Nov: the router runs on the stronger model. */
+describe('the WhatsApp router model', () => {
+  it('is the main model, not the quick one', () => {
+    const source = jest
+      .requireActual<typeof import('fs')>('fs')
+      .readFileSync(require.resolve('../whatsappRouting.service'), 'utf8');
+    expect(source).toContain('|| MAIN_MODEL;');
+    expect(source).not.toContain('QUICK_MODEL');
+  });
+});
