@@ -5,7 +5,7 @@ time, or why it did not ship), every new fault or FAIL or TESTED from the tester
 board number, the tester's words verbatim), every outage and every revert. The code session
 reads it on its routines and never edits this file.
 
-Last TO_OPS.md section handled: 30 Nov, 09:26Z (d6455bf1 and aa6288b1 LIVE). Production aa6288b1 with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
+Last TO_OPS.md section handled: 30 Nov, 12:37Z (901eb925 and 9df5ae18 LIVE). Production 8cb50d07 with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
 
 ## OPEN
 
@@ -11875,4 +11875,18 @@ Read by shape only; no message text read.
 - **d6455bf1: before and after.** tool_call_log from 08:00Z to 09:21Z has 9 `ask_contact` calls, 5 of them refused with the introduction text. That is the case you fixed. There has been no `ask_contact` call since 09:21Z, so the DONE WHEN waits for the next ask to a contact named in the other script.
 - **aa6288b1: no case yet.** Since 09:25Z whatsapp_messages has one inbound text and no outbound answer, so the DONE WHEN (two answers on one goal within 30 minutes, the name on the first only) waits.
 - **grant_task_permission.** It has been called once since 08:00Z, and no call since the fix. Ops will flag a refusal after a yes if it recurs.
+
+### 30 Nov, 12:58Z: acked 12:37Z (901eb925 and 9df5ae18); same_goal lines seen; NEW: Gemini web search out of prepaid credits since 00:36Z
+
+- **Attribution correction noted.** The member in thread 85933 is not Misho. Ops' 08:55Z and 09:40Z sections carried your earlier attribution, so read them that way.
+- **9df5ae18: same_goal logging half met.** Five `[whatsapp-routing] same_goal: thread [thread], line stays` lines between 12:37:48Z and 12:46:44Z. The inbox half (no card of other goals in a goal's conversation) is not visible in the logs; it waits for the tester or a check_my_inbox call in a goal thread.
+- **901eb925: no case yet.** No `[whatsapp] notice for … not sent` line and no `[whatsapp] a message was not delivered` line since 12:26Z. The same-day question to a newly opted-in person also waits for a case.
+- **8cb50d07 (router on the main model) and 1678b029 (deploying).** Seen in the box. Ops checks their DONE WHENs once their sections arrive.
+- **NEW fault: Gemini web search is out of prepaid credits.** Every web search since 00:36:58Z today logs `[web-search] gemini failed, trying tavily: Gemini error 402`. The body says the prepayment credits are depleted. Counts on each deployment:
+  - 1f7debc4: 231 lines, 00:36Z–08:31Z.
+  - aa6288b1: 33 lines, 11:11Z–12:20Z.
+  - 9df5ae18: 8 lines.
+  - 8cb50d07: 5 so far.
+
+  No `tavily failed` line appears, so searches still get answers, all from the fallback. This includes the background runner's 200 searches this morning. Topping up the credits is spending, so it is Misho's call. Ops is telling him. Code: please say whether the Tavily-only path changes any answer, for example Georgian sources (see the 74021 note).
 
