@@ -1,3 +1,4 @@
+import { chatTextForWhatsapp } from './whatsappLinks';
 import { openMeetingChat } from './meetingChat.service';
 import { introducerToldLine } from './meetingChat';
 import {
@@ -1327,7 +1328,7 @@ async function tellWhatTheTargetSaid(
       await saveThreadMessage(thread.id, thread.user_id, 'assistant', own).catch(() => undefined);
   }
   if (yes) {
-    await notifyRequester(req, true);
+    await notifyRequester(req, true, toRequester);
     await wakeRequestersGoal(req, true, 'handed_over', true, undefined);
   } else if (req.requester_task_id !== null) {
     const { startIntroOutcome } = await import('./taskEngine.service');
@@ -1652,7 +1653,13 @@ async function tellTheAnswerWhereItWasAsked(
   }
 }
 
-async function notifyRequester(req: RequestRow, accepted: boolean): Promise<void> {
+/**
+ * The requester hears the answer: the lock screen gets the notice, and
+ * WhatsApp gets `answer` itself — the message just written in their
+ * conversation (Misho, 30 Nov: „პასუხი ყოველთვის იქ გააგზავნე საიდანაც
+ * გწერენ"; his own request's „answer came, open Netai" with a link was the case).
+ */
+async function notifyRequester(req: RequestRow, accepted: boolean, answer: string): Promise<void> {
   // The requester's own language — a lock screen is all they see, and there is
   // no thread around it to make a foreign sentence guessable.
   const language = await userLanguage(String(req.requester_user_id)).catch(
@@ -1663,8 +1670,27 @@ async function notifyRequester(req: RequestRow, accepted: boolean): Promise<void
     String(req.requester_user_id),
     { ...introAnsweredPush(language, req.target_name, accepted), url },
     // An answered introduction is worth a WhatsApp template.
-    { highValue: true },
-  ).catch(() => undefined);
+    { highValue: true, whatsappText: chatTextForWhatsapp(answer) },
+  ).catch((err: unknown) =>
+    // eslint-disable-next-line no-console
+    console.error(`[intro] requester of ${req.id} not notified:`, (err as Error).message),
+  );
+}
+
+/** The requester's message on this answer, or '' when it cannot be written (the notice then stands). */
+async function requesterAnswerText(
+  req: RequestRow,
+  action: IntroductionAction,
+  response: string | undefined,
+  outcome: AcceptOutcome | undefined,
+): Promise<string> {
+  try {
+    return await requesterOutcomeText(req, action, response, outcome);
+  } catch (err) {
+    // eslint-disable-next-line no-console
+    console.error(`[intro] answer text for ${req.id} not built:`, (err as Error).message);
+    return '';
+  }
 }
 
 /**
@@ -1982,7 +2008,6 @@ export async function resolveIntroductionRequest(
       console.error('[warmth] intro accept failed:', (err as Error).message),
     );
   }
-  await notifyRequester(req, action === 'accept');
   // A mediated accept must PRODUCE the introduction (task 16); a direct
   // accept's outcome is the target's own yes, already in outcomeMessage.
   let outcome: AcceptOutcome | undefined;
@@ -2017,6 +2042,12 @@ export async function resolveIntroductionRequest(
     opts.response,
     outcome,
     theRunSaysIt,
+  );
+  // After the outcome, so WhatsApp gets the answer itself, the number included.
+  await notifyRequester(
+    req,
+    action === 'accept',
+    await requesterAnswerText(req, action, opts.response, outcome),
   );
   // The wake is told what the other two messages were told — see AcceptOutcome.
   /**
