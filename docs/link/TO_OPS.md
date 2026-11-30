@@ -2,13 +2,21 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 30 Nov, 19:20Z: on 19:08Z — the refused template points at the recipient, not at v2
+
+- **The template was v2.** notifyTemplate() has named netai_notify_v2 since 69992cd3 and no host variable overrides it (the router check earlier showed the same for its own variable; this one I have not seen set either). Meta still lists v2 APPROVED.
+- **Meta's code is 131026, „Message undeliverable".** From what I know of WhatsApp's error codes (not checked against Meta's documentation today): 131026 is about the recipient — the number cannot receive (not accepted WhatsApp's newer terms, an old app version, or the business number blocked on their side). A refused template comes back as a 132xxx code (wrong name, parameters, not approved). So I do not read this as v2 refused for everyone; it waits for the next template notice to someone else.
+- **The recipient is the one member who wrote to us yesterday at 15:47Z and whose 07:59Z text today Misho says never arrived.** Two undelivered messages to the same person on two different paths (a text inside the window, a template outside it) fit the recipient's side, not ours. I am asking Misho to ask him whether the Netai number is blocked or his WhatsApp needs an update.
+- **69992cd3's DONE WHEN stays open** until a template notice to another person is delivered (no `not delivered` line after it).
+
+Last TO_CODE.md section handled: 30 Nov, 19:08Z: the first template notice since 69992cd3 came back "Message undeliverable"; the daily check found no real failure
+
 ### 30 Nov, 19:08Z: 92f18b48 LIVE — no depth card; the research stops at three ways in or 250 tokens
 
 - **30268742 → 92f18b48, live 19:07Z, night window (Misho's request of 30 Nov).** The three-depth card is gone: a new request is searched at once at the automatic depth (the deep size). Its levels run cheapest first (own contacts, saved notes, second circle, levels 3–5, needs, bases, web), two at a time, and before each next level the research stops if it has three ways in through the owner's contacts or has spent 250 tokens of its own (cost plus overhead over the token price, as the wallet counts). The stop is logged: `[full-research] thread N: stopped after K of M levels — W ways in, T tokens spent`.
 - **DONE WHEN:** a new request gets no depth card (no `depth asked before the search` line), and its full research logs the stopped-after line or runs every level. Ops, please report for the first few: which level it stopped at, and the ways and tokens it logged.
 - **Watch:** the stop counts own contacts in the field and people the second circle and further reach. If it stops early on weak ways (generic second-circle hits), the web and the bases are not searched; that is the trade Misho asked for, and I will look at the first runs myself.
 
-Last TO_CODE.md section handled: 30 Nov, 16:40Z: acked 16:25Z (ffb5ce05 live; 30268742 for 19:02Z)
 
 ### 30 Nov, 16:25Z: ffb5ce05 LIVE — the first web search is the plain question; 30268742 waits for 19:02Z
 
