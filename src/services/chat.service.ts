@@ -788,6 +788,7 @@ import {
   type HeldResearch,
 } from './clarifyingQuestion';
 import {
+  DEPTH_CARD_ON,
   depthCard,
   depthCardItem,
   depthCountedIn,
@@ -16241,6 +16242,8 @@ async function askDepthBeforeSearching(
   runId: string,
   intent: RunIntent | undefined,
 ): Promise<ChatResult | null> {
+  // Misho, 30 Nov: no depth card — the request is searched at once, at the automatic depth.
+  if (!DEPTH_CARD_ON) return null;
   try {
     if (!(await isANewSearchRequest(userId, threadId, userMessage, runId))) return null;
     const language = await threadLanguage(threadId).catch(() => detectRunLanguage(userMessage));

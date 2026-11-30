@@ -46,14 +46,16 @@ describe('a request held behind the depth card', () => {
       line: `${REQUEST}\nup to 100 m²`,
       depth: null,
     });
-    expect(pickedDepthFor(THREAD, NOW + 2_000)).toBeNull();
+    // Misho, 30 Nov: with no card, what is left unpicked is the automatic depth.
+    expect(pickedDepthFor(THREAD, NOW + 2_000)).toBe(ResearchDepth.Auto);
   });
 
   it('the pick is spent once its research starts, and nothing is held forever', () => {
     holdRequestForDepth(THREAD, REQUEST, NOW);
     releaseHeldRequest(THREAD, 'Standard', NOW + 1_000);
     spendPickedDepth(THREAD);
-    expect(pickedDepthFor(THREAD, NOW + 2_000)).toBeNull();
+    // Misho, 30 Nov: with no card, what is left unpicked is the automatic depth.
+    expect(pickedDepthFor(THREAD, NOW + 2_000)).toBe(ResearchDepth.Auto);
     holdRequestForDepth(THREAD, REQUEST, NOW);
     expect(releaseHeldRequest(THREAD, 'Quick', NOW + DEPTH_FIRST_HOLD_MS)).toBeNull();
   });

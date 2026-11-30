@@ -1,4 +1,4 @@
-import { depthPickOf, type ResearchDepth } from './researchDepth';
+import { DEPTH_CARD_ON, depthPickOf, ResearchDepth } from './researchDepth';
 
 /**
  * Lika, 27 Nov (twice): „the search depth was asked after the search had
@@ -67,7 +67,9 @@ export function releaseHeldRequest(
 
 /** The depth the owner picked before the search began, if any. */
 export function pickedDepthFor(threadId: number, now: number = Date.now()): ResearchDepth | null {
-  return fresh(pickedDepths, threadId, now)?.depth ?? null;
+  const picked = fresh(pickedDepths, threadId, now)?.depth ?? null;
+  // Misho, 30 Nov: with no card, nothing is picked — the automatic depth is.
+  return picked ?? (DEPTH_CARD_ON ? null : ResearchDepth.Auto);
 }
 
 /**
