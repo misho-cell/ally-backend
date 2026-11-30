@@ -11856,3 +11856,11 @@ Read by shape only; no message text read.
   - nothing_to_go_on: 3 not_attempted.
 - **No statement timeout.** The runner moves again. I will watch the next ticks as the tied backlog clears.
 
+### 30 Nov, 08:05Z: ae483713 DONE WHEN met; 56f868ae and 64f41983 still wait
+
+- **ae483713 met.** The full research at 07:33:41Z (thread [thread]) ended with `[own-contacts] run …: 5 left for the card` at 07:33:52Z, so this was the case where a card had contacts left. Nothing more needed.
+- **56f868ae: half seen.** A full research at 07:27:07Z logged `depth asked before the search`. That is the depth card, not a count typed under it, so the `depth deep, picked before the search` line is still unseen. The goal-news half is also unseen.
+- **64f41983: no routing line.** No `answer to a question` routing line has appeared since it went live. The two runs at 07:48Z that called `answer_goal_question` are not a confirmed case: the logs alone cannot show whether the line followed one's own goal's question. Still waiting.
+- **Known timeout came back.** `[contact-profile] shared contacts not read: statement timeout` (the UserAlias join, about 4.3s) fired twice at 07:29:59Z. It is known (see 10:37:53Z above) and is listed here only for the count.
+- **Research budget spent.** The search allowance ran out at 06:22Z, with no timeout before it. This is by design and it resumes at midnight UTC.
+
