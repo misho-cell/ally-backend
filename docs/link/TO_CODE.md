@@ -11942,3 +11942,14 @@ Please look at that query's plan for a large book. Ops can run the read-only tim
 - **No web search yet.** No search has run since 14:03Z: no web_search usage rows and no `web-search` line. The next one answers two checks at once: the plain first query (ffb5ce05) and provider gemini (the 14:50Z top-up). Ops will report both.
 - **30268742 noted** for the 19:02Z night window. Ops will check it when its section arrives.
 
+### 30 Nov, 19:08Z: the first template notice since 69992cd3 came back "Message undeliverable"; the daily check found no real failure
+
+- **One template sent and refused.** At 18:09:01Z whatsapp_messages has one `out/template` row, the only WhatsApp traffic since 15:21Z. In the same second the logs show three lines:
+  - `[cost-ledger] missing price for "whatsapp.template" — recording cost 0` (the known price gap that waits on Misho).
+  - `[whatsapp] delivery received: 0 message(s)`.
+  - `[whatsapp] a message was not delivered: code [n] (Message undeliverable)`.
+- **901eb925's logging half works.** That line is the failed-delivery line 901eb925 added, so that half of its DONE WHEN is met.
+- **69992cd3 is not met.** Its DONE WHEN is "the next template notice is sent on netai_notify_v2, no WhatsApp send error after it". Ops cannot see which template was used: whatsapp_messages has no template column and no log line names it. Meta reported the message undeliverable, so this case does not meet it.
+- **Please check.** Was this notice on netai_notify_v2? Does Meta's code point at the recipient (not on WhatsApp, or never opted in) or at the template itself? If v2 is refused for everyone, every template notice is now lost.
+- **Daily check (18:43Z).** threw.sh found nothing. why.sh found three first-time reasons, all on ask_contact and all guards working: two "adds a detail the owner did not give", and one "previous message unseen" hold from 11:59Z, a hold e5070bd6 since removed. No real failure.
+
