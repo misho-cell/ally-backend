@@ -1,4 +1,5 @@
 import { phoneDigits } from './phone';
+import { georgianToLatin } from './tools/transliterate';
 
 /**
  * Misho, 24 Nov: „the search answer names three to five ways in. Then let it
@@ -160,8 +161,51 @@ function nameOf(row: Row): string | null {
   return text(row.saved_as) ?? text(row.name);
 }
 
+/** A stem in a value, in either script: „Tbilisi" carries „თბილ". */
+function carriesStem(value: string, stem: string): boolean {
+  const lower = value.toLocaleLowerCase();
+  return (
+    lower.includes(stem) ||
+    georgianToLatin(lower).toLocaleLowerCase().includes(georgianToLatin(stem).toLocaleLowerCase())
+  );
+}
+
 function carries(values: readonly string[], stems: readonly string[]): boolean {
-  return values.some((v) => stems.some((s) => v.toLocaleLowerCase().includes(s)));
+  return values.some((v) => stems.some((s) => carriesStem(v, s)));
+}
+
+/**
+ * Giorgi, 30 Nov („a plot of land in Tbilisi, on the city's balance, to
+ * auction"): the card offered six contacts whose notes the search had matched
+ * on „Tbilisi" alone — „city: Tbilisi", or a Tbilisi company. A note saved
+ * under a residence key states where someone lives; the request's words it
+ * carries are the request's place, not its field. Read from the notes found,
+ * not from a list of places.
+ */
+const RESIDENCE_KEYS: readonly string[] = ['city', 'country'];
+const NOTE_KEY_RE = /^\s*([\p{L}_ ]+?)\s*:/u;
+
+function isResidenceNote(note: string): boolean {
+  const key = NOTE_KEY_RE.exec(note)?.[1]?.trim().toLocaleLowerCase();
+  return key !== undefined && RESIDENCE_KEYS.includes(key);
+}
+
+/** The request's words that a residence note matched: its place. */
+export function placeStems(rows: readonly Row[], stems: readonly string[]): Set<string> {
+  const residence = rows.flatMap((row) => texts(row.matched)).filter(isResidenceNote);
+  return new Set(stems.filter((stem) => carries(residence, [stem])));
+}
+
+/** A contact whose matched notes carry the request's place and nothing else of it. */
+export function onlyThePlace(
+  row: Row,
+  stems: readonly string[],
+  places: ReadonlySet<string>,
+): boolean {
+  if (places.size === 0) return false;
+  const notes = texts(row.matched);
+  const carried = stems.filter((stem) => carries(notes, [stem]));
+  return carried.length > 0 && carried.every((stem) => places.has(stem));
 }
 
 /**
@@ -192,9 +236,13 @@ export function ownContactsInField(
   words: string,
   left: (phone: string, name: string) => boolean,
 ): OwnContactInField[] {
-  const stems = stemsOf(words);
+  const allStems = stemsOf(words);
+  const rows = results.flatMap(personRecordsIn);
+  const places = placeStems(rows, allStems);
+  const stems = allStems.filter((stem) => !places.has(stem));
   const byPhone = new Map<string, OwnContactInField>();
-  for (const row of results.flatMap(personRecordsIn)) {
+  for (const row of rows) {
+    if (onlyThePlace(row, allStems, places)) continue;
     const phone = phoneOf(row);
     const name = nameOf(row);
     if (phone === null || name === null || !isOwnContact(row) || !isInField(row, stems)) continue;
