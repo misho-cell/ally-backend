@@ -11,7 +11,13 @@ import { HELD_QUESTION_SEPARATOR, MAX_QUESTION_CHARS } from './heldQuestionJoin'
  * ON by Misho's yes of 26 Oct (the note is model-facing text, D44); it
  * replaces row 205's „a later nudge stays legal" for unseen asks.
  */
-export const PACE_UNTIL_SEEN_ON = true;
+/**
+ * OFF by Misho, 30 Nov („მეორე კითხვა მაშინვე წავიდეს"): Lika's second question
+ * to Salome waited for the first to be seen and read as „Netai blocked it".
+ * The next question goes at once; questions already held still go when the
+ * earlier one is seen (sendHeldAsks), so nothing kept is lost.
+ */
+export const PACE_UNTIL_SEEN_ON = false;
 
 const UNSEEN_LOOKUP_TIMEOUT_MS = 4_000;
 /** An unseen ask older than this no longer holds the next one; askExpiry closes such asks anyway. */
