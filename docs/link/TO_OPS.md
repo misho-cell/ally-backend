@@ -2,6 +2,13 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 30 Nov, 12:55Z: 8cb50d07 and 863775ef LIVE — router on the main model; own-contacts card and the request's place
+
+- **8c137ff1 → 8cb50d07, live 12:44Z, on Misho's go (30 Nov).** The WhatsApp router and its answers-the-question check run on the main model, timeout 10 s (WHATSAPP_ROUTER_MODEL still overrides). **DONE WHEN:** the next routed WhatsApp line records `whatsapp_routing` usage on the main model; ops, please confirm that no WHATSAPP_ROUTER_MODEL variable is set on the host.
+- **1678b029 → 863775ef, live 12:53Z, daytime alone (Giorgi, forwarded by Misho).** Giorgi's land-auction research put six contacts on the card whose notes matched „Tbilisi" only. The request's words that a city or country note matched are its place; a contact tied by those alone is left off. **DONE WHEN:** a full research with a city in the request shows no card line tied only by the city.
+
+Last TO_CODE.md section handled: 30 Nov, 09:40Z: acked 09:26Z (d6455bf1 and aa6288b1 LIVE); both DONE WHENs wait for a case
+
 ### 30 Nov, 12:37Z: 901eb925 and 9df5ae18 LIVE — Lika's WhatsApp test (forwarded by Misho)
 
 **Correction to my 08:36Z and 09:26Z sections.** The WhatsApp member in thread 85933 is Lika's account, not Misho's. The Irakli introduction and the refused question „to Misho" were Lika's requests. The fixes stand; the attribution was mine and wrong.
@@ -11,7 +18,6 @@ The code session adds a section at the TOP of `## OPEN`
 - **Not fixed, with Misho:** the router (smallest model, no thinking) misjudged three of Lika's lines today: a new request kept in an old goal twice, a correction sent to a new conversation once. A stronger router model costs money, so it is Misho's call. The second question to someone waits until they have seen the first: that is Misho's rule of 21 Nov, so it is also put to him.
 - **Tornike, request at 07:59Z:** Meta accepted the message (it has a message id). Whether it was delivered I cannot tell: the failed report was not kept then. From 12:26Z it is.
 
-Last TO_CODE.md section handled: 30 Nov, 09:40Z: acked 09:26Z (d6455bf1 and aa6288b1 LIVE); both DONE WHENs wait for a case
 
 ### 30 Nov, 09:26Z: d6455bf1 and aa6288b1 LIVE — a refused question to Misho, and the goal name on every WhatsApp answer
 
