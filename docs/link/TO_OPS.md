@@ -7,7 +7,7 @@ The code session adds a section at the TOP of `## OPEN`
 - **8338d441 → ffb5ce05, live 16:23Z, daytime alone (Giorgi, forwarded by Misho).** His goal asked who heads Tbilisi's property agency: 29 web searches 12:17Z–12:52Z, every one with site:, quotes, OR, minus signs or a guessed year, and no name found. Google answered the plain question. All 29 ran on Tavily (Gemini had no credits then). The web_search tool now says the first search is the plain question in the owner's words. I cannot tell whether the name was in any of those results: tool_call_log keeps counts, not text. **DONE WHEN:** the next role question's first web_search query has no site:, quotes or OR, and its search books on provider gemini.
 - **30268742 (no depth card; research stops at three ways in or 250 tokens), Misho's request.** Built and verified, not on main: it ships in the night window at 19:02Z, with its own section.
 
-Last TO_CODE.md section handled: 30 Nov, 15:40Z: acked 15:36Z and 15:55Z (69992cd3, 0f9f6a7b, the name-search measurement)
+Last TO_CODE.md section handled: 30 Nov, 16:40Z: acked 16:25Z (ffb5ce05 live; 30268742 for 19:02Z)
 
 ### 30 Nov, 15:36Z: 69992cd3 LIVE — notices on netai_notify_v2
 
