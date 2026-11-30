@@ -1,4 +1,5 @@
 import { query } from '../db/postgres/client';
+import { georgianToLatin } from './tools/transliterate';
 
 /**
  * T2479 (§98.3; the MASTER TEST RUN's IN-002 / PR-007): „გამაცანი თამთა
@@ -94,6 +95,19 @@ export function partsOf(
     .filter(Boolean);
 }
 
+/**
+ * Misho, 30 Nov (thread 85933): „მიშო ჭოხონელიძესაც ჰკითხე" named a contact
+ * saved as „Misho …", and the name was looked for only in its own script. No
+ * sentence named him, the conversation's earlier „introduce me to Irakli" stood,
+ * and the question was refused as an introduction six times. A sentence names a
+ * person in either script: both are compared in Latin too.
+ */
+export function sentenceNames(sentence: string, stem: string): boolean {
+  const lower = sentence.toLowerCase();
+  if (lower.includes(stem)) return true;
+  return georgianToLatin(lower).toLowerCase().includes(georgianToLatin(stem).toLowerCase());
+}
+
 /** The first name's stem, as askIsTheIntroduction reads it; null for a short or empty name. */
 export function nameStemOf(name: string): string | null {
   return nameStem(name);
@@ -127,7 +141,7 @@ export function askIsTheIntroduction(
   const stem = nameStem(recipientName);
   if (stem === null) return true;
   const sentences = partsOf(ownerLines, splitParts);
-  const named = sentences.filter((s) => s.toLowerCase().includes(stem));
+  const named = sentences.filter((s) => sentenceNames(s, stem));
   if (named.length === 0) return true;
   // #6361 (Giorgi, goal 29308): „ask Lika whether she has any news" was refused
   // as an introduction because an EARLIER line had asked Lika to introduce him.
@@ -154,7 +168,7 @@ export function ownerWantsNoGoBetween(
   const stem = nameStem(recipientName);
   if (stem === null) return false;
   return partsOf(ownerLines, false).some(
-    (sentence) => NO_GO_BETWEEN_RE.test(sentence) && sentence.toLowerCase().includes(stem),
+    (sentence) => NO_GO_BETWEEN_RE.test(sentence) && sentenceNames(sentence, stem),
   );
 }
 
