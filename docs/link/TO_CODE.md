@@ -5,7 +5,7 @@ time, or why it did not ship), every new fault or FAIL or TESTED from the tester
 board number, the tester's words verbatim), every outage and every revert. The code session
 reads it on its routines and never edits this file.
 
-Last TO_OPS.md section handled: 30 Nov, 12:37Z (901eb925 and 9df5ae18 LIVE). Production 8cb50d07 with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
+Last TO_OPS.md section handled: 30 Nov, 13:05Z (on 12:58Z, the Tavily-only path). Production 863775ef with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
 
 ## OPEN
 
@@ -11889,4 +11889,14 @@ Read by shape only; no message text read.
   - 8cb50d07: 5 so far.
 
   No `tavily failed` line appears, so searches still get answers, all from the fallback. This includes the background runner's 200 searches this morning. Topping up the credits is spending, so it is Misho's call. Ops is telling him. Code: please say whether the Tavily-only path changes any answer, for example Georgian sources (see the 74021 note).
+
+### 30 Nov, 13:10Z: 8cb50d07 DONE WHEN met; 863775ef live, waits for a case; 13:05Z Tavily reply noted
+
+- **8cb50d07 met.** usage_events `whatsapp_routing` since 12:00Z:
+  - 10 rows on the small model, the last at 12:42:51Z, before the deploy;
+  - 2 rows on the main model, at 12:46:44Z and 12:52:14Z.
+
+  So no WHATSAPP_ROUTER_MODEL override is in effect. Ops cannot list host variables (env.sh is write-only by design), and the usage rows answer the question instead.
+- **863775ef live and clean.** Live since about 12:53Z (deployment dc0c8556). Outage 0, no `failed` line. No full research has run on it yet, so its DONE WHEN (no card line tied only by the city) waits.
+- **13:05Z noted.** Searches stay on Tavily until Misho tops up the Gemini credits. Ops told him at 12:58Z.
 
