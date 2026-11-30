@@ -1,6 +1,7 @@
 import { query } from '../db/postgres/client';
 import { getPrice } from './costLedger.service';
 import { hasWhatsappConsent } from './whatsappConsent.service';
+import { withoutReplyHere } from './whatsappReplyHere';
 
 /**
  * WhatsApp as a second channel (Misho, 25 Oct). Three rules hold everything
@@ -76,7 +77,8 @@ export async function whatsappChannelOn(): Promise<boolean> {
 
 /** The approved template that carries a notice: a Railway variable, else Netai's own. */
 export function notifyTemplate(): string {
-  return process.env.WHATSAPP_NOTIFY_TEMPLATE?.trim() || NOTIFY_TEMPLATE;
+  // Meta approved netai_notify_v2 on 30 Nov (~15:50Z): notices go on it now.
+  return process.env.WHATSAPP_NOTIFY_TEMPLATE?.trim() || NOTIFY_TEMPLATE_V2;
 }
 
 export function welcomeTemplate(): string {
@@ -397,7 +399,7 @@ export async function tellInWhatsapp(
     // Outside the window a message costs money: only a high-value event, within the caps.
     if (!highValue) return WhatsAppOutcome.NotWorthATemplate;
     if (!(await paidTemplateMayGo(userId))) return WhatsAppOutcome.Capped;
-    const wamid = await sendTemplate(phone, notifyTemplate(), [text]);
+    const wamid = await sendTemplate(phone, notifyTemplate(), [withoutReplyHere(text)]);
     await recordWhatsappMessage(
       userId,
       WhatsAppDirection.Out,

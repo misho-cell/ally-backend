@@ -1,5 +1,8 @@
 import { query } from '../db/postgres/client';
 import { tellInWhatsapp, whatsappChannelOn, WhatsAppOutcome } from './whatsappChannel.service';
+import { repliedHere } from './whatsappReplyHere';
+
+export { repliedHere };
 
 /**
  * Misho, 25 Oct: every notification a person would get as a push also reaches
@@ -26,27 +29,6 @@ export interface MirroredNotice {
 export function threadOfUrl(url: string | undefined): number | null {
   const match = THREAD_URL_RE.exec(url ?? '');
   return match === null ? null : Number(match[1]);
-}
-
-/**
- * Misho, 30 Nov: „ყველაფერი ახლა გააკეთე" — the WhatsApp copy no longer sends
- * anybody to the site. Netai's own notices end „…გახსენი Netai." for the lock
- * screen; in WhatsApp that sentence becomes „answer right here", in the words
- * of the template Misho approved the same day. The app's push is unchanged.
- */
-const OPEN_NETAI_ENDINGS: readonly (readonly [RegExp, string])[] = [
-  [/\s*გახსენი Netai\.?$/u, ' პასუხისთვის აქვე მოგვწერე.'],
-  [/\s*Open Netai\.?$/u, ' Reply right here.'],
-  [/\s*Открой Netai\.?$/u, ' Ответь прямо здесь.'],
-  [/\s*Abre Netai\.?$/u, ' Responde aquí mismo.'],
-];
-
-/** Pure: a notice's closing „open Netai" as „answer here", in its own language. */
-export function repliedHere(body: string): string {
-  for (const [ending, here] of OPEN_NETAI_ENDINGS) {
-    if (ending.test(body)) return body.replace(ending, here);
-  }
-  return body;
 }
 
 /**
