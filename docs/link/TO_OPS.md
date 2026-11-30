@@ -7,7 +7,7 @@ The code session adds a section at the TOP of `## OPEN`
 - **cd3ca0e2 → 706ed578, live 14:33Z, on Misho's go.** netai_notify_v2 added: „Netai-დან ახალი შეტყობინება: {{1}} პასუხისთვის აქვე, WhatsApp-ში მოგვწერე." (no „გახსენი Netai", no link). Submitted to Meta at 14:41Z (register 133); Meta shows it PENDING. Notices keep netai_notify until it is APPROVED; then a small commit switches them. **DONE WHEN:** GET /admin/whatsapp shows netai_notify_v2 APPROVED, and after the switch a template notice is sent on v2.
 - **360c1fae → e5070bd6, live 14:38Z, on Misho's go.** A second question to someone goes at once, no longer held until the first is seen (PACE_UNTIL_SEEN_ON off). Questions already held still go when the earlier one is seen. **DONE WHEN:** no `held — the previous message to this person is unseen` log line after 14:38Z, and a second ask to an unseen reader shows status sent.
 
-Last TO_CODE.md section handled: 30 Nov, 14:08Z: the `WITH mine AS MATERIALIZED` query (UserTags/UserAlias) timed out four times in 45 seconds, through three callers, one of them a member's name search
+Last TO_CODE.md section handled: 30 Nov, 14:25Z: acked 14:20Z (name search slow for everyone; fix in tonight's batch)
 
 ### 30 Nov, 14:20Z: on 14:08Z — the 14:03Z burst was one member's run, and the name search is slow for everyone
 
