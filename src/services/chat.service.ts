@@ -10922,6 +10922,21 @@ async function nextCoreQuestion(
     return {};
   }
 }
+/**
+ * Lika's test, 30 Nov: in her photographer goal's conversation she asked „show me
+ * Salome's message" and got the card of ten other goals waiting on her. Inside a
+ * goal's own conversation the inbox is about that goal: only its own wait is
+ * shown. Anywhere else, every goal waiting on the owner, as before.
+ */
+export function goalsWaitingToShow<T extends { readonly task_id: number }>(
+  goals: readonly T[],
+  goalOfThisConversation: number | null,
+): T[] {
+  return goalOfThisConversation === null
+    ? [...goals]
+    : goals.filter((g) => Number(g.task_id) === Number(goalOfThisConversation));
+}
+
 async function executeToolCall(
   userId: string,
   name: string,
@@ -13004,12 +13019,14 @@ async function executeToolCall(
       // about his own six. This morning the same question surfaced one of
       // them — because a card happened to be DUE, and tonight none was.
       // „Which of MY goals are stuck on ME" was being answered by luck.
-      const [waiting, answered, asks, myGoals] = await Promise.all([
+      const [waiting, answered, asks, allMyGoals, openGoalHere] = await Promise.all([
         getPendingRequestsForMediator(userId),
         getRecentResponsesForRequester(userId),
         getPendingAsksForUser(userId),
         goalsAwaitingTheOwner(userId),
+        threadId === undefined ? null : getOpenTaskByThread(threadId).catch(() => null),
       ]);
+      const myGoals = goalsWaitingToShow(allMyGoals, openGoalHere?.id ?? null);
       /**
        * The founder's „skip, don't repeat": everything named here by name is
        * struck off the „also waiting" card at delivery. Recorded by ID rather

@@ -208,6 +208,9 @@ export async function routeLine(
       return { kind: RouteKind.Ask, threadId, goal: goalName(goal) };
     }
     if (kind !== LineKind.NewRequest) {
+      // Lika's test, 30 Nov: three lines went to the wrong goal and nothing said the router kept them.
+      // eslint-disable-next-line no-console
+      console.info(`[whatsapp-routing] ${kind}: thread ${threadId}, line stays`);
       labelWhatsappThread(threadId, goal.title);
       return stay;
     }
