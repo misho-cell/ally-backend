@@ -65,21 +65,32 @@ describe("Netai's WhatsApp templates", () => {
   it('submits only the templates Meta does not have yet', async () => {
     process.env.WHATSAPP_WABA_ID = '77';
     fetchMock
-      .mockResolvedValueOnce(answer({ data: [{ name: 'netai_notify', status: 'APPROVED' }] }))
-      .mockResolvedValueOnce(answer({ id: 't2' }))
       .mockResolvedValueOnce(
         answer({
           data: [
             { name: 'netai_notify', status: 'APPROVED' },
-            { name: 'netai_welcome', status: 'PENDING' },
+            { name: 'netai_welcome', status: 'APPROVED' },
+          ],
+        }),
+      )
+      .mockResolvedValueOnce(answer({ id: 't3' }))
+      .mockResolvedValueOnce(
+        answer({
+          data: [
+            { name: 'netai_notify', status: 'APPROVED' },
+            { name: 'netai_notify_v2', status: 'PENDING' },
+            { name: 'netai_welcome', status: 'APPROVED' },
           ],
         }),
       );
     const state = await createNetaiTemplates();
     const posted = fetchMock.mock.calls.filter((c) => c[1]?.method === 'POST');
     expect(posted).toHaveLength(1);
-    expect(JSON.parse(String(posted[0][1].body)).name).toBe('netai_welcome');
-    expect(state.templates.map((t) => t.status)).toEqual(['APPROVED', 'PENDING']);
+    const sent = JSON.parse(String(posted[0][1].body));
+    expect(sent.name).toBe('netai_notify_v2');
+    // Misho, 30 Nov: no link to the site in the new notice, nor in its example.
+    expect(JSON.stringify(sent)).not.toContain('netai.guru');
+    expect(state.templates.map((t) => t.status)).toEqual(['APPROVED', 'PENDING', 'APPROVED']);
   });
 
   it('are behind the admin login, the switch an admin flag', () => {

@@ -26,6 +26,12 @@ const MAX_TEMPLATE_PARAM_CHARS = 1_000;
 export const TEMPLATE_LANGUAGE = 'ka';
 /** The templates whatsappSetup creates in Meta; a Railway variable may name others. */
 export const NOTIFY_TEMPLATE = 'netai_notify';
+/**
+ * Misho, 30 Nov: „never send a link to the site" — netai_notify's fixed text ends
+ * „…გახსენი Netai". Its successor asks for the answer in WhatsApp. Submitted to
+ * Meta alongside the others; notices switch to it once Meta has approved it.
+ */
+export const NOTIFY_TEMPLATE_V2 = 'netai_notify_v2';
 export const WELCOME_TEMPLATE = 'netai_welcome';
 export const WHATSAPP_CHANNEL_FLAG = 'whatsapp_channel';
 const FLAG_TTL_MS = 30_000;
