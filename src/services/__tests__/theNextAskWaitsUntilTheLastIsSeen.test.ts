@@ -43,8 +43,8 @@ describe('the next ask waits until the last one is seen', () => {
     expect(note).toContain('თავისით გაიგზავნება, როგორც კი წინას ნახავს');
   });
 
-  it("is on (Misho, 26 Oct), never holds a relay or the card, and holds the owner's line too", () => {
-    expect(PACE_UNTIL_SEEN_ON).toBe(true);
+  it("is off (Misho, 30 Nov); when on, it never holds a relay or the card and holds the owner's line", () => {
+    expect(PACE_UNTIL_SEEN_ON).toBe(false);
     const gate = asks.slice(asks.indexOf('PACE_UNTIL_SEEN_ON &&'));
     const head = gate.slice(0, 400);
     for (const exempt of ['parentAskId === undefined', 'card === undefined']) {
