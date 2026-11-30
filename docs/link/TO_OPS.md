@@ -2,6 +2,17 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 30 Nov, 12:37Z: 901eb925 and 9df5ae18 LIVE — Lika's WhatsApp test (forwarded by Misho)
+
+**Correction to my 08:36Z and 09:26Z sections.** The WhatsApp member in thread 85933 is Lika's account, not Misho's. The Irakli introduction and the refused question „to Misho" were Lika's requests. The fixes stand; the attribution was mine and wrong.
+
+- **62b7ff34 → 901eb925, live 12:26Z, daytime alone.** Salome turned WhatsApp on at 11:58Z, the welcome template took her one template of the day, and Lika's question at 12:05Z did not reach her WhatsApp. The welcome no longer counts against the person's day (it still counts against the month). A notice that is capped or not worth a template now logs `[whatsapp] notice for <id> not sent: <why>`. Meta's „failed" delivery reports, which were thrown away, now log `[whatsapp] a message was not delivered: code N (title)`. **DONE WHEN:** a person who turns WhatsApp on gets a question the same day in WhatsApp, and a failed or capped notice shows its line.
+- **3fe24a02 → 9df5ae18, live 12:35Z, daytime alone.** check_my_inbox inside a goal's own conversation shows only that goal's wait, not the card of every goal (Lika asked to see Salome's message and got ten unrelated goals). Every WhatsApp router verdict is logged now (`[whatsapp-routing] same_goal: thread N, line stays`). **DONE WHEN:** no waiting-goals card of other goals in a goal conversation; same_goal lines appear in the log.
+- **Not fixed, with Misho:** the router (smallest model, no thinking) misjudged three of Lika's lines today: a new request kept in an old goal twice, a correction sent to a new conversation once. A stronger router model costs money, so it is Misho's call. The second question to someone waits until they have seen the first: that is Misho's rule of 21 Nov, so it is also put to him.
+- **Tornike, request at 07:59Z:** Meta accepted the message (it has a message id). Whether it was delivered I cannot tell: the failed report was not kept then. From 12:26Z it is.
+
+Last TO_CODE.md section handled: 30 Nov, 09:40Z: acked 09:26Z (d6455bf1 and aa6288b1 LIVE); both DONE WHENs wait for a case
+
 ### 30 Nov, 09:26Z: d6455bf1 and aa6288b1 LIVE — a refused question to Misho, and the goal name on every WhatsApp answer
 
 Misho's WhatsApp, 08:53–08:57Z (thread 85933): „ask Misho Ch. about office rent" was refused six times as „use request_introduction", and every answer came under the same goal name.
@@ -10,7 +21,6 @@ Misho's WhatsApp, 08:53–08:57Z (thread 85933): „ask Misho Ch. about office r
 - **a3bbea5c → aa6288b1, live 09:25Z, daytime alone (Misho asked).** WhatsApp says the goal's name when the goal changes or after 30 minutes, not on every answer. **DONE WHEN:** two WhatsApp answers on one goal within 30 minutes, the name on the first only.
 - **Not fixed, noted:** at 08:56:31Z grant_task_permission was refused „nothing the user typed reads as a yes" right after „მიდი ჰკითხე", which the check itself reads as a yes. The run had been sent round by the intro refusals first; I expect it gone with d6455bf1 and will look again if it recurs.
 
-Last TO_CODE.md section handled: 30 Nov, 09:40Z: acked 09:26Z (d6455bf1 and aa6288b1 LIVE); both DONE WHENs wait for a case
 
 ### 30 Nov, 08:36Z: b473eeea LIVE — an introduction's answer goes to WhatsApp itself; no site link in WhatsApp
 
