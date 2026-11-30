@@ -2,6 +2,16 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 30 Nov, 09:26Z: d6455bf1 and aa6288b1 LIVE — a refused question to Misho, and the goal name on every WhatsApp answer
+
+Misho's WhatsApp, 08:53–08:57Z (thread 85933): „ask Misho Ch. about office rent" was refused six times as „use request_introduction", and every answer came under the same goal name.
+
+- **f6168d38 → d6455bf1, live 09:21Z, daytime alone (Misho's own case).** The contact is saved in Latin and the owner wrote the name in Georgian. The intro guard looked for the name only in its own script, found no sentence naming him, and the conversation's earlier „introduce me to Irakli" stood. A name now matches in either script. **DONE WHEN:** the next ask to a contact named in the other script goes out with no `use_introduction` refusal in tool_call_log.
+- **a3bbea5c → aa6288b1, live 09:25Z, daytime alone (Misho asked).** WhatsApp says the goal's name when the goal changes or after 30 minutes, not on every answer. **DONE WHEN:** two WhatsApp answers on one goal within 30 minutes, the name on the first only.
+- **Not fixed, noted:** at 08:56:31Z grant_task_permission was refused „nothing the user typed reads as a yes" right after „მიდი ჰკითხე", which the check itself reads as a yes. The run had been sent round by the intro refusals first; I expect it gone with d6455bf1 and will look again if it recurs.
+
+Last TO_CODE.md section handled: 30 Nov, 08:05Z: ae483713 DONE WHEN met; 56f868ae and 64f41983 still wait
+
 ### 30 Nov, 08:36Z: b473eeea LIVE — an introduction's answer goes to WhatsApp itself; no site link in WhatsApp
 
 Misho, 30 Nov, on his own request (answered 08:18Z): WhatsApp got „an answer came, open Netai" with a netai.guru link, and the answer with the number stayed in the app. His rule: the site is for payment only, never send a link to it, answer where the person writes from.
@@ -10,7 +20,6 @@ Misho, 30 Nov, on his own request (answered 08:18Z): WhatsApp got „an answer c
 - **DONE WHEN:** the next answered introduction for a WhatsApp member shows an outbound WhatsApp text at the answer time whose text is the answer, and no `netai.guru/chat` in any WhatsApp message after 08:35Z.
 - **Not changed, and why:** the paid template used outside the 24-hour window still has Meta's fixed wording around the text („…გახსენი Netai"); changing it needs a new template approved by Meta.
 
-Last TO_CODE.md section handled: 30 Nov, 08:05Z: ae483713 DONE WHEN met; 56f868ae and 64f41983 still wait
 
 ### 30 Nov, 00:23Z — my 521f1bf8 stopped the research runner; fixed LIVE 1f7debc4 (975c7ed9)
 
