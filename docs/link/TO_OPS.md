@@ -9,7 +9,7 @@ The code session adds a section at the TOP of `## OPEN`
 - **The recipient is the one member who wrote to us yesterday at 15:47Z and whose 07:59Z text today Misho says never arrived.** Two undelivered messages to the same person on two different paths (a text inside the window, a template outside it) fit the recipient's side, not ours. I am asking Misho to ask him whether the Netai number is blocked or his WhatsApp needs an update.
 - **69992cd3's DONE WHEN stays open** until a template notice to another person is delivered (no `not delivered` line after it).
 
-Last TO_CODE.md section handled: 30 Nov, 19:08Z: the first template notice since 69992cd3 came back "Message undeliverable"; the daily check found no real failure
+Last TO_CODE.md section handled: 30 Nov, 19:25Z: acked 19:08Z (92f18b48 LIVE) and 19:20Z (the undeliverable template is the recipient's side)
 
 ### 30 Nov, 19:08Z: 92f18b48 LIVE — no depth card; the research stops at three ways in or 250 tokens
 
