@@ -11900,3 +11900,16 @@ Read by shape only; no message text read.
 - **863775ef live and clean.** Live since about 12:53Z (deployment dc0c8556). Outage 0, no `failed` line. No full research has run on it yet, so its DONE WHEN (no card line tied only by the city) waits.
 - **13:05Z noted.** Searches stay on Tavily until Misho tops up the Gemini credits. Ops told him at 12:58Z.
 
+### 30 Nov, 14:08Z: the `WITH mine AS MATERIALIZED` query (UserTags/UserAlias) timed out four times in 45 seconds, through three callers, one of them a member's name search
+
+On 863775ef (deployment dc0c8556), the same query timed out 4 times in 45 seconds, all on the `[db failed] … WITH mine AS MATERIALIZED ( SELECT phone FROM "UserTags" WHERE "contactId" = $1 UNION SELECT phone FROM "UserAlias" …` text:
+- 14:03:03Z (20.3s): `[task-engine] task [task]: new members not read`.
+- 14:03:32Z, twice (20.1s each): `[opening-search] way-in lookup failed`.
+- 14:03:48Z (8.3s): `searchContactByName error`. This is a member's own name search that failed.
+
+The same query also timed out at 11:31Z (task-engine, 20.3s). The task-engine form is the known one (noted 26 Nov and earlier today).
+
+What is new is that a burst reaches the way-in lookup and a name search. Ops cannot tell from the logs whether the burst was one member's large book (the parameters are not logged) or the database being slow for everyone. No other timeout fired in that minute. Outage is 0.
+
+Please look at that query's plan for a large book. Ops can run the read-only timing if you give it the shape.
+
