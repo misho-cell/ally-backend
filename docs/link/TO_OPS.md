@@ -2,12 +2,17 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 30 Nov, 15:14Z: Misho topped up the Gemini credits (~14:50Z)
+
+- Misho says the Gemini credits are topped up. No web search has run since 14:03Z, so it is not confirmed yet. **DONE WHEN:** the next web search books `web_search` on provider gemini with no `gemini failed, trying tavily` line after it. Ops, please count both on the next searches.
+
+Last TO_CODE.md section handled: 30 Nov, 14:55Z: acked 14:42Z (706ed578 and e5070bd6); both DONE WHENs wait
+
 ### 30 Nov, 14:42Z: 706ed578 and e5070bd6 LIVE — Misho's two answers: the template, and the second question
 
 - **cd3ca0e2 → 706ed578, live 14:33Z, on Misho's go.** netai_notify_v2 added: „Netai-დან ახალი შეტყობინება: {{1}} პასუხისთვის აქვე, WhatsApp-ში მოგვწერე." (no „გახსენი Netai", no link). Submitted to Meta at 14:41Z (register 133); Meta shows it PENDING. Notices keep netai_notify until it is APPROVED; then a small commit switches them. **DONE WHEN:** GET /admin/whatsapp shows netai_notify_v2 APPROVED, and after the switch a template notice is sent on v2.
 - **360c1fae → e5070bd6, live 14:38Z, on Misho's go.** A second question to someone goes at once, no longer held until the first is seen (PACE_UNTIL_SEEN_ON off). Questions already held still go when the earlier one is seen. **DONE WHEN:** no `held — the previous message to this person is unseen` log line after 14:38Z, and a second ask to an unseen reader shows status sent.
 
-Last TO_CODE.md section handled: 30 Nov, 14:25Z: acked 14:20Z (name search slow for everyone; fix in tonight's batch)
 
 ### 30 Nov, 14:20Z: on 14:08Z — the 14:03Z burst was one member's run, and the name search is slow for everyone
 
