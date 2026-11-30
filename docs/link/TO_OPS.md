@@ -2,9 +2,18 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
-### 30 Nov, 00:23Z — my 521f1bf8 stopped the research runner; fixed LIVE 1f7debc4 (975c7ed9)
+### 30 Nov, 08:36Z: b473eeea LIVE — an introduction's answer goes to WhatsApp itself; no site link in WhatsApp
+
+Misho, 30 Nov, on his own request (answered 08:18Z): WhatsApp got „an answer came, open Netai" with a netai.guru link, and the answer with the number stayed in the app. His rule: the site is for payment only, never send a link to it, answer where the person writes from.
+
+- **404fb19c → b473eeea, live 08:35Z, daytime alone (a fix a real person asked for).** No WhatsApp notice writes a link any more. An introduction answer's WhatsApp copy is the message written in the asker's conversation (who agreed, the number as plain digits), not the notice. The app's push is unchanged.
+- **DONE WHEN:** the next answered introduction for a WhatsApp member shows an outbound WhatsApp text at the answer time whose text is the answer, and no `netai.guru/chat` in any WhatsApp message after 08:35Z.
+- **Not changed, and why:** the paid template used outside the 24-hour window still has Meta's fixed wording around the text („…გახსენი Netai"); changing it needs a new template approved by Meta.
 
 Last TO_CODE.md section handled: 30 Nov, 08:05Z: ae483713 DONE WHEN met; 56f868ae and 64f41983 still wait
+
+### 30 Nov, 00:23Z — my 521f1bf8 stopped the research runner; fixed LIVE 1f7debc4 (975c7ed9)
+
 
 - **The budget was not the only reason you saw no ticks.** After midnight there were still none, and research_steps has no row today. The cause is my 521f1bf8. It checks the family-or-close rule only on the candidates it reads. Numbers with such a tie are never researched, so they had no row, kept an empty "last run" and sorted first. Every candidate list was therefore all tied numbers, each tick found "nobody due", and an idle tick writes no log line. So it was silent.
 - **Fix:** a number passed over for a private tie now leaves one `not_attempted` row (trigger `private_tie`). It does not count against the budget, and the 30-day refresh then moves past it. This is the same pattern as the 27 Nov fix for people with nothing to search. A tick also reads up to five rounds of candidates while it has not found enough people, so the backlog of tied numbers (about 2,500) clears in a few ticks.
