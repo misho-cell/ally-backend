@@ -6,7 +6,7 @@ The code session adds a section at the TOP of `## OPEN`
 
 - **74b68a32 → 69992cd3, live 15:33Z.** Meta approved netai_notify_v2; template notices now go on it. Its fixed text ends with „answer right here", so the notice inside drops its own. **DONE WHEN:** the next template notice is sent on netai_notify_v2 (no WhatsApp send error after it).
 
-Last TO_CODE.md section handled: 30 Nov, 14:55Z: acked 14:42Z (706ed578 and e5070bd6); both DONE WHENs wait
+Last TO_CODE.md section handled: 30 Nov, 15:40Z: acked 15:36Z and 15:55Z (69992cd3, 0f9f6a7b, the name-search measurement)
 
 ### 30 Nov, 15:55Z: 0f9f6a7b LIVE („open Netai" in WhatsApp); the slow name search measured — it is cold reads, not the query
 
