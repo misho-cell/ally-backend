@@ -18,6 +18,8 @@ import {
   stemsOf,
   tieOf,
   isInField,
+  onlyThePlace,
+  placeStems,
 } from '../ownContactsInField';
 import { renderPendingMessage } from '../pendingMessages';
 
@@ -241,5 +243,45 @@ describe('the run delivers it after the answer, in WhatsApp too', () => {
 
   it('is never held back as another goal’s item', () => {
     expect(chat).toMatch(/THIS_REPLYS_OWN[^;]*OWN_CONTACTS_KIND/su);
+  });
+});
+
+/** Giorgi, 30 Nov: „a plot of land in Tbilisi … to auction" offered people tied only by „Tbilisi". */
+describe('the request’s place is not its field', () => {
+  const words = 'მიწის ნაკვეთი თბილისში აუქციონი';
+  const row = (n: number, matched: string[]): Record<string, unknown> => ({
+    contact_id: `+99555500010${n}`,
+    name: `Person ${n}`,
+    matched,
+    in_your_contacts: true,
+  });
+
+  it('leaves out a contact whose notes match only the place', () => {
+    const found = ownContactsInField(
+      [
+        {
+          results: [
+            row(1, ['city: Tbilisi']),
+            row(2, ['affiliation: Tbilisi Startup Bureau']),
+            row(3, ['occupation: აუქციონების სახლი, Tbilisi']),
+          ],
+        },
+      ],
+      words,
+      () => true,
+    ).map((c) => c.name);
+    expect(found).toEqual(['Person 3']);
+  });
+
+  it('reads the place from a city note, in either script', () => {
+    const stems = stemsOf(words);
+    const places = placeStems([row(1, ['city: Tbilisi'])], stems);
+    expect([...places]).toEqual(['თბილ']);
+    expect(onlyThePlace(row(2, ['Tbilisi Startup Bureau']), stems, places)).toBe(true);
+    expect(onlyThePlace(row(3, ['აუქციონები, Tbilisi']), stems, places)).toBe(false);
+  });
+
+  it('changes nothing when no note says where anybody lives', () => {
+    expect(placeStems([row(2, ['Tbilisi Startup Bureau'])], stemsOf(words)).size).toBe(0);
   });
 });
