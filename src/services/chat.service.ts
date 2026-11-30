@@ -4849,6 +4849,10 @@ export const ALL_TOOL_DEFINITIONS: Record<string, AnthropicTool> = {
       'Search the web for public information about a person, company, or topic. Use after finding a contact in the database to enrich with LinkedIn, company details, news, or other public info. Also use when the user asks general questions that require up-to-date information.' +
       ' WHEN: for who holds a role now, which firms exist in a category, and whether an organisation is still alive. ' +
       'The first search is written in the language the owner is writing in. When it does not answer, write up to five different searches, choosing each next one yourself (other words, another language, the organisation’s own site, news). ' +
+      // Giorgi, 30 Nov: „who heads Tbilisi's property agency" — 29 searches, each with
+      // site:, quotes, OR, minus signs and a guessed year, and no name; Google answered
+      // the plain question at once.
+      'The FIRST search is the plain question as a person would type it into Google, in the owner’s words („ვინ არის X-ის ხელმძღვანელი", „who heads X") — no site:, no quotes, no OR, no minus signs, no year or predecessor you have guessed. Narrow with those only after the plain question has not answered. ' +
       RULE_280_WEB_LEADS_ARE_PEOPLE +
       ' ' +
       RULE_A_WEB_LEAD_DETAILS +
