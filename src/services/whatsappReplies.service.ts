@@ -101,7 +101,7 @@ export async function sendGoalNewsToWhatsapp(
           ),
           boldNamesFor(userId, threadId),
         ),
-        goalTitle?.trim() || undefined,
+        labelToShow(userId, goalTitle?.trim() || undefined),
       ),
       threadId,
       true,
@@ -122,6 +122,31 @@ export function labelWhatsappThread(threadId: number, goalTitle: string): void {
 /** Pure: the answer under its goal's name, so one chat can hold several goals. */
 export function labelled(text: string, label: string | undefined): string {
   return label === undefined || label === '' ? text : `${label}\n${text}`;
+}
+
+/**
+ * Misho, 30 Nov: „ერთიდაიგივე ტექსტს იმეორებს ხშირად" — five answers in three
+ * minutes, each under the same „თბილისში საოფისე ფართის ქირაობა". The name says
+ * which goal an answer is for; once said, the next answers on that goal do not
+ * repeat it. It is said again when the goal changes, or after a pause long
+ * enough that the person may no longer have it in view.
+ */
+export const LABEL_RESTATED_AFTER_MS = 30 * 60_000;
+const lastLabels = new Map<number, { readonly label: string; readonly at: number }>();
+
+/** The goal's name for this answer, or undefined when the person was just told it. */
+export function labelToShow(
+  userId: number,
+  label: string | undefined,
+  now: number = Date.now(),
+): string | undefined {
+  const own = label?.trim() ?? '';
+  if (own === '') return undefined;
+  const last = lastLabels.get(userId);
+  lastLabels.set(userId, { label: own, at: now });
+  const justSaid =
+    last !== undefined && last.label === own && now - last.at < LABEL_RESTATED_AFTER_MS;
+  return justSaid ? undefined : own;
 }
 
 /**
@@ -228,7 +253,7 @@ export async function deliverOwedWhatsappReply(
           ),
           boldNamesFor(userId, threadId),
         ),
-        threadLabels.get(threadId),
+        labelToShow(userId, threadLabels.get(threadId), now),
       ),
       threadId,
       buttons,

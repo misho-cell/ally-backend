@@ -94,14 +94,15 @@ describe('a new WhatsApp request gets its own conversation', () => {
     await expect(conversationForLine(7, OLD_THREAD, 'რამე')).resolves.toBe(OLD_THREAD);
   });
 
-  it('sends the second answer to WhatsApp, under the goal’s name', async () => {
+  it('sends the second answer to WhatsApp; the goal’s name was said on the first (Misho, 30 Nov)', async () => {
     oweWhatsappReply(8, NEW_THREAD, PHONE, 1_000);
     labelWhatsappThread(NEW_THREAD, 'ფეხბურთის მწვრთნელი');
     await deliverOwedWhatsappReply(8, NEW_THREAD, 'სწრაფი პასუხი', [], 2_000);
     expect(oweSecondWhatsappReply(8, NEW_THREAD, 3_000)).toBe(true);
     await deliverOwedWhatsappReply(8, NEW_THREAD, 'სრული პასუხი', [], 4_000);
     expect(mockReplyInWhatsapp).toHaveBeenCalledTimes(2);
-    expect(mockReplyInWhatsapp.mock.calls[1][2]).toBe('ფეხბურთის მწვრთნელი\nსრული პასუხი');
+    expect(mockReplyInWhatsapp.mock.calls[0][2]).toBe('ფეხბურთის მწვრთნელი\nსწრაფი პასუხი');
+    expect(mockReplyInWhatsapp.mock.calls[1][2]).toBe('სრული პასუხი');
   });
 
   it('owes no second answer to a conversation not asked from WhatsApp, or asked long ago', () => {
