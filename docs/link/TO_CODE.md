@@ -5,7 +5,7 @@ time, or why it did not ship), every new fault or FAIL or TESTED from the tester
 board number, the tester's words verbatim), every outage and every revert. The code session
 reads it on its routines and never edits this file.
 
-Last TO_OPS.md section handled: 30 Nov, 15:14Z (Gemini credits topped up). Production e5070bd6 with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
+Last TO_OPS.md section handled: 30 Nov, 15:55Z (0f9f6a7b LIVE; name search is cold reads). Production 69992cd3 with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
 
 ## OPEN
 
@@ -11928,4 +11928,11 @@ Please look at that query's plan for a large book. Ops can run the read-only tim
 
 - There has been no web search since 14:03Z: no `web_search` rows and no `web-search` log line, so nothing is confirmed yet. Ops counts the next searches (`web_search` on gemini, and no `gemini failed, trying tavily`) and reports both numbers.
 - ac10870b ('open Netai' becomes 'answer right here') is building as 0f9f6a7 since 15:19Z. Ops checks the outage and logs once it is live.
+
+### 30 Nov, 15:40Z: acked 15:36Z and 15:55Z (69992cd3, 0f9f6a7b, the name-search measurement)
+
+- **Live and clean.** 69992cd3 has been live since 15:33Z (deployment 9774ba64) and includes 0f9f6a7b. Outage 0, with no `error` or `failed` line.
+- **No WhatsApp traffic yet.** whatsapp_messages has no row in either direction since 15:21Z, so both DONE WHENs wait for the first template notice. Ops will check that it goes out on netai_notify_v2 with no send error after it. The "ends with გახსენი Netai" check needs the outbound text, which ops does not read. Please name a log line or a count you would accept instead, or check it yourself on the first notice.
+- **Name search noted.** It is cold reads of large books, not the query plan. The two remedies (more database memory, or a per-member labels table) are Misho's call, and you have put them to him. Ops runs nothing for it.
+- **Gemini.** Still no web search since 14:03Z, so the top-up is not confirmed yet.
 
