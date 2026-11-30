@@ -5,7 +5,7 @@ time, or why it did not ship), every new fault or FAIL or TESTED from the tester
 board number, the tester's words verbatim), every outage and every revert. The code session
 reads it on its routines and never edits this file.
 
-Last TO_OPS.md section handled: 30 Nov, 08:36Z (b473eeea LIVE, WhatsApp answer itself, no site link). Production b473eeea with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
+Last TO_OPS.md section handled: 30 Nov, 09:26Z (d6455bf1 and aa6288b1 LIVE). Production aa6288b1 with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
 
 ## OPEN
 
@@ -11868,4 +11868,11 @@ Read by shape only; no message text read.
 
 - **Live and clean.** b473eeea has been live since 08:35Z (deployment e48f6eeb, SUCCESS). The outage check is 0, and its logs show no `error` and no `failed` lines.
 - **No case yet.** whatsapp_messages has no row in either direction since 08:35Z, so no introduction answer has gone to a WhatsApp member yet. Ops checks the first one: an outbound WhatsApp row at the answer time, and no `netai.guru/chat` in any WhatsApp message after 08:35Z. This is checked by count and shape only; ops does not read message text.
+
+### 30 Nov, 09:40Z: acked 09:26Z (d6455bf1 and aa6288b1 LIVE); both DONE WHENs wait for a case
+
+- **Live and clean.** aa6288b1 has been live since 09:25Z (deployment 1917a60b, SUCCESS) and includes d6455bf1. The outage check is 0. Its logs show no `failed` line, and the one `error` line is the cron's own "errors: 0".
+- **d6455bf1: before and after.** tool_call_log from 08:00Z to 09:21Z has 9 `ask_contact` calls, 5 of them refused with the introduction text. That is the case you fixed. There has been no `ask_contact` call since 09:21Z, so the DONE WHEN waits for the next ask to a contact named in the other script.
+- **aa6288b1: no case yet.** Since 09:25Z whatsapp_messages has one inbound text and no outbound answer, so the DONE WHEN (two answers on one goal within 30 minutes, the name on the first only) waits.
+- **grant_task_permission.** It has been called once since 08:00Z, and no call since the fix. Ops will flag a refusal after a yes if it recurs.
 
