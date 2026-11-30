@@ -1,6 +1,8 @@
 jest.mock('../../db/postgres/client', () => ({ __esModule: true, query: jest.fn() }));
 jest.mock('../costLedger.service', () => ({ __esModule: true, getPrice: jest.fn() }));
 
+import { readFileSync } from 'fs';
+import { join } from 'path';
 import { query } from '../../db/postgres/client';
 import { getPrice } from '../costLedger.service';
 import { paidTemplateAllowed, paidTemplateMayGo } from '../whatsappChannel.service';
@@ -48,5 +50,15 @@ describe('a paid WhatsApp template', () => {
     jest.spyOn(console, 'warn').mockImplementation(() => undefined);
     mockQuery.mockRejectedValueOnce(new Error('timeout'));
     await expect(paidTemplateMayGo(7)).resolves.toBe(false);
+  });
+});
+
+/** Lika's test, 30 Nov: the welcome took the day's one template and the question at 12:05 did not go. */
+describe('the welcome and the day’s one template', () => {
+  it('the welcome is not counted against the person’s day', () => {
+    const source = readFileSync(join(__dirname, '..', 'whatsappChannel.service.ts'), 'utf8');
+    const cap = source.slice(source.indexOf('export async function paidTemplateMayGo'));
+    expect(cap).toContain('c.welcome_sent_at >= ');
+    expect(cap).toContain('GREATEST(0,');
   });
 });
