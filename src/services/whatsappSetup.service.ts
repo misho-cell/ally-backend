@@ -1,6 +1,7 @@
 import {
   GRAPH_URL,
   NOTIFY_TEMPLATE,
+  NOTIFY_TEMPLATE_V2,
   TEMPLATE_LANGUAGE,
   WELCOME_TEMPLATE,
 } from './whatsappChannel.service';
@@ -15,6 +16,8 @@ import {
  * WHATSAPP_WABA_ID when set. Nothing here prints the token or a number.
  */
 const NOTIFY_EXAMPLE = 'ნინომ გიპასუხა: კი, გაგაცნობ. https://www.netai.guru/chat/1';
+/** Misho, 30 Nov: no link to the site, the answer where the person writes. */
+const NOTIFY_V2_EXAMPLE = 'ნინომ გიპასუხა: კი, გაგაცნობ ლევანს.';
 
 interface TemplateSpec {
   readonly name: string;
@@ -35,6 +38,13 @@ export const NETAI_TEMPLATES: readonly TemplateSpec[] = [
     category: 'UTILITY',
     body: 'Netai-ში შენს ჩატში ახალი პასუხია:\n\n{{1}}\n\nამ პასუხის სანახავად გახსენი Netai.',
     example: [NOTIFY_EXAMPLE],
+  },
+  {
+    name: NOTIFY_TEMPLATE_V2,
+    category: 'UTILITY',
+    // Misho's wording, approved 30 Nov („შაბლონი გაგზავნე").
+    body: 'Netai-დან ახალი შეტყობინება:\n\n{{1}}\n\nპასუხისთვის აქვე, WhatsApp-ში მოგვწერე.',
+    example: [NOTIFY_V2_EXAMPLE],
   },
   {
     name: WELCOME_TEMPLATE,
