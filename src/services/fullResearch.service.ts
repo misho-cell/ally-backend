@@ -16,6 +16,7 @@ import { relatedTrades } from './tools/relatedTrades';
 import { searchSecondDegree } from './tools/searchSecondDegree';
 import { WordMeanings } from './tools/transliterate';
 import { withoutWithheldPeople } from './withoutWithheldPeople';
+import { surelyInField } from './ownContactsJudge';
 import { placeWordsIn } from './researchPlaces';
 import { researchHasEnough, researchSpentTokens } from './researchStop';
 
@@ -125,10 +126,8 @@ function sizeOf(request: ResearchRequest): DepthSize {
 interface KeptResearch {
   readonly findings: readonly LevelFindings[];
   readonly related: readonly string[];
-  /** The searched words, which pick the label a contact's reason shows. */
-  readonly words: string;
-  /** The request's place: its contacts tied by nothing else are not ways in. */
-  readonly places: readonly string[];
+  /** The owner's contacts the model judged surely in the field (ownContactsJudge). */
+  readonly sureOwn: readonly OwnContactInField[];
   readonly askedAt: Date;
   readonly landedAt: number;
   readonly taskId: number;
@@ -283,6 +282,8 @@ export interface Research {
   readonly related: readonly string[];
   /** The request's place, read from the owner's own contacts (researchPlaces). */
   readonly places: readonly string[];
+  /** The owner's contacts the model judged surely in the field (ownContactsJudge). */
+  readonly sureOwn: readonly OwnContactInField[];
 }
 
 /** What the research searches: the request's words one by one, then each related trade. */
@@ -355,12 +356,51 @@ export function waysFoundIn(
   words: string,
   places: readonly string[] = [],
 ): number {
-  const own = findings.filter((f) => OWN_LEVELS.has(f.level)).flatMap(resultsOf);
-  const ownWays = ownContactsInField(own, words, () => true, places).length;
-  const reached = findings
+  return ownContactsFound(findings, words, places).length + reachedWaysIn(findings);
+}
+
+/** Pure: the people the second circle and further reach, as the answer would list them. */
+export function reachedWaysIn(findings: readonly LevelFindings[]): number {
+  return findings
     .filter((f) => WAY_LEVELS.has(f.level))
     .reduce((sum, f) => sum + peopleListed(narrowestFirst(f), LISTED_PER_LEVEL).length, 0);
-  return ownWays + reached;
+}
+
+/** Pure: every own contact the words tie to the request, before the model reads them. */
+function ownContactsFound(
+  findings: readonly LevelFindings[],
+  words: string,
+  places: readonly string[],
+): OwnContactInField[] {
+  const own = findings.filter((f) => OWN_LEVELS.has(f.level)).flatMap(resultsOf);
+  return ownContactsInField(own, words, () => true, places);
+}
+
+type SureOwnRead = (found: readonly LevelFindings[]) => Promise<OwnContactInField[] | null>;
+
+/**
+ * Misho, 1 Dec: only people surely in the field. Read once, as soon as both own
+ * levels are searched; null before that.
+ */
+function sureOwnOnceJudged(
+  request: ResearchRequest,
+  placesIn: (found: readonly LevelFindings[]) => Promise<string[]>,
+): SureOwnRead {
+  let read: Promise<OwnContactInField[]> | null = null;
+  return (found) => {
+    if (read !== null) return read;
+    if (![...OWN_LEVELS].every((level) => found.some((f) => f.level === level))) {
+      return Promise.resolve(null);
+    }
+    read = placesIn(found).then((places) =>
+      surelyInField(
+        request.ownerLine.trim() === '' ? request.words : request.ownerLine,
+        ownContactsFound(found, request.words, places),
+        { userId: request.userId, threadId: request.threadId },
+      ),
+    );
+    return read;
+  };
 }
 
 /**
@@ -373,14 +413,15 @@ async function levelsUntilEnough(
   specs: readonly LevelSearch[],
   run: (spec: LevelSearch) => Promise<LevelFindings>,
   startedAt: Date,
-  placesIn: (found: readonly LevelFindings[]) => Promise<string[]>,
+  sureOwnIn: SureOwnRead,
 ): Promise<LevelFindings[]> {
   const done: LevelFindings[] = [];
   let next = 0;
   let stopped = false;
   const enough = async (): Promise<boolean> => {
     if (stopped) return true;
-    const ways = waysFoundIn(done, request.words, await placesIn(done));
+    const sure = await sureOwnIn(done);
+    const ways = (sure?.length ?? 0) + reachedWaysIn(done);
     const spent = await researchSpentTokens(request.threadId, startedAt);
     stopped = researchHasEnough(ways, spent);
     if (stopped) {
@@ -414,14 +455,16 @@ export async function researchEveryLevel(
   const run = (spec: LevelSearch): Promise<LevelFindings> =>
     searchLevel(spec, request.words, words.singles, deadline);
   const placesIn = placesOnceRead();
+  const sureOwnIn = sureOwnOnceJudged(request, placesIn);
   const findings =
     request.depth === ResearchDepth.Auto
-      ? await levelsUntilEnough(request, specs, run, new Date(now), placesIn)
+      ? await levelsUntilEnough(request, specs, run, new Date(now), sureOwnIn)
       : await inTurnsOf(LEVELS_AT_ONCE, specs, run);
   return {
     findings: findings.map((found) => withoutWithheld(found, request.withheld)),
     related: words.related,
     places: await placesIn(findings),
+    sureOwn: (await sureOwnIn(findings)) ?? [],
   };
 }
 
@@ -523,7 +566,7 @@ export async function runFullResearch(
   now: () => number = Date.now,
 ): Promise<boolean> {
   try {
-    const { findings, related, places } = await researchEveryLevel(request);
+    const { findings, related, places, sureOwn } = await researchEveryLevel(request);
     // eslint-disable-next-line no-console
     console.info(
       `[full-research] thread ${request.threadId}: related ${related.length}, ` +
@@ -532,8 +575,7 @@ export async function runFullResearch(
     kept.set(request.threadId, {
       findings,
       related,
-      words: request.words,
-      places,
+      sureOwn,
       askedAt: request.askedAt,
       landedAt: now(),
       taskId: request.taskId,
@@ -795,20 +837,16 @@ const OWN_LEVELS: ReadonlySet<ResearchLevel> = new Set([ResearchLevel.Own, Resea
 
 /** Misho, 24 Nov: every own contact tied to this, beyond the few the answers give. */
 export function ownContactsLeft(
-  findings: readonly LevelFindings[],
-  words: string,
+  sureOwn: readonly OwnContactInField[],
   replies: string,
   contacted: { readonly asked: ReadonlySet<string>; readonly introduced: ReadonlySet<string> },
-  places: readonly string[] = [],
 ): OwnContactInField[] {
-  const results = findings.filter((f) => OWN_LEVELS.has(f.level)).flatMap(resultsOf);
-  const left = (phone: string, name: string): boolean => {
-    const digits = phoneDigits(phone);
-    const lower = name.toLocaleLowerCase();
+  return sureOwn.filter((c) => {
+    const digits = phoneDigits(c.phone);
+    const lower = c.name.toLocaleLowerCase();
     const given = [...lower].length >= MIN_NAME_CHARS && replies.includes(lower);
     return !given && !contacted.asked.has(digits) && !contacted.introduced.has(digits);
-  };
-  return ownContactsInField(results, words, left, places);
+  });
 }
 
 /** The findings for this conversation, once, marked as they stand now; null when none wait. */
@@ -842,12 +880,6 @@ export async function takeResearch(
     ),
     results: waiting.findings.flatMap(resultsOf),
     people,
-    ownContacts: ownContactsLeft(
-      waiting.findings,
-      waiting.words,
-      replies,
-      contacted,
-      waiting.places,
-    ),
+    ownContacts: ownContactsLeft(waiting.sureOwn, replies, contacted),
   };
 }
