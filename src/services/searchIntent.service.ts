@@ -65,6 +65,37 @@ export interface IntentOrigin {
   readonly threadId: number;
 }
 
+/** The small model's one-word reading of the owner's line under `prompt`; throws on failure. */
+async function oneWordReading(
+  prompt: string,
+  ownerLine: string,
+  origin: IntentOrigin,
+): Promise<string> {
+  const { default: anthropic } = await import('../config/anthropic');
+  const response = await anthropic.messages.create(
+    {
+      model: INTENT_MODEL,
+      ...noThinkingFor(INTENT_MODEL),
+      max_tokens: INTENT_MAX_TOKENS,
+      system: prompt,
+      messages: [{ role: 'user', content: ownerLine.trim().slice(0, MAX_LINE_CHARS) }],
+    },
+    { timeout: INTENT_TIMEOUT_MS },
+  );
+  await recordClaudeUsage({
+    userId: origin.userId,
+    kind: 'search_intent',
+    model: INTENT_MODEL,
+    usage: response.usage,
+    threadId: origin.threadId,
+    runId: origin.runId,
+  }).catch((err: unknown) => {
+    // eslint-disable-next-line no-console
+    console.warn('[search-intent] usage not recorded:', (err as Error).message);
+  });
+  return answerText(response.content);
+}
+
 /** What kind of message the owner wrote; None on any failure. */
 export async function readSearchIntent(
   ownerLine: string,
@@ -72,32 +103,43 @@ export async function readSearchIntent(
 ): Promise<SearchIntent> {
   if (ownerLine.trim() === '') return SearchIntent.None;
   try {
-    const { default: anthropic } = await import('../config/anthropic');
-    const response = await anthropic.messages.create(
-      {
-        model: INTENT_MODEL,
-        ...noThinkingFor(INTENT_MODEL),
-        max_tokens: INTENT_MAX_TOKENS,
-        system: INTENT_PROMPT,
-        messages: [{ role: 'user', content: ownerLine.trim().slice(0, MAX_LINE_CHARS) }],
-      },
-      { timeout: INTENT_TIMEOUT_MS },
-    );
-    await recordClaudeUsage({
-      userId: origin.userId,
-      kind: 'search_intent',
-      model: INTENT_MODEL,
-      usage: response.usage,
-      threadId: origin.threadId,
-      runId: origin.runId,
-    }).catch((err: unknown) => {
-      // eslint-disable-next-line no-console
-      console.warn('[search-intent] usage not recorded:', (err as Error).message);
-    });
-    return intentFromAnswer(answerText(response.content));
+    return intentFromAnswer(await oneWordReading(INTENT_PROMPT, ownerLine, origin));
   } catch (err) {
     // eslint-disable-next-line no-console
     console.error('[search-intent] not read:', (err as Error).message);
     return SearchIntent.None;
+  }
+}
+
+/**
+ * Misho, 1 Dec: „if I ask you to search again, give me both answers" — and,
+ * the same evening, a complaint about someone offered („Ako migrates
+ * databases, what has he to do with it?") and „whom do you advise we write
+ * to?" were each searched as new requests. Inside a goal's conversation only
+ * a line that itself asks for a search is one.
+ */
+const SEARCH_AGAIN_PROMPT =
+  'An owner is in an ongoing conversation with their networking assistant about one goal. ' +
+  'Read their new message and answer with exactly one word.\n' +
+  'yes — the message itself asks the assistant to search or find: search again, look for ' +
+  'more or other people, find someone for a new or changed need.\n' +
+  'no — anything else: a question or a complaint about someone or something already offered, ' +
+  'asking for advice on whom to write or what to do, a choice, a correction, an answer to the ' +
+  "assistant's question, thanks.";
+
+/** Pure: whether the one-word answer says yes. */
+export function saysYes(answer: string): boolean {
+  return answer.trim().toLowerCase().startsWith('yes');
+}
+
+/** Whether a line in a goal's conversation asks for a search; false on any failure. */
+export async function asksToSearchAgain(ownerLine: string, origin: IntentOrigin): Promise<boolean> {
+  if (ownerLine.trim() === '') return false;
+  try {
+    return saysYes(await oneWordReading(SEARCH_AGAIN_PROMPT, ownerLine, origin));
+  } catch (err) {
+    // eslint-disable-next-line no-console
+    console.error('[search-intent] search-again not read:', (err as Error).message);
+    return false;
   }
 }

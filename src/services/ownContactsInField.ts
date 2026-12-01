@@ -43,8 +43,6 @@ export interface OwnContactInField {
   readonly hits: number;
   /** The work their own profile states, for the model only; '' when none. */
   readonly work?: string;
-  /** Found through the words other people saved them under; never shown to the owner. */
-  readonly othersSay?: string;
 }
 
 /** A tag shown in the reason, at most this many. */
@@ -301,7 +299,6 @@ export function ownContactsInField(
       tie: better ? tie : seen.tie,
       hits: (seen?.hits ?? 0) + 1,
       work: seen?.work || workOf(row),
-      othersSay: seen?.othersSay || (text(row.others_saved_as) ?? ''),
     });
   }
   return [...byPhone.values()]

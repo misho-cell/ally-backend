@@ -304,8 +304,6 @@ describe('the model reads every contact the words found (Misho, 1 Dec)', () => {
       [],
       false,
     );
-    expect(forJudge.map((c) => [c.name, c.work, c.othersSay])).toEqual([
-      ['Tornike A', 'Board Member, ARCI', 'დეველოპერი'],
-    ]);
+    expect(forJudge.map((c) => [c.name, c.work])).toEqual([['Tornike A', 'Board Member, ARCI']]);
   });
 });

@@ -21,10 +21,9 @@ describe('a line in a conversation whose goal is open', () => {
     expect(chat).toContain(
       ': startOpeningSearches(userId, requestLine, runId, threadId, null, followUpGoal);',
     );
-    // With no goal of the run's own, the opening asks searchIntent first.
-    expect(chat).toContain(
-      'taskId !== null ? Promise.resolve(true) : webIsWanted(userId, goalText, runId, threadId);',
-    );
+    // With no goal of the run's own, the opening asks first; in a goal's conversation, strictly.
+    expect(chat).toContain('? searchAskedAgain(userId, goalText, runId, threadId)');
+    expect(chat).toContain(': webIsWanted(userId, goalText, runId, threadId);');
     expect(chat).toContain('!ownerAbsent && !followUp && worldAnswerIsDue(');
   });
 

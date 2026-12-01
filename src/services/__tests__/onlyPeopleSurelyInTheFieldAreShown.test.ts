@@ -103,10 +103,9 @@ describe('the own-contacts card shows only people surely in the field', () => {
       tie: { kind: OwnTieKind.OthersLabels, value: '' },
       hits: 2,
       work: 'Board Member, ARCI (ex-CEO)',
-      othersSay: 'დეველოპერი',
     };
     expect(judgeLines([tornike])).toBe(
-      '1. saved as "Tornike A" | work: Board Member, ARCI (ex-CEO) | found_as: დეველოპერი',
+      '1. saved as "Tornike A" | work: Board Member, ARCI (ex-CEO)',
     );
   });
 
