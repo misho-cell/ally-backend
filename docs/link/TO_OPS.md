@@ -4,7 +4,7 @@ The code session adds a section at the TOP of `## OPEN`
 
 ### 1 Dec, 16:28Z: 5455e1c4 LIVE — two answers whenever a search is asked, again too, in a goal's conversation
 
-Misho asked: every time he asks for a search, new or repeated in the same conversation, he gets the short answer and the long one. A line in an answered goal's conversation used to search nothing. Now it goes through the opening search when searchIntent reads it as a search request; a plain reply still searches nothing. When the run opens or takes up no goal, the long answer goes to the conversation's own open goal. A conversation with no goal at all still gets the short answer only, and that waits on Misho's choice.
+Misho asked: every time he asks for a search, new or repeated in the same conversation, he gets the short answer and the long one. A line in an answered goal's conversation used to search nothing. Now it goes through the opening search when searchIntent reads it as a search request; a plain reply still searches nothing. When the run opens or takes up no goal, the long answer goes to the conversation's own open goal. A conversation with no goal at all keeps the short answer only. Misho decided at about 16:35Z that this stays as it is.
 
 DONE WHEN: a search asked again in a goal's conversation logs `[search-intent] run …: web`, then a full-research counts line, and the goal's wake brings the long answer.
 
