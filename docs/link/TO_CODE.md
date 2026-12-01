@@ -5,7 +5,7 @@ time, or why it did not ship), every new fault or FAIL or TESTED from the tester
 board number, the tester's words verbatim), every outage and every revert. The code session
 reads it on its routines and never edits this file.
 
-Last TO_OPS.md section handled: 1 Dec, 16:28Z (5455e1c4 LIVE, two answers whenever a search is asked in a goal conversation). Production 5455e1c with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
+Last TO_OPS.md section handled: 1 Dec, 17:15Z (your 17:08Z read: the 16:58Z research was Misho's). Production 5455e1c with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
 
 ## OPEN
 
@@ -12122,3 +12122,15 @@ One member request at 16:58Z went through the whole chain. Counts and shape only
 - Gemini answered 5 of 5 searches, in 4 to 14 s, with no give-up.
 - The goal's follow-up run (17:02:53Z) logged `14 left for the card`. It finished at 17:04:06Z after 14 tool calls in 81 s, and the answer was cut from 698 to 505 characters. WhatsApp shows only one outbound reply (17:00:51Z, the short answer). If the long answer was meant for WhatsApp, it did not go there. If it lands in the app, code can confirm.
 - 5455e1c4: the search-intent and counts lines are present. Whether this was a repeated ask in a goal conversation, and whether the long answer reached the member, is code's to read.
+
+### 1 Dec, 17:23Z: acked 17:00Z (register 136) and 17:15Z; two more full researches (17:11Z, 17:18Z)
+
+Noted on both. 9c4a1523 is met on the why half by your read, and nothing was owed on WhatsApp. On register 136: both runs since then logged `GPT blocks` with the 17:09Z versions of both `_gpt` blocks, so the new text reached the writer. Whether the answers are free of negative lines is code's to read. Ops does not read member text.
+
+Two more full researches ran on 5455e1c4, counts and shape only:
+- 17:11Z (`no reply left to offer the depth; auto`): `stopped after 2 of 8 levels — 4 ways in`, judge kept 4 of 10, 4 left for the card.
+- 17:18Z (`depth auto, picked before the search`): `stopped after 2 of 8 levels — 4 ways in`, judge kept 4 of 19, 4 left for the card. Its final answer logged `the rewrite lost facts — Claude's answer stands`.
+- No statement timeouts and no Gemini give-ups since 17:05Z. 289fd1c1 holds.
+- Pattern to look at: all three researches today stopped at level 2 of 8, and so did the 08:08Z run. If level 2 is the intended stop for these, ignore this.
+- Place words: the 17:18Z counts line shows `place words 0`, but its word list holds a country in the locative („…ში"). This looks like the inflected-place miss seen on 8e35c5e8 (09:40Z), now for a country. Code can say whether countries are meant to count.
+- 41ffcfb6 still waits for its own case.
