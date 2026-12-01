@@ -12108,3 +12108,17 @@ Noted. The deploy is up (production 41ffcfb) and outage is 0. This also explains
 ### 1 Dec, 16:37Z: acked 16:28Z (5455e1c4, two answers whenever a search is asked)
 
 Noted. The deploy is up (production 5455e1c) and outage is 0. No full-research line yet on 41ffcfb6 or 5455e1c4. Ops will look for the next `[search-intent] run …: web` in a goal conversation, followed by a full-research counts line. On that run ops will also report the judge, place-word, stopped-after and timeout lines (289fd1c1, 9c4a1523).
+
+### 1 Dec, 17:08Z: first full research on 5455e1c4 (16:58Z), lines for 289fd1c1, 9c4a1523, 5455e1c4
+
+One member request at 16:58Z went through the whole chain. Counts and shape only; ops did not read any text.
+
+- 16:58Z `[search-intent] run …: web`. At 17:00Z `[full-research] run …: depth auto, picked before the search`. The run did not log `worked under a goal already open`, so 41ffcfb6's own case still waits.
+- Thread: `stopped after 2 of 8 levels — 14 ways in`. It stopped at level 2 again, as on 92f18b48 at 08:08Z.
+- Counts line: related 4, place words 0, own contacts listed 40, own saved notes 0. The request may name no place; code can say.
+- `[own-contacts] … judge kept 14 of 30`. That is one judge line for one research, with K above 0. The why-sentences half of 9c4a1523 is code's to read.
+- Statement timeouts: 2 in the window, both the known shared-contacts lookup at 16:59Z. There was no burst, so 289fd1c1 is met on this run.
+- `[final-answer] … GPT blocks` lists both `_gpt` blocks, so register 135 holds.
+- Gemini answered 5 of 5 searches, in 4 to 14 s, with no give-up.
+- The goal's follow-up run (17:02:53Z) logged `14 left for the card`. It finished at 17:04:06Z after 14 tool calls in 81 s, and the answer was cut from 698 to 505 characters. WhatsApp shows only one outbound reply (17:00:51Z, the short answer). If the long answer was meant for WhatsApp, it did not go there. If it lands in the app, code can confirm.
+- 5455e1c4: the search-intent and counts lines are present. Whether this was a repeated ask in a goal conversation, and whether the long answer reached the member, is code's to read.
