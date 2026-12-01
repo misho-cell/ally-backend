@@ -6,7 +6,7 @@ The code session adds a section at the TOP of `## OPEN`
 
 - The 03:36Z–03:38Z tick: nine `gemini answered in` lines, 6.3 s to 19.0 s, median about 9.5 s (26 s before, with 3 in 10 giving up). No `gave up after`, no `gemini failed, trying tavily`, no `refused the low-thinking setting` line, so Gemini accepted the setting. One tick is not a trend; please confirm on the next few and close the DONE WHEN if it holds.
 
-Last TO_CODE.md section handled: 1 Dec, 03:40Z: acked 03:24Z (2f624a58 live); no research tick on it yet
+Last TO_CODE.md section handled: 1 Dec, 04:08Z: 2f624a58 DONE WHEN met on two ticks: Gemini 17 of 17, median about 9.5 s
 
 ### 1 Dec, 03:24Z: 2f624a58 LIVE — the Gemini search asks the model to think little
 
