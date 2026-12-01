@@ -414,6 +414,7 @@ async function levelsUntilEnough(
   run: (spec: LevelSearch) => Promise<LevelFindings>,
   startedAt: Date,
   sureOwnIn: SureOwnRead,
+  placesIn: PlacesRead,
 ): Promise<LevelFindings[]> {
   const done: LevelFindings[] = [];
   let next = 0;
@@ -421,7 +422,9 @@ async function levelsUntilEnough(
   const enough = async (): Promise<boolean> => {
     if (stopped) return true;
     const sure = await sureOwnIn(done);
-    const ways = (sure?.length ?? 0) + reachedWaysIn(done);
+    const places = await placesIn(done);
+    const reached = reachedWaysIn(done.map((found) => withoutPlaceWords(found, places)));
+    const ways = (sure?.length ?? 0) + reached;
     const spent = await researchSpentTokens(request.threadId, startedAt);
     stopped = researchHasEnough(ways, spent);
     if (stopped) {
@@ -452,24 +455,58 @@ export async function researchEveryLevel(
   const deadline = now + RESEARCH_BUDGET_MS;
   const words = await researchWordsFor(request);
   const specs = levelSearches(request, words);
-  const run = (spec: LevelSearch): Promise<LevelFindings> =>
-    searchLevel(spec, request.words, words.singles, deadline);
+  const run = oneNetworkLevelAtATime(
+    (spec: LevelSearch): Promise<LevelFindings> =>
+      searchLevel(spec, request.words, words.singles, deadline),
+  );
   const placesIn = placesOnceRead();
   const sureOwnIn = sureOwnOnceJudged(request, placesIn);
   const findings =
     request.depth === ResearchDepth.Auto
-      ? await levelsUntilEnough(request, specs, run, new Date(now), sureOwnIn)
+      ? await levelsUntilEnough(request, specs, run, new Date(now), sureOwnIn, placesIn)
       : await inTurnsOf(LEVELS_AT_ONCE, specs, run);
+  const places = await placesIn(findings);
   return {
-    findings: findings.map((found) => withoutWithheld(found, request.withheld)),
+    findings: findings.map((found) =>
+      withoutPlaceWords(withoutWithheld(found, request.withheld), places),
+    ),
     related: words.related,
-    places: await placesIn(findings),
+    places,
     sureOwn: (await sureOwnIn(findings)) ?? [],
   };
 }
 
+/**
+ * Ops, 1 Dec 10:25Z: the second circle and levels 3-5 ran side by side on one
+ * large book and set off about fifty statement timeouts in 21 seconds. The
+ * levels that walk the owner's network now take turns; a light level may still
+ * run beside one.
+ */
+export function oneNetworkLevelAtATime<S extends { readonly byWord: boolean }, R>(
+  run: (spec: S) => Promise<R>,
+): (spec: S) => Promise<R> {
+  let turns: Promise<unknown> = Promise.resolve();
+  return (spec) => {
+    if (!spec.byWord) return run(spec);
+    const turn = turns.then(() => run(spec));
+    turns = turn.catch(() => undefined);
+    return turn;
+  };
+}
+
+/**
+ * Pure: a level without what the place word alone found. Who is in a city says
+ * nothing of their field: they are neither listed nor counted as ways in.
+ */
+export function withoutPlaceWords(found: LevelFindings, places: readonly string[]): LevelFindings {
+  if (found.byWord === undefined || places.length === 0) return found;
+  return { ...found, byWord: found.byWord.filter((w) => !places.includes(w.word)) };
+}
+
+type PlacesRead = (found: readonly LevelFindings[]) => Promise<string[]>;
+
 /** The request's place, read once, as soon as the owner's own contacts are searched. */
-function placesOnceRead(): (found: readonly LevelFindings[]) => Promise<string[]> {
+function placesOnceRead(): PlacesRead {
   let read: Promise<string[]> | null = null;
   return (found) => {
     if (read !== null) return read;

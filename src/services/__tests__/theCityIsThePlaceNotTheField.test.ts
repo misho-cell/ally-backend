@@ -1,5 +1,11 @@
 import { query } from '../../db/postgres/client';
-import { LevelFindings, ResearchLevel, waysFoundIn } from '../fullResearch.service';
+import {
+  LevelFindings,
+  oneNetworkLevelAtATime,
+  ResearchLevel,
+  waysFoundIn,
+  withoutPlaceWords,
+} from '../fullResearch.service';
 import { isInField, ownContactsInField, stemsOf } from '../ownContactsInField';
 import {
   broadWordsIn,
@@ -102,5 +108,47 @@ describe('the request’s city is its place, not its field', () => {
     expect(isInField({ phone: '+995500000302', name: 'Y', tags: ['დიზაინერს'] }, georgian)).toBe(
       true,
     );
+  });
+
+  it('what the city alone found is neither listed nor counted (ops, 1 Dec 10:25Z)', () => {
+    const own = ownLevel(39, 2);
+    expect(withoutPlaceWords(own, [CITY]).byWord?.map((w) => w.word)).toEqual([TRADE]);
+    expect(withoutPlaceWords(own, [])).toBe(own);
+    const plain: LevelFindings = { level: ResearchLevel.Web, result: null };
+    expect(withoutPlaceWords(plain, [CITY])).toBe(plain);
+  });
+});
+
+describe('the levels that walk the network take turns (ops, 1 Dec 10:25Z)', () => {
+  it('never runs two network levels at once, while a light one may run beside', async () => {
+    let running = 0;
+    let most = 0;
+    const order: string[] = [];
+    const run = oneNetworkLevelAtATime(async (spec: { byWord: boolean; name: string }) => {
+      running += spec.byWord ? 1 : 0;
+      most = Math.max(most, running);
+      order.push(`start ${spec.name}`);
+      await new Promise((resolve) => setImmediate(resolve));
+      running -= spec.byWord ? 1 : 0;
+      order.push(`end ${spec.name}`);
+      return spec.name;
+    });
+    const done = await Promise.all([
+      run({ byWord: true, name: 'second' }),
+      run({ byWord: true, name: 'further' }),
+      run({ byWord: false, name: 'needs' }),
+    ]);
+    expect(done).toEqual(['second', 'further', 'needs']);
+    expect(most).toBe(1);
+    expect(order.indexOf('start further')).toBeGreaterThan(order.indexOf('end second'));
+  });
+
+  it('a failed turn does not hold back the next', async () => {
+    const run = oneNetworkLevelAtATime(async (spec: { byWord: boolean; fail: boolean }) => {
+      if (spec.fail) throw new Error('timeout');
+      return 'ok';
+    });
+    await expect(run({ byWord: true, fail: true })).rejects.toThrow('timeout');
+    await expect(run({ byWord: true, fail: false })).resolves.toBe('ok');
   });
 });

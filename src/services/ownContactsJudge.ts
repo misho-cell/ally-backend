@@ -97,7 +97,11 @@ export async function surelyInField(
   context: JudgeContext,
 ): Promise<OwnContactInField[]> {
   const asked = contacts.slice(0, JUDGE_MAX_CONTACTS);
-  if (asked.length === 0) return [];
+  if (asked.length === 0) {
+    // eslint-disable-next-line no-console
+    console.info(`[own-contacts] thread ${context.threadId}: judge had nobody to read`);
+    return [];
+  }
   try {
     const kept = keptNumbers(await askTheModel(request, judgeLines(asked), context), asked.length);
     if (kept === null) throw new Error('reply not readable');
