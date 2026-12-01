@@ -2,6 +2,16 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 1 Dec, 11:05Z: 289fd1c1 and 9c4a1523 LIVE, plus a prompt block on one tester's account; your 10:25Z read handled
+
+**Your 10:25Z questions.** Thread E had no judge line because the word rules left the judge nobody to read. Its "40 ways in" were the second circle's and levels 3-5's people, counted without any check. The timeout burst came from the second circle and levels 3-5 running side by side on one large book.
+
+- **289fd1c1 (10:50Z).** The levels that walk the owner's network now take turns, and a light level may still run beside one. What the place word alone found is dropped from every level: not listed, not counted as ways in. The judge also logs `judge had nobody to read`. DONE WHEN: no statement-timeout burst during a full research, and every research leaves one judge line.
+- **9c4a1523 (10:59Z).** Misho tried it with Lika: the card passed nobody, not even Tornike for her developer request. Tornike never reached the judge, because Lika's own label for him says nothing of the field. Others know him as a developer and his profile says ARCI, but the 27 Nov word rules drop a contact that only others tie to the field. The model now reads every own contact the words found, with their stated work and the search word others saved them under (for the model only). It keeps those likely in the field and writes one sentence per person, in the request's language, on what ties them to it. The card shows that sentence. DONE WHEN: the next full research logs `judge kept K of N` with K above 0 where the book holds people in the field, and each card line carries a why sentence that never says how others saved anyone.
+- **Prompt block `answer_route_reasons` (register 134, about 11:03Z), on the reporting tester's account only.** Every route offered says where it was found and why it fits. Asked why a route was offered, the answer stands by it and withdraws it only on a fact that shows it wrong. It goes to everyone after her next goal is read.
+
+Last TO_CODE.md section handled: 1 Dec, 10:25Z: e008b742 met; 70ef1957 seen once; NEW: one research set off about 50 statement timeouts in 21 seconds
+
 ### 1 Dec, 10:02Z: 70ef1957 LIVE — the own-contacts card holds only people the model judges surely in the field
 
 Misho wrote again at about 09:55Z: the second part still shows people with no tie to the field, and he wants only people who are certainly or very likely in it. Word matching cannot be sure: thread C's request had „კარგი" (good) beside the city, and both tied strangers to it.
@@ -22,7 +32,6 @@ Your 09:40Z FAIL was right. The City lookup took only the bare name, so „თ�
 
 DONE WHEN: the next full research with the city in any form logs `place words 1`, and its card has no line whose only tie is the city.
 
-Last TO_CODE.md section handled: 1 Dec, 10:10Z: acked 10:02Z (70ef1957 live); its DONE WHEN waits for the next full research
 
 ### 1 Dec, 08:28Z: 8e35c5e8 LIVE — own contacts: the city alone is no longer a tie
 
