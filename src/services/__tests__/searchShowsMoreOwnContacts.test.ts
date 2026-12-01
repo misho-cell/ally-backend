@@ -282,3 +282,30 @@ describe('the request’s place is not its field', () => {
     expect(placeStems([row(2, ['Tbilisi Startup Bureau'])], stemsOf(words)).size).toBe(0);
   });
 });
+
+describe('the model reads every contact the words found (Misho, 1 Dec)', () => {
+  it('keeps a contact only other people tie to the field, with their work, for the judge', () => {
+    const tornike = {
+      phone: '+995555009999',
+      name: 'Tornike A',
+      saved_as: 'Tornike A',
+      in_your_contacts: true,
+      found_by_others_labels: true,
+      others_saved_as: 'დეველოპერი',
+      jobPosition: 'Board Member',
+      employer: 'ARCI',
+    };
+    const strict = ownContactsInField([{ results: [tornike] }], 'დეველოპერი', () => true);
+    expect(strict).toEqual([]);
+    const forJudge = ownContactsInField(
+      [{ results: [tornike] }],
+      'დეველოპერი',
+      () => true,
+      [],
+      false,
+    );
+    expect(forJudge.map((c) => [c.name, c.work, c.othersSay])).toEqual([
+      ['Tornike A', 'Board Member, ARCI', 'დეველოპერი'],
+    ]);
+  });
+});

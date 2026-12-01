@@ -25,6 +25,8 @@ export enum OwnTieKind {
   OthersLabels = 'others',
   /** Found, with nothing about them that may be said (their own self-description). */
   Plain = 'plain',
+  /** Misho, 1 Dec: the model read them and says, in the owner's terms, why they fit. */
+  Judged = 'judged',
 }
 
 export interface OwnTie {
@@ -39,6 +41,10 @@ export interface OwnContactInField {
   readonly tie: OwnTie;
   /** How many of the research's own-contact searches found them. */
   readonly hits: number;
+  /** The work their own profile states, for the model only; '' when none. */
+  readonly work?: string;
+  /** Found through the words other people saved them under; never shown to the owner. */
+  readonly othersSay?: string;
 }
 
 /** A tag shown in the reason, at most this many. */
@@ -143,6 +149,7 @@ export function tieOf(row: Row, stems: readonly string[]): OwnTie {
 
 /** How much a reason says: the owner's own words first, a bare mention last. */
 const TIE_STRENGTH: Readonly<Record<OwnTieKind, number>> = {
+  [OwnTieKind.Judged]: 5,
   [OwnTieKind.Label]: 4,
   [OwnTieKind.Note]: 3,
   [OwnTieKind.Work]: 2,
@@ -169,6 +176,13 @@ function nameOf(row: Row): string | null {
 }
 
 /** A stem in a value, in either script: „Tbilisi" carries „თბილ". */
+/** The work a row's own profile states, '' when none. */
+function workOf(row: Row): string {
+  return [text(row.jobPosition), text(row.employer)]
+    .filter((w): w is string => w !== null)
+    .join(', ');
+}
+
 /** Pure: how many of a word's first letters a tag must carry. */
 function stemLength(letters: number): number {
   return Math.max(STEM_LETTERS, Math.ceil(letters * STEM_SHARE));
@@ -257,6 +271,7 @@ export function ownContactsInField(
   words: string,
   left: (phone: string, name: string) => boolean,
   placeWords: readonly string[] = [],
+  strict: boolean = true,
 ): OwnContactInField[] {
   const allStems = stemsOf(words);
   const rows = results.flatMap(personRecordsIn);
@@ -269,12 +284,14 @@ export function ownContactsInField(
     const name = nameOf(row);
     if (phone === null || name === null || !isOwnContact(row) || !isInField(row, stems)) continue;
     const tie = tieOf(row, stems);
-    if (!SAYS_WHY.has(tie.kind)) continue;
+    // Misho, 1 Dec: the model reads every contact the words found, with what
+    // other people call them; only the card's own word rules stay strict.
+    if (strict && !SAYS_WHY.has(tie.kind)) continue;
     // Lika, 27 Nov (third review): a bookkeeper and a lawyer under „office to
     // rent" — found by other people's labels, shown with their own unrelated
     // job. The reason shown must itself carry the field; the owner's own note
     // matched the search, so it does.
-    if (tie.kind !== OwnTieKind.Note && !carries([tie.value], stems)) continue;
+    if (strict && tie.kind !== OwnTieKind.Note && !carries([tie.value], stems)) continue;
     const digits = phoneDigits(phone);
     const seen = byPhone.get(digits);
     const better = seen === undefined || TIE_STRENGTH[tie.kind] > TIE_STRENGTH[seen.tie.kind];
@@ -283,6 +300,8 @@ export function ownContactsInField(
       name: seen?.name ?? name,
       tie: better ? tie : seen.tie,
       hits: (seen?.hits ?? 0) + 1,
+      work: seen?.work || workOf(row),
+      othersSay: seen?.othersSay || (text(row.others_saved_as) ?? ''),
     });
   }
   return [...byPhone.values()]

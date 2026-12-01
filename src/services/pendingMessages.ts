@@ -308,6 +308,8 @@ const TEXTS: Record<'ka' | 'en', PendingTexts> = {
           return `შენი შენიშვნა: „${value}"`;
         case OwnTieKind.Work:
           return `სამსახური: ${value}`;
+        case OwnTieKind.Judged:
+          return value === '' ? null : value;
         case OwnTieKind.OthersLabels:
           return 'სხვების ტელეფონში ამ სფეროსთან არის შენახული';
         default:
@@ -403,6 +405,8 @@ const TEXTS: Record<'ka' | 'en', PendingTexts> = {
           return `your note: „${value}"`;
         case OwnTieKind.Work:
           return `works as ${value}`;
+        case OwnTieKind.Judged:
+          return value === '' ? null : value;
         case OwnTieKind.OthersLabels:
           return 'other people have them saved under this';
         default:

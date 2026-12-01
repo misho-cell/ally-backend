@@ -10,7 +10,7 @@ jest.mock('../costLedger.service', () => ({
 
 import { readFileSync } from 'fs';
 import { join } from 'path';
-import { JUDGE_MAX_CONTACTS, judgeLines, keptNumbers, surelyInField } from '../ownContactsJudge';
+import { JUDGE_MAX_CONTACTS, judgeLines, keptReasons, surelyInField } from '../ownContactsJudge';
 import { OwnContactInField, OwnTieKind } from '../ownContactsInField';
 
 const contact = (n: number, value: string): OwnContactInField => ({
@@ -46,12 +46,15 @@ describe('the own-contacts card shows only people surely in the field', () => {
     const builder = contact(1, 'მშენებელი');
     const stranger = contact(2, 'კარგი ბიჭი');
     const firm = contact(3, 'სამშენებლო კომპანია');
-    replying('{"keep":[3,1]}');
+    replying('{"keep":[{"n":3,"why":"სამშენებლო კომპანიაა"},{"n":1,"why":""}]}');
     const kept = await surelyInField(REQUEST, [builder, stranger, firm], CONTEXT);
-    expect(kept).toEqual([builder, firm]);
+    expect(kept).toEqual([
+      builder,
+      { ...firm, tie: { kind: OwnTieKind.Judged, value: 'სამშენებლო კომპანიაა' } },
+    ]);
     const sent = mockCreate.mock.calls[0][0] as { messages: { content: string }[] };
     expect(sent.messages[0].content).toContain(REQUEST);
-    expect(sent.messages[0].content).toContain('2. saved as "Person 2" | label: კარგი ბიჭი');
+    expect(sent.messages[0].content).toContain('2. saved as "Person 2" | label: კარგი ბიჭი\n');
     expect(sent.messages[0].content).not.toContain('+995');
     expect(mockRecord).toHaveBeenCalledWith(expect.objectContaining({ threadId: 11 }));
   });
@@ -72,26 +75,39 @@ describe('the own-contacts card shows only people surely in the field', () => {
     expect(await surelyInField(REQUEST, [], CONTEXT)).toEqual([]);
     expect(mockCreate).not.toHaveBeenCalled();
     const many = Array.from({ length: JUDGE_MAX_CONTACTS + 5 }, (_, i) => contact(i, 'მშენებელი'));
-    replying('{"keep":[1]}');
+    replying('{"keep":[{"n":1,"why":""}]}');
     expect(await surelyInField(REQUEST, many, CONTEXT)).toEqual([many[0]]);
     const sent = mockCreate.mock.calls[0][0] as { messages: { content: string }[] };
     expect(sent.messages[0].content).not.toContain(`${JUDGE_MAX_CONTACTS + 1}. saved as`);
   });
 
-  it('reads the kept numbers strictly', () => {
-    expect(keptNumbers('{"keep":[1,2]}', 3)).toEqual(new Set([1, 2]));
-    expect(keptNumbers('ok {"keep":[0,4,2,"3",1.5]} done', 3)).toEqual(new Set([2]));
-    expect(keptNumbers('{"keep":"all"}', 3)).toBeNull();
-    expect(keptNumbers('no json', 3)).toBeNull();
-    expect(keptNumbers('{broken', 3)).toBeNull();
+  it('reads the kept contacts and their reasons strictly', () => {
+    expect(keptReasons('{"keep":[{"n":1,"why":" a "},{"n":2}]}', 3)).toEqual(
+      new Map([
+        [1, 'a'],
+        [2, ''],
+      ]),
+    );
+    expect(keptReasons('ok {"keep":[{"n":0},{"n":4},{"n":"3"},{"n":1.5},2]} done', 3)).toEqual(
+      new Map(),
+    );
+    expect(keptReasons('{"keep":"all"}', 3)).toBeNull();
+    expect(keptReasons('no json', 3)).toBeNull();
+    expect(keptReasons('{broken', 3)).toBeNull();
   });
 
-  it('shows a reason that quotes nothing by its kind', () => {
-    const plain: OwnContactInField = {
-      ...contact(1, ''),
-      tie: { kind: OwnTieKind.Work, value: '' },
+  it('shows the model what is known of each contact, never a number', () => {
+    const tornike: OwnContactInField = {
+      phone: '+995555009999',
+      name: 'Tornike A',
+      tie: { kind: OwnTieKind.OthersLabels, value: '' },
+      hits: 2,
+      work: 'Board Member, ARCI (ex-CEO)',
+      othersSay: 'დეველოპერი',
     };
-    expect(judgeLines([plain])).toBe('1. saved as "Person 1" | work');
+    expect(judgeLines([tornike])).toBe(
+      '1. saved as "Tornike A" | work: Board Member, ARCI (ex-CEO) | found_as: დეველოპერი',
+    );
   });
 
   it('the stop counts only the judged contacts as ways in', () => {

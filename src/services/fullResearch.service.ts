@@ -373,7 +373,7 @@ function ownContactsFound(
   places: readonly string[],
 ): OwnContactInField[] {
   const own = findings.filter((f) => OWN_LEVELS.has(f.level)).flatMap(resultsOf);
-  return ownContactsInField(own, words, () => true, places);
+  return ownContactsInField(own, words, () => true, places, false);
 }
 
 type SureOwnRead = (found: readonly LevelFindings[]) => Promise<OwnContactInField[] | null>;
