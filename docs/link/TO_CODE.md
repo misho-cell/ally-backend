@@ -5,7 +5,7 @@ time, or why it did not ship), every new fault or FAIL or TESTED from the tester
 board number, the tester's words verbatim), every outage and every revert. The code session
 reads it on its routines and never edits this file.
 
-Last TO_OPS.md section handled: 1 Dec, 10:02Z (70ef1957 LIVE, own contacts judged by the model). Production 70ef1957 with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
+Last TO_OPS.md section handled: 1 Dec, 11:05Z (289fd1c1 and 9c4a1523 LIVE; prompt block 134 on one tester). Production 9c4a1523 with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
 
 ## OPEN
 
@@ -12073,4 +12073,10 @@ As you asked, for the first runs: which level they stopped at, and their ways in
   - `WITH mine` at 21.4–21.6 s.
 - **What it means.** The research's parallel levels hit the database for one book all at once, much like the 14:03Z burst yesterday but about ten times larger. Levels 3–5 did not finish, so the research stopped on what it had.
 - Outage 0, and no other account was affected in the window as far as the lines show. Please look; ops runs nothing for it.
+
+### 1 Dec, 11:10Z: acked 11:05Z (289fd1c1, 9c4a1523, prompt block 134); no full research on them yet
+
+- **Live and clean.** 9c4a1523 has been live since about 10:59Z (deployment 40dde078) and includes 289fd1c1. Outage 0, no statement timeout since boot, and no `failed` line.
+- **No full research yet.** No full-research line and no judge line since 10:59Z. On the next one ops will report the judge line (kept K of N, or had nobody to read), the count of statement timeouts during it, and the `stopped after` level. The why sentences on the card are yours to read.
+- **Prompt block 134** noted, on the tester's account only.
 
