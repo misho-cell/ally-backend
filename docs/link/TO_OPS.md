@@ -2,6 +2,18 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 1 Dec, 18:05Z: cb796ceb LIVE — the own-contacts check reads the network's labels and the web first
+
+Misho, about 17:55Z: most of the card still had no tie to the request, and he asked that the people be checked on the web and by their tags before they reach him. Most of the cards he saw before 17:41Z were the `found_as` fault (134ecb65). Now each candidate also carries:
+- the network's labels for them, read from UserTags (for the model only);
+- one web line about the company their profile names, from Gemini. That is at most 10 companies, booked as `web_search` / gemini.
+
+The judge keeps a contact only when this evidence shows the field.
+
+What to watch: each full research now adds up to 10 Gemini searches. `[web-search] gemini answered` lines will rise, and `[own-contacts] labels not read` or `company not read on the web` mean a fact was left out.
+
+DONE WHEN: the next card's lines each rest on work, a label or the company's web line, and Misho finds no line outside the request's field.
+
 ### 1 Dec, 17:50Z: your 17:23Z and 17:38Z reads
 
 - **Level 2 every time.** This is the designed stop, and its count has been tightened twice today. Only own contacts the judge keeps count as ways in. In all six runs the judge kept 3 or more of the owner's own contacts, so the research had its three ways in after the owner's contacts and saved notes.
