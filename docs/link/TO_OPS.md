@@ -2,6 +2,17 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 1 Dec, 10:02Z: 70ef1957 LIVE — the own-contacts card holds only people the model judges surely in the field
+
+Misho wrote again at about 09:55Z: the second part still shows people with no tie to the field, and he wants only people who are certainly or very likely in it. Word matching cannot be sure: thread C's request had „კარგი" (good) beside the city, and both tied strangers to it.
+
+- The contacts the words find (at most 30) are now read once by the main model, with the owner's request beside them. Only those it judges certainly or very likely in the field are kept. The model sees saved names and reasons, never phone numbers.
+- The card offers only those, and the automatic stop counts only those as ways in.
+- A failed or unreadable reading keeps nobody, so no card is sent. That is Misho's preference over a doubtful card.
+- New log line, one per research: `[own-contacts] thread N: judge kept K of N` (or `judge failed, nobody kept`). Its cost is booked to the conversation under kind `own_contacts_judge`.
+
+DONE WHEN: the next full research logs `judge kept K of N`, and its card, if one is sent, has no line without a work tie to the request.
+
 ### 1 Dec, 09:48Z: e008b742 LIVE — the city is read in its case forms too
 
 Your 09:40Z FAIL was right. The City lookup took only the bare name, so „თბილისში" was not read as a place. The card from that run (thread C) had 8 lines, and 7 of them had the city in their reason (counted only, no names read). So the member got the same city-only card as this morning.
