@@ -1,7 +1,14 @@
 import { query } from '../../db/postgres/client';
 import { LevelFindings, ResearchLevel, waysFoundIn } from '../fullResearch.service';
 import { isInField, ownContactsInField, stemsOf } from '../ownContactsInField';
-import { broadWordsIn, cityKey, placeWordsIn, wordsNamingACity } from '../researchPlaces';
+import {
+  broadWordsIn,
+  cityKey,
+  cityPattern,
+  namesTheCity,
+  placeWordsIn,
+  wordsNamingACity,
+} from '../researchPlaces';
 
 jest.mock('../../db/postgres/client', () => ({ query: jest.fn() }));
 const mockQuery = query as jest.MockedFunction<typeof query>;
@@ -53,7 +60,18 @@ describe('the request’s city is its place, not its field', () => {
     expect(cityKey(CITY)).toBe('tbilisi');
     mockQuery.mockResolvedValueOnce({ rows: [{ key: 'tbilisi' }] } as never);
     expect(await wordsNamingACity([CITY, TRADE])).toEqual([CITY]);
-    expect(mockQuery.mock.calls[0][1]).toEqual([['tbilisi', cityKey(TRADE)]]);
+    expect(mockQuery.mock.calls[0][1]).toEqual([['tbil%', `${cityKey(TRADE).slice(0, 4)}%`]]);
+  });
+
+  it('reads the city in its case forms too (ops, 1 Dec 09:40Z)', async () => {
+    expect(namesTheCity(cityKey('თბილისში'), 'tbilisi')).toBe(true);
+    expect(namesTheCity(cityKey('თბილისის'), 'tbilisi')).toBe(true);
+    expect(namesTheCity(cityKey('ბათუმში'), 'batumi')).toBe(true);
+    expect(namesTheCity(cityKey('ქუთაისში'), 'tbilisi')).toBe(false);
+    expect(namesTheCity('kartuli', 'kartal')).toBe(false);
+    expect(cityPattern('a_b%c')).toBeNull();
+    mockQuery.mockResolvedValueOnce({ rows: [{ key: 'tbilisi' }] } as never);
+    expect(await wordsNamingACity(['თბილისში'])).toEqual(['თბილისში']);
   });
 
   it('reads nothing when no word is broad, and fails towards no place', async () => {

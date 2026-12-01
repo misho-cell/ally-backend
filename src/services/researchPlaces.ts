@@ -44,18 +44,48 @@ export function cityKey(word: string): string {
   return georgianToLatin(word.trim()).toLocaleLowerCase();
 }
 
+/**
+ * Ops, 1 Dec 09:40Z: the next request said „თბილისში" (in Tbilisi), and only
+ * the bare name was looked up. A word names a city when they share all of the
+ * city's letters but its last few, and the word adds no more than a case
+ * ending: „tbilisshi", „tbilisis", „batumshi" all name theirs.
+ */
+export const CITY_PREFIX_LETTERS = 4;
+/** „kartuli" shares four letters with Kartal: a city's name keeps at least five. */
+export const CITY_SHARED_LETTERS = 5;
+export const CITY_ENDING_LETTERS = 2;
+export const WORD_ENDING_LETTERS = 4;
+const MAX_CITY_CANDIDATES = 500;
+
+/** Pure: whether a word (Latin key) is a city's name, bare or with a case ending. */
+export function namesTheCity(key: string, city: string): boolean {
+  let shared = 0;
+  while (shared < key.length && shared < city.length && key[shared] === city[shared]) shared += 1;
+  return (
+    shared >= Math.max(CITY_SHARED_LETTERS, city.length - CITY_ENDING_LETTERS) &&
+    key.length - shared <= WORD_ENDING_LETTERS
+  );
+}
+
+/** Pure: the LIKE pattern for the cities a key could name — its first letters, letters only. */
+export function cityPattern(key: string): string | null {
+  const start = [...key].slice(0, CITY_PREFIX_LETTERS).join('');
+  return /^\p{L}+$/u.test(start) && [...start].length === CITY_PREFIX_LETTERS ? `${start}%` : null;
+}
+
 /** The given words that name a city. Fails towards none, so a failed read changes nothing. */
 export async function wordsNamingACity(words: readonly string[]): Promise<string[]> {
-  if (words.length === 0) return [];
+  const patterns = words.map((w) => cityPattern(cityKey(w))).filter((p): p is string => p !== null);
+  if (patterns.length === 0) return [];
   try {
-    const keys = words.map(cityKey);
     const found = await query<{ key: string }>(
-      `SELECT DISTINCT lower(name) AS key FROM "City" WHERE lower(name) = ANY($1::text[])`,
-      [keys],
+      `SELECT DISTINCT lower(name) AS key FROM "City"
+        WHERE lower(name) LIKE ANY($1::text[]) LIMIT ${MAX_CITY_CANDIDATES}`,
+      [patterns],
       PLACE_TIMEOUT_MS,
     );
-    const cities = new Set(found.rows.map((row) => row.key));
-    return words.filter((word) => cities.has(cityKey(word)));
+    const cities = found.rows.map((row) => row.key);
+    return words.filter((word) => cities.some((city) => namesTheCity(cityKey(word), city)));
   } catch (err) {
     // eslint-disable-next-line no-console
     console.warn('[full-research] place not read:', (err as Error).message);
