@@ -131,6 +131,36 @@ export async function withPageAddresses(hits: readonly GeminiHit[]): Promise<Gem
 }
 
 /** One call with Grounding with Google Search. Throws GeminiSearchError when Gemini cannot answer. */
+/**
+ * Ops, 1 Dec 03:08Z: with 40 s, about 3 in 10 grounded searches still ran out,
+ * the median at 26 s — Gemini is slow, not the odd straggler. A Gemini 3 model
+ * thinks before it answers by default; a search that only reports its sources
+ * needs little of that, so it is asked to think little. If the model refuses
+ * the setting (a 400), the call is made again without it and it is not sent
+ * again: a wrong guess here must never cost every search.
+ */
+const LOW_THINKING = { thinkingConfig: { thinkingLevel: 'low' } };
+const BAD_REQUEST = 400;
+let thinkingSettingRefused = false;
+
+/** Pure: the request body, with the low-thinking setting unless the model refused it. */
+export function groundedBody(prompt: string, withThinkingSetting: boolean): string {
+  return JSON.stringify({
+    contents: [{ role: 'user', parts: [{ text: prompt }] }],
+    tools: [{ google_search: {} }],
+    ...(withThinkingSetting && { generationConfig: LOW_THINKING }),
+  });
+}
+
+async function post(apiKey: string, body: string, signal: AbortSignal): Promise<Response> {
+  return fetch(`${GEMINI_ENDPOINT}/${geminiModel()}:generateContent`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+    signal,
+    body,
+  });
+}
+
 export async function groundedCall(
   prompt: string,
   apiKey: string,
@@ -139,15 +169,14 @@ export async function groundedCall(
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const response = await fetch(`${GEMINI_ENDPOINT}/${geminiModel()}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-      signal: controller.signal,
-      body: JSON.stringify({
-        contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        tools: [{ google_search: {} }],
-      }),
-    });
+    const withSetting = !thinkingSettingRefused;
+    let response = await post(apiKey, groundedBody(prompt, withSetting), controller.signal);
+    if (withSetting && response.status === BAD_REQUEST) {
+      thinkingSettingRefused = true;
+      // eslint-disable-next-line no-console
+      console.warn('[web-search] gemini refused the low-thinking setting; calling without it');
+      response = await post(apiKey, groundedBody(prompt, false), controller.signal);
+    }
     if (!response.ok) {
       throw new GeminiSearchError(`Gemini error ${response.status}: ${await response.text()}`);
     }
