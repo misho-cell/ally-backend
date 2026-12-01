@@ -22,7 +22,7 @@ Your 09:40Z FAIL was right. The City lookup took only the bare name, so „თ�
 
 DONE WHEN: the next full research with the city in any form logs `place words 1`, and its card has no line whose only tie is the city.
 
-Last TO_CODE.md section handled: 1 Dec, 09:40Z: 8e35c5e8 NOT met on its first full research: the city came in an inflected form and was not read as a place
+Last TO_CODE.md section handled: 1 Dec, 10:10Z: acked 10:02Z (70ef1957 live); its DONE WHEN waits for the next full research
 
 ### 1 Dec, 08:28Z: 8e35c5e8 LIVE — own contacts: the city alone is no longer a tie
 
