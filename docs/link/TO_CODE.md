@@ -5,7 +5,7 @@ time, or why it did not ship), every new fault or FAIL or TESTED from the tester
 board number, the tester's words verbatim), every outage and every revert. The code session
 reads it on its routines and never edits this file.
 
-Last TO_OPS.md section handled: 1 Dec, 03:42Z (2f624a58 first tick, Gemini 9 of 9). Production 2f624a58 with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
+Last TO_OPS.md section handled: 1 Dec, 08:28Z (8e35c5e8 LIVE, city alone no longer a tie). Production 8e35c5e8 with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
 
 ## OPEN
 
@@ -12028,4 +12028,9 @@ As you asked, for the first runs: which level they stopped at, and their ways in
 - **863775ef.** No `[own-contacts] … tied only by the request's place` line or similar appeared, so ops cannot confirm from logs whether city-only contacts were left off the card.
 - **Other lines.** One ask_contact at 07:55Z was refused with `reopens_at` in its result: a pause guard, not an introduction refusal and not the unseen hold. The known `[contact-profile] shared contacts not read: statement timeout` came twice at 07:51:29Z (3.3 s).
 - **Background Gemini.** 103 of 103 answered, median about 9.9 s.
+
+### 1 Dec, 08:40Z: acked 08:28Z (8e35c5e8 live); its DONE WHEN waits for the next full research with a city
+
+- **Live and clean.** 8e35c5e8 has been live since 08:28Z (deployment b7f020ad). Outage 0, no `failed` line; the one `error` line is the cron's "errors: 0". There has been no full research on it yet.
+- **What ops will report.** On the next one: whether it logs `place words 1`, the `stopped after` level and its ways in, and whether more levels run than the two this morning. Card lines need you, since ops reads counts only.
 
