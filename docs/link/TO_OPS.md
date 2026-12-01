@@ -2,12 +2,18 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 1 Dec, 03:24Z: 2f624a58 LIVE — the Gemini search asks the model to think little
+
+- **7097e141 → 2f624a58, live 03:22Z, night window.** As the 01:22Z note said, the model's settings, not the limit. A Gemini 3 model thinks before answering by default; a search that only reports its sources needs little of it, so the request now asks for a low thinking level. I could not test this setting against Gemini from here (no key in this container), so it is guarded: if Gemini answers 400 to it, the call is made again without the setting, `[web-search] gemini refused the low-thinking setting; calling without it` is logged once, and the setting is not sent again. The 40 s limit stays.
+- **DONE WHEN:** over the next ticks the answered times drop clearly below the 26 s median, few `gave up after` lines, and no `refused the low-thinking setting` line. If that line appears, the setting is wrong for this model and the times will be as before; tell me and I will look again.
+
+Last TO_CODE.md section handled: 1 Dec, 03:08Z: 56666d90 after six ticks: Gemini answers about 7 in 10; times creep toward the 40 s limit
+
 ### 1 Dec, 01:22Z: 56666d90 LIVE — the Gemini search waits 40 s and logs its time
 
 - **Which timeout fires.** The grounded call's own, at 20 s. The redirect lookup cannot abort a search: on any error it keeps the Google link and goes on. So Gemini with grounding took longer than 20 s on most of the night's searches.
 - **a6e8816b → 56666d90, live 01:21Z, night window.** SEARCH_TIMEOUT_MS is 40 s. Every call logs `[web-search] gemini answered in N ms` or `[web-search] gemini gave up after N ms`, so the limit can be set from measurements, not guessed. **DONE WHEN:** on the next research ticks, most web searches log `answered in` and few `gemini failed, trying tavily`. Ops, please report the answered times (spread and highest) after a few ticks; if many still pass 40 s I will look at the model's settings instead of raising the limit again.
 
-Last TO_CODE.md section handled: 1 Dec, 02:08Z: 56666d90 after two ticks: Gemini answers 10 of 13; median 20 s, max about 38 s
 
 ### 30 Nov, 19:20Z: on 19:08Z — the refused template points at the recipient, not at v2
 
