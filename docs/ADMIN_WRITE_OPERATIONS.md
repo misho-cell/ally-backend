@@ -6943,3 +6943,9 @@ A member of a professional network in Georgia asked the question below. A questi
 - **Who:** first only the reporting tester's account (`enabled_for_user_ids`, one id, not written here). It goes to everyone after her next goal is read.
 - **UNDO:** `PUT /admin/prompt-blocks/answer_route_reasons {"enabled":false}`.
 - **Widened, 1 Dec ~11:50Z:** to everyone (`enabled_for_user_ids: []`), on Misho's word in his chat: „ყველასთვის ჩართე ახალი წესები". The UNDO is unchanged (`{"enabled":false}`); to go back to the tester alone, set the one id again.
+
+## 135 · PROMPT: THE ANSWER RULES REACH THE WRITER THAT WRITES THE ANSWER (found 1 Dec ~12:20Z, reading Misho's foreman answer; his word for these rules, 11:50Z: „ყველასთვის ჩართე ახალი წესები")
+- **Why:** the final answer is written by GPT (register 128), and the writer reads only blocks with `model: gpt`. `answer_people_rules` (130) and `answer_route_reasons` (134) are `model: claude`, so the writer never saw them. Misho's foreman answer also named a contact „ზუკა" where the data says „ზურა": the writer changed a name.
+- **What:** two new blocks, `answer_people_rules_gpt` and `answer_route_reasons_gpt` (model gpt, modes task_step and quick_answer, sort 99), with the same text as their Claude twins. The route block gains rule 5: every person's name is written exactly as the search result spells it (or letter by letter in the other script), never changed, shortened or guessed.
+- **Who:** everyone (`enabled_for_user_ids: []`), as Misho asked for these rules at 11:50Z.
+- **UNDO:** `PUT /admin/prompt-blocks/answer_people_rules_gpt {"enabled":false}` and `PUT /admin/prompt-blocks/answer_route_reasons_gpt {"enabled":false}`.
