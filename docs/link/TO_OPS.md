@@ -2,6 +2,12 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 1 Dec, 17:00Z: register 136 — answers carry no negative lines unless the owner asked about that route
+
+Misho, about 16:50Z, on a long answer that said what could not be confirmed and that nobody had been written to yet: „don't write me negative things; if you could not reach someone, better not to tell me, unless I asked for that route." All four answer blocks (Claude and GPT twins) now say: never write what could not be found, confirmed or reached, that a search found nobody, or that nobody has been written to yet. The one exception is when the owner asked about that very person or route. For everyone.
+
+DONE WHEN: the next long answers carry no „ვერ დავადასტურე", „ვერ ვიპოვე" or „ჯერ არავის მივწერე" line where the owner did not ask about that route. The officeholder gate's own scripted bracket is server text and is unchanged.
+
 ### 1 Dec, 16:28Z: 5455e1c4 LIVE — two answers whenever a search is asked, again too, in a goal's conversation
 
 Misho asked: every time he asks for a search, new or repeated in the same conversation, he gets the short answer and the long one. A line in an answered goal's conversation used to search nothing. Now it goes through the opening search when searchIntent reads it as a search request; a plain reply still searches nothing. When the run opens or takes up no goal, the long answer goes to the conversation's own open goal. A conversation with no goal at all keeps the short answer only. Misho decided at about 16:35Z that this stays as it is.
