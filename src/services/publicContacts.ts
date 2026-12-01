@@ -109,6 +109,44 @@ export function withoutLinks(reply: string): string {
 /** A sentence's end inside a line: the next one starts after it. */
 const SENTENCE_END_RE = /(?<=[.!?…])\s+/u;
 
+/** A sentence that leads into what follows it („the text, here:"). */
+const LEADS_ON_RE = /:\s*$/u;
+
+function holdsALink(sentence: string): boolean {
+  const links = sentence.match(LINK_RE) ?? [];
+  return links.some((link) => !isOwnLink(link)) || new RegExp(EMAIL_RE.source, 'u').test(sentence);
+}
+
+/**
+ * 1 Dec, a member's answer read „ზემოთ მოყვანილი ცნობა ." and „…ვერ წავიკითხე:"
+ * over nothing: the link was cut out of its sentence and the sentence left
+ * broken. Pure: each sentence that holds a public link or email goes whole,
+ * and so does a sentence ending in a colon whose next line went with its link.
+ */
+export function withoutLinkSentences(reply: string): string {
+  const lines = reply.split('\n');
+  const kept = lines.map((line) => {
+    const sentences = line.split(SENTENCE_END_RE);
+    const left = sentences.filter((sentence) => !holdsALink(sentence));
+    return left.length === sentences.length ? line : left.join(' ').trim();
+  });
+  const dropped = (i: number): boolean => kept[i] === '' && lines[i].trim() !== '';
+  const nextDropped = (i: number): boolean => {
+    let j = i + 1;
+    while (j < lines.length && lines[j].trim() === '') j += 1;
+    return j < lines.length && dropped(j);
+  };
+  return kept
+    .map((line, i) => {
+      if (!LEADS_ON_RE.test(line) || !nextDropped(i)) return line;
+      return line.split(SENTENCE_END_RE).slice(0, -1).join(' ').trim();
+    })
+    .filter((line, i) => line === lines[i] || line.trim() !== '')
+    .join('\n')
+    .replace(/\n{3,}/gu, '\n\n')
+    .trim();
+}
+
 function holdsAContactDetail(sentence: string): boolean {
   const links = sentence.match(LINK_RE) ?? [];
   return hiddenContactsIn(sentence) !== sentence || links.some((link) => !isOwnLink(link));

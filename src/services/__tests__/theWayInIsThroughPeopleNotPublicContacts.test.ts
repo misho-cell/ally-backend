@@ -11,6 +11,7 @@ import {
   isWebShaped,
   PUBLIC_CONTACTS_PARAM,
   webResultTextWithoutContacts,
+  withoutLinkSentences,
   withoutLinks,
   withoutPublicContacts,
 } from '../publicContacts';
@@ -78,13 +79,47 @@ describe('the reply carries no public link or email', () => {
   });
 });
 
+describe('a sentence with a link goes whole (1 Dec, a member read a broken answer)', () => {
+  it('leaves no sentence with its link cut out of it', () => {
+    const reply = [
+      'Nino Beridze works at Build LLC — ask her first.',
+      'Site: https://build.example.ge',
+      'See [their page](https://build.example.ge/about) or write hello@build.example.ge. Levan knows her.',
+    ].join('\n');
+    expect(withoutLinkSentences(reply)).toBe(
+      ['Nino Beridze works at Build LLC — ask her first.', 'Levan knows her.'].join('\n'),
+    );
+  });
+
+  it('takes the lead-in that pointed at a link, and nothing else', () => {
+    const reply = [
+      'The head is not confirmed. I could not read the document:',
+      '',
+      'https://tbilisi.gov.ge/doc/123',
+      '',
+      'Levan Bregvadze may know her.',
+    ].join('\n');
+    expect(withoutLinkSentences(reply)).toBe(
+      ['The head is not confirmed.', '', 'Levan Bregvadze may know her.'].join('\n'),
+    );
+  });
+
+  it('keeps Netai’s own links and a reply with none', () => {
+    const own = 'Invite: https://www.netai.guru/i/abc';
+    expect(withoutLinkSentences(own)).toBe(own);
+    expect(withoutLinkSentences('Ask Levan.\nThen Nino:\n\nNino Beridze.')).toBe(
+      'Ask Levan.\nThen Nino:\n\nNino Beridze.',
+    );
+  });
+});
+
 describe('every web door goes through it', () => {
   const chat = readFileSync(join(__dirname, '..', 'chat.service.ts'), 'utf8');
 
   it('the model’s web search and page read, and the reply', () => {
     expect(chat).toMatch(/const found = webAsShown\(\s*runId,\s*input,/u);
     expect(chat).toMatch(/return webAsShown\(\s*runId,\s*input,\s*await fetchPage\(/u);
-    expect(chat).toContain('finalText = withoutLinks(finalText);');
+    expect(chat).toContain('finalText = withoutLinkSentences(finalText);');
     expect(chat.match(/\[PUBLIC_CONTACTS_PARAM\]: \{/gu)?.length).toBe(2);
   });
 
