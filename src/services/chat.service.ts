@@ -14975,9 +14975,11 @@ async function postWorldAnswer(
  */
 const FOLLOW_UP_READ_TIMEOUT_MS = 3_000;
 
-async function isAFollowUpInAGoal(threadId: number): Promise<boolean> {
+/** The goal of a conversation Netai has already answered in; null when it has none, or no answer yet. */
+async function goalOfAFollowUp(threadId: number): Promise<number | null> {
   try {
-    if ((await getOpenTaskByThread(threadId)) === null) return false;
+    const goal = await getOpenTaskByThread(threadId);
+    if (goal === null) return null;
     const answered = await query<{ answered: boolean }>(
       `SELECT EXISTS (SELECT 1 FROM conversations
                        WHERE thread_id = $1 AND role = 'assistant'
@@ -14985,11 +14987,11 @@ async function isAFollowUpInAGoal(threadId: number): Promise<boolean> {
       [threadId],
       FOLLOW_UP_READ_TIMEOUT_MS,
     );
-    return answered.rows[0]?.answered === true;
+    return answered.rows[0]?.answered === true ? goal.id : null;
   } catch (err) {
     // eslint-disable-next-line no-console
     console.warn(`[opening-search] thread ${threadId}: goal not read:`, (err as Error).message);
-    return false;
+    return null;
   }
 }
 
@@ -15007,6 +15009,7 @@ function startOpeningSearches(
   threadId: number,
   /** Misho, 13 Nov (two answers): the goal the full research answers, once the words are known. */
   taskId: number | null = null,
+  goalOfThread: number | null = null,
 ): LateOpeningSearch {
   let landed: OpeningSearches | null = null;
   let delivered = false;
@@ -15017,6 +15020,7 @@ function startOpeningSearches(
     askedAt: new Date(),
     query: null,
     taskId,
+    goalOfThread,
     runEnded: false,
   });
   // The card is a goal's (#1356); a chat's web search is told in the model's own words.
@@ -15102,6 +15106,8 @@ interface RunOpening {
   readonly askedAt: Date;
   query: string | null;
   taskId: number | null;
+  /** Misho, 1 Dec: the conversation's own goal, which takes the long answer when the run opens none. */
+  readonly goalOfThread: number | null;
   runEnded: boolean;
 }
 
@@ -15110,11 +15116,16 @@ const runOpenings = new Map<string, RunOpening>();
 /** The full research starts once the run has both: the searched words and a goal here. */
 function researchWhenReady(runId: string): void {
   const opening = runOpenings.get(runId);
-  if (opening === undefined || opening.query === null || opening.taskId === null) return;
+  if (opening === undefined || opening.query === null) return;
+  const taskId = opening.taskId ?? (opening.runEnded ? opening.goalOfThread : null);
+  if (taskId === null) {
+    if (opening.runEnded) runOpenings.delete(runId);
+    return;
+  }
   runOpenings.delete(runId);
   const research = {
     userId: opening.userId,
-    taskId: opening.taskId,
+    taskId,
     words: opening.query,
     ownerLine: opening.ownerLine,
     askedAt: opening.askedAt,
@@ -15167,7 +15178,7 @@ function holdForPick(
 function openingWordsLanded(runId: string, query: string | null): void {
   const opening = runOpenings.get(runId);
   if (opening === undefined) return;
-  if (query === null || (opening.runEnded && opening.taskId === null)) {
+  if (query === null) {
     runOpenings.delete(runId);
     return;
   }
@@ -15203,8 +15214,9 @@ function goalTakenUpInRun(runId: string | undefined, taskId: number): void {
 function openingRunEnded(runId: string): void {
   const opening = runOpenings.get(runId);
   if (opening === undefined) return;
-  if (opening.taskId === null && opening.query !== null) runOpenings.delete(runId);
-  else opening.runEnded = true;
+  opening.runEnded = true;
+  // Misho, 1 Dec: a search asked again in a goal's conversation gets its long answer too.
+  researchWhenReady(runId);
 }
 
 /**
@@ -19355,13 +19367,18 @@ export async function processChat(
    */
   // #8779 group 4: no word list skips the opening searches on a goal any more.
   // Misho, 13 Nov: a request that opens no goal still gets the web, when it asks for one.
-  const followUp = autoGoalId === null && (await isAFollowUpInAGoal(threadId));
+  const followUpGoal = autoGoalId === null ? await goalOfAFollowUp(threadId) : null;
+  const followUp = followUpGoal !== null;
+  // Misho, 1 Dec: „if I ask you to search again, in the same conversation, always
+  // give me two answers, the short and the long". A line in a goal's conversation
+  // that asks for a search (searchIntent) is searched again, and its long answer
+  // goes to that goal; any other follow-up line searches nothing, as before.
   const lateSearch =
     autoGoalId !== null
       ? startOpeningSearches(userId, requestLine, runId, threadId, autoGoalId)
-      : ownerAbsent || followUp || requestLine.trim() === ''
+      : ownerAbsent || requestLine.trim() === ''
         ? null
-        : startOpeningSearches(userId, requestLine, runId, threadId);
+        : startOpeningSearches(userId, requestLine, runId, threadId, null, followUpGoal);
   // #8350: the web's answer, started beside the opening searches; the first turn waits for it.
   const worldAnswerWork =
     !ownerAbsent && !followUp && worldAnswerIsDue(autoGoalId !== null, requestLine)
