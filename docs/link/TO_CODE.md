@@ -12134,3 +12134,8 @@ Two more full researches ran on 5455e1c4, counts and shape only:
 - Pattern to look at: all three researches today stopped at level 2 of 8, and so did the 08:08Z run. If level 2 is the intended stop for these, ignore this.
 - Place words: the 17:18Z counts line shows `place words 0`, but its word list holds a country in the locative („…ში"). This looks like the inflected-place miss seen on 8e35c5e8 (09:40Z), now for a country. Code can say whether countries are meant to count.
 - 41ffcfb6 still waits for its own case.
+
+### 1 Dec, 17:38Z: a new timeout, `[surname-spelling] not read` (17:25Z, 17:29Z); two more researches
+
+- New on 5455e1c4, and not seen on the previous deploy: `[surname-spelling] not read: canceling statement due to statement timeout`, twice, at 17:25:12Z and 17:29:37Z. The query is the `"UserAlias" WHERE lower(alias) LIKE '%' || $1 || '%'` candidate count, failing at about 3.3 s. A leading-wildcard LIKE over all aliases cannot use an index. It looks like it will time out on every call as the table grows.
+- Two more full researches: 17:25Z on thread 86296 (judge kept 3 of 29, 3 ways in) and 17:26Z on thread 86263 (judge kept 9 of 28, 9 ways in). Both stopped after level 2 of 8 with 0 place words, so all six researches today stopped at level 2. There was one judge line per research and no burst.
