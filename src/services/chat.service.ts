@@ -11978,7 +11978,9 @@ async function executeToolCall(
       if (!brief) return { updated: false, error: 'Pass a non-empty brief.' };
       const taskId = await listGoalOfThisConversation(threadId, input['task_id']);
       if (taskId === null) return { updated: false, error: BRIEF_NOT_THIS_CONVERSATION };
-      return { updated: await setTaskBrief(userId, taskId, brief) };
+      const updated = await setTaskBrief(userId, taskId, brief);
+      if (updated) goalTakenUpInRun(runId, taskId);
+      return { updated };
     }
     case 'set_reminder':
       return setReminderTool(userId, input, threadId, ownerAbsent);
@@ -12687,6 +12689,10 @@ async function executeToolCall(
         runLang(runId),
         planRouteOrder(runId, input['plan']),
       );
+      // Misho, 1 Dec: a new request worked under a goal already open gets its long answer too.
+      if (planTask !== null && String(planTask.user_id) === String(userId)) {
+        goalTakenUpInRun(runId, taskId);
+      }
       // #8779 b (rule 41): a new plan proposed over an approved one IS the owner's change
       // request (the model's reading of their words) — the next wave waits for the new yes.
       if (planTask?.plan_approved_at && threadId !== undefined) {
@@ -15176,6 +15182,21 @@ function goalOpenedInRun(runId: string | undefined, taskId: number): boolean {
   opening.taskId = taskId;
   researchWhenReady(runId);
   return true;
+}
+
+/**
+ * Misho, 1 Dec: „several requests and no long answer". His foreman request
+ * was worked under a renovation goal he opened on 21 Nov, so no goal was
+ * created and the full research, which starts when a goal opens, never ran.
+ * A new request's run that takes up a goal already open (its plan or brief)
+ * gets the full research for that goal, the same as a goal opened here.
+ */
+function goalTakenUpInRun(runId: string | undefined, taskId: number): void {
+  const opening = runId === undefined ? undefined : runOpenings.get(runId);
+  if (opening === undefined || opening.taskId !== null) return;
+  // eslint-disable-next-line no-console
+  console.log(`[full-research] run ${runId}: the request is worked under a goal already open`);
+  goalOpenedInRun(runId, taskId);
 }
 
 /** The run is over: an opening with no goal is forgotten once its words land, or now. */

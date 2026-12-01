@@ -250,6 +250,14 @@ describe('the two answers in the chat', () => {
     expect(chat).toContain('...(researching && { full_research_note: QUICK_ANSWER_NOTE.trim() }),');
   });
 
+  it('starts it for a goal already open that the run takes up (Misho, 1 Dec: no long answer)', () => {
+    expect(chat).toContain('goalTakenUpInRun(runId, taskId);\n      }');
+    expect(chat).toContain('if (updated) goalTakenUpInRun(runId, taskId);');
+    expect(chat).toMatch(
+      /function goalTakenUpInRun\([^)]*\): void \{\s*const opening = [^;]+;\s*if \(opening === undefined \|\| opening\.taskId !== null\) return;/u,
+    );
+  });
+
   it('forgets a run’s opening that never got a goal, so nothing is kept for ever', () => {
     expect(chat).toContain('  openingRunEnded(runId);\n');
     expect(chat).toContain(
