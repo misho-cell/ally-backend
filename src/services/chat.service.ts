@@ -170,7 +170,7 @@ import { safetyReplyFor } from './safetyWorry';
  * (§109, D44, 9 Oct 06:25 UTC — ADMIN_WRITE_OPERATIONS §110).
  */
 const OFFER_TOOLS_ON = true;
-import { readSearchIntent, SearchIntent } from './searchIntent.service';
+import { asksToSearchAgain, readSearchIntent, SearchIntent } from './searchIntent.service';
 import { researchWaiting, runFullResearch, takeResearch } from './fullResearch.service';
 import { OWN_CONTACTS_KIND, ownContactsAfterReply, ownContactsItem } from './ownContactsInField';
 import {
@@ -15027,7 +15027,11 @@ function startOpeningSearches(
   if (taskId !== null) runWebCardFromGoal.add(runId);
   // Misho, 13 Nov: a request with no goal gets the web's half only, when it asks one.
   const wanted =
-    taskId !== null ? Promise.resolve(true) : webIsWanted(userId, goalText, runId, threadId);
+    taskId !== null
+      ? Promise.resolve(true)
+      : goalOfThread !== null
+        ? searchAskedAgain(userId, goalText, runId, threadId)
+        : webIsWanted(userId, goalText, runId, threadId);
   void wanted
     .then((go) =>
       go ? runOpeningSearches(userId, goalText, runId, threadId, taskId !== null) : null,
@@ -15083,6 +15087,19 @@ async function webIsWanted(
   // eslint-disable-next-line no-console
   console.log(`[search-intent] run ${runId}: ${intent}`);
   return intent === SearchIntent.Web;
+}
+
+/** A line in a goal's conversation: searched again only when it asks for a search itself. */
+async function searchAskedAgain(
+  userId: string,
+  ownerLine: string,
+  runId: string,
+  threadId: number,
+): Promise<boolean> {
+  const again = await asksToSearchAgain(ownerLine, { userId, runId, threadId });
+  // eslint-disable-next-line no-console
+  console.log(`[search-intent] run ${runId}: search again ${again ? 'yes' : 'no'}`);
+  return again;
 }
 
 /** The event that brings the full research as the goal's second answer, in the conversation's language. */

@@ -24,8 +24,7 @@ const USAGE_KIND = 'own_contacts_judge';
 const JUDGE_PROMPT = [
   'The owner of a phone book asked for people in a field (REQUEST).',
   'Below are contacts from their own phone book, numbered: the name the owner saved them',
-  'under, the owner\u2019s own label or note if any, the work their profile states, and the',
-  'search words other people in the network saved them under (found_as).',
+  'under, the owner\u2019s own label or note if any, and the work their profile states.',
   'Keep a contact when what is shown makes it likely that they work in the requested field,',
   'run or lead a company in it, or can directly deliver what is asked. A shared city alone,',
   'a general word (good, best, company, service) alone, or a look-alike word alone is not',
@@ -33,6 +32,8 @@ const JUDGE_PROMPT = [
   'only those with nothing pointing to the field.',
   'For each kept contact write `why`: one short sentence, in the language of the REQUEST,',
   'telling the owner what ties this person to the request (their work, company, role).',
+  'Write `why` only from what is shown and what is plainly known of the companies named;',
+  'never give a person a field or a skill that nothing shown states.',
   'Never say how other people saved them or that others saved them at all.',
   'Reply with JSON only: {"keep":[{"n":number,"why":"..."}]}. An empty list is valid.',
 ].join('\n');
@@ -49,7 +50,6 @@ export function judgeLines(contacts: readonly OwnContactInField[]): string {
       const parts = [`${i + 1}. saved as "${c.name}"`];
       if (c.tie.value !== '') parts.push(`${c.tie.kind}: ${c.tie.value}`);
       if ((c.work ?? '') !== '') parts.push(`work: ${c.work}`);
-      if ((c.othersSay ?? '') !== '') parts.push(`found_as: ${c.othersSay}`);
       return parts.join(' | ');
     })
     .join('\n');
