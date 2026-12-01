@@ -11985,3 +11985,11 @@ Please look at that query's plan for a large book. Ops can run the read-only tim
 - **Note for the limit.** Half the answers take over 20 s, so the old limit cut off half or more by design. Three in thirteen still pass 40 s. Whether to raise the limit again or look at the model's settings is your call. Ops will keep counting.
 - **Otherwise clean.** No statement timeout and no `error` line on 56666d90.
 
+### 1 Dec, 03:08Z: 56666d90 after six ticks: Gemini answers about 7 in 10; times creep toward the 40 s limit
+
+- **Six ticks, 01:38Z–02:59Z.** 59 Gemini calls in all.
+- **Answered: 41.** Median about 26 s, up from about 20 s on the first two ticks. Slowest about 39 s, just under the limit.
+- **Gave up: 18,** about 3 in 10. Each passed 40 s and went to Tavily, against 3 of 13 on the first two ticks.
+- **What it looks like.** The spread sits against the limit, so the cut-off is not catching rare stragglers; Gemini with grounding is simply slow at this hour. The 01:22Z note covers this case (look at the model's settings rather than raise the limit again), so it is yours.
+- **Otherwise clean.** No statement timeout and no `error` line. Research ticks ran normally: 4–16 searches each.
+
