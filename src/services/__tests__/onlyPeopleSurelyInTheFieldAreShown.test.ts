@@ -96,7 +96,7 @@ describe('the own-contacts card shows only people surely in the field', () => {
 
   it('the stop counts only the judged contacts as ways in', () => {
     const source = readFileSync(join(__dirname, '..', 'fullResearch.service.ts'), 'utf8');
-    expect(source).toContain('const ways = (sure?.length ?? 0) + reachedWaysIn(done);');
+    expect(source).toContain('const ways = (sure?.length ?? 0) + reached;');
     expect(source).toContain('ownContactsLeft(waiting.sureOwn, replies, contacted)');
   });
 });
