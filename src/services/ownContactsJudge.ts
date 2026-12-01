@@ -1,5 +1,6 @@
 import { MAIN_MODEL, noThinkingFor } from './aiModels';
 import { recordClaudeUsage } from './costLedger.service';
+import { ContactEvidence, evidenceFor } from './ownContactsEvidence';
 import { OwnContactInField, OwnTieKind } from './ownContactsInField';
 
 /**
@@ -23,18 +24,21 @@ const USAGE_KIND = 'own_contacts_judge';
 
 const JUDGE_PROMPT = [
   'The owner of a phone book asked for people in a field (REQUEST).',
-  'Below are contacts from their own phone book, numbered: the name the owner saved them',
-  'under, the owner\u2019s own label or note if any, and the work their profile states.',
-  'Keep a contact when what is shown makes it likely that they work in the requested field,',
-  'run or lead a company in it, or can directly deliver what is asked. A shared city alone,',
-  'a general word (good, best, company, service) alone, or a look-alike word alone is not',
-  'enough. Use what you know of the companies named. Keep the ones that fit; leave out',
-  'only those with nothing pointing to the field.',
+  'Below are contacts from their own phone book, numbered, with what is known of each:',
+  'the name the owner saved them under; the owner\u2019s own label or note; their work as',
+  'their profile states it; `labels`, the words people in the network saved them under,',
+  'most used first (a first name or surname among them says nothing of a field); and',
+  '`company_web`, what the web says their company does.',
+  'Keep a contact only when this evidence shows they work in the requested field, run or',
+  'lead a company in it, or can directly deliver what is asked: their work, a label several',
+  'people use, or what their company does. A shared city, a general word (good, best,',
+  'company, service), a look-alike word, or a company whose business is something else is',
+  'not enough. When the evidence does not show the field, leave them out: fewer people,',
+  'or none, is a right answer.',
   'For each kept contact write `why`: one short sentence, in the language of the REQUEST,',
   'telling the owner what ties this person to the request (their work, company, role).',
-  'Write `why` only from what is shown and what is plainly known of the companies named;',
-  'never give a person a field or a skill that nothing shown states.',
-  'Never say how other people saved them or that others saved them at all.',
+  'Write `why` only from this evidence; never give a person a field or skill it does not show.',
+  'Never quote the labels, and never say how other people saved them or that others did.',
   'Reply with JSON only: {"keep":[{"n":number,"why":"..."}]}. An empty list is valid.',
 ].join('\n');
 
@@ -44,12 +48,22 @@ export interface JudgeContext {
 }
 
 /** Pure: one numbered line per contact, as the model reads them. */
-export function judgeLines(contacts: readonly OwnContactInField[]): string {
+export function judgeLines(
+  contacts: readonly OwnContactInField[],
+  evidence: readonly ContactEvidence[] = [],
+): string {
   return contacts
     .map((c, i) => {
       const parts = [`${i + 1}. saved as "${c.name}"`];
+      const known = evidence[i];
       if (c.tie.value !== '') parts.push(`${c.tie.kind}: ${c.tie.value}`);
       if ((c.work ?? '') !== '') parts.push(`work: ${c.work}`);
+      if (known !== undefined && known.labels.length > 0) {
+        parts.push(`labels: ${known.labels.join(', ')}`);
+      }
+      if (known !== undefined && known.companyLine !== '') {
+        parts.push(`company_web: ${known.companyLine}`);
+      }
       return parts.join(' | ');
     })
     .join('\n');
@@ -120,7 +134,9 @@ export async function surelyInField(
     return [];
   }
   try {
-    const kept = keptReasons(await askTheModel(request, judgeLines(asked), context), asked.length);
+    const evidence = await evidenceFor(asked, context);
+    const lines = judgeLines(asked, evidence);
+    const kept = keptReasons(await askTheModel(request, lines, context), asked.length);
     if (kept === null) throw new Error('reply not readable');
     // eslint-disable-next-line no-console
     console.info(
