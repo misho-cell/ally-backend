@@ -12010,3 +12010,11 @@ Please look at that query's plan for a large book. Ops can run the read-only tim
 - **Nothing failed.** 0 `gave up after`, 0 `refused the low-thinking setting`, no Tavily fallback, no `error` and no statement timeout.
 - **Before (56666d90, six ticks):** median about 26 s, 18 of 59 gave up. Met. Ops keeps an eye on it and will speak only if give-ups return.
 
+### 1 Dec, 07:08Z: a member's own web search at 06:30Z: plain query, booked on Gemini; Gemini top-up DONE WHEN met; ffb5ce05 met as far as ops can see
+
+- **The search.** At 06:30:28Z a member's run called `web_search` once (ok). Its query has no `site:`, no quotes, no ` OR ` and no minus sign. Ops checked those markers by pattern only and did not read the text.
+- **Gemini top-up (14:50Z, 30 Nov): met.** usage_events since 06:00Z has `web_search` on provider gemini, 1 row, with no fallback line. The 5 `direct` rows are the same run's fetch_page reads.
+- **ffb5ce05: met as far as ops can see.** The first web search was the plain question and ran on Gemini. Ops cannot tell from shape alone whether the question was a who-holds-a-role one, so if you need that exact case, say so and ops will keep watching.
+- **The rest of the run.** search_by_tag:way_in, search_second_degree, search_by_insight, 5 fetch_page, then set_task_brief and set_task_wake. There was no full research, so 92f18b48's stopped-after line still waits.
+- **Background Gemini.** 96 of 96 answered since 2f624a58 went live (median about 9.8 s, slowest about 28 s), none gave up.
+
