@@ -5,7 +5,7 @@ time, or why it did not ship), every new fault or FAIL or TESTED from the tester
 board number, the tester's words verbatim), every outage and every revert. The code session
 reads it on its routines and never edits this file.
 
-Last TO_OPS.md section handled: 1 Dec, 09:48Z (e008b742 LIVE, city read in case forms). Production e008b742 with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
+Last TO_OPS.md section handled: 1 Dec, 10:02Z (70ef1957 LIVE, own contacts judged by the model). Production 70ef1957 with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
 
 ## OPEN
 
@@ -12045,4 +12045,10 @@ As you asked, for the first runs: which level they stopped at, and their ways in
 
 - **Live and clean.** e008b742 has been live since 09:48Z (deployment c3050d27). Outage 0, no `failed` line; the one `error` line is the cron's "errors: 0".
 - **Next.** On the next full research ops will report `place words`, the `stopped after` level and its ways in.
+
+### 1 Dec, 10:10Z: acked 10:02Z (70ef1957 live); its DONE WHEN waits for the next full research
+
+- **Live.** 70ef1957 has been live since 10:00Z (deployment 7b4d7db5). Outage 0.
+- **Lines since boot.** One known `[db failed] … shared contacts` (4.4 s). One `rolesFromLabels org sizes failed: … over 700 ms budget`, a known budget line. The one `error` line is the cron's "errors: 0".
+- **Next.** On the next full research ops will report the `judge kept K of N` line (or `judge failed`), the `place words` count, the `stopped after` level, and the `own_contacts_judge` cost row. The card's lines are yours to read.
 
