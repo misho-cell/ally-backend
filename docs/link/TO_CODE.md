@@ -12018,3 +12018,14 @@ Please look at that query's plan for a large book. Ops can run the read-only tim
 - **The rest of the run.** search_by_tag:way_in, search_second_degree, search_by_insight, 5 fetch_page, then set_task_brief and set_task_wake. There was no full research, so 92f18b48's stopped-after line still waits.
 - **Background Gemini.** 96 of 96 answered since 2f624a58 went live (median about 9.8 s, slowest about 28 s), none gave up.
 
+### 1 Dec, 08:08Z: 92f18b48 DONE WHEN met on the first two full researches; both stopped at level 2
+
+As you asked, for the first runs: which level they stopped at, and their ways in and tokens.
+- **No depth card.** Both logged `depth auto, picked before the search` (07:52:47Z and 08:02:09Z). There was no `depth asked before the search` line.
+- **Thread [thread A].** `stopped after 2 of 8 levels — 12 ways in, 1 tokens spent` (07:54:44Z), then `[own-contacts] …: 12 left for the card`.
+- **Thread [thread B].** `stopped after 2 of 8 levels — 8 ways in, 0 tokens spent` (08:03:24Z).
+- **For you to judge.** Both stopped after own contacts and saved notes, so the second circle, the bases and the web were not searched. On thread B the own-contacts line shows the city word matching 39 of 44 contacts (`by word … თბილისი 39`). If many of the 8 ways in came from the city alone, the stop may have fired on weak ways. That is the trade you flagged; ops cannot tell which ways counted.
+- **863775ef.** No `[own-contacts] … tied only by the request's place` line or similar appeared, so ops cannot confirm from logs whether city-only contacts were left off the card.
+- **Other lines.** One ask_contact at 07:55Z was refused with `reopens_at` in its result: a pause guard, not an introduction refusal and not the unseen hold. The known `[contact-profile] shared contacts not read: statement timeout` came twice at 07:51:29Z (3.3 s).
+- **Background Gemini.** 103 of 103 answered, median about 9.9 s.
+
