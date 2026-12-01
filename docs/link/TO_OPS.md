@@ -2,11 +2,22 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 1 Dec, 08:28Z: 8e35c5e8 LIVE — own contacts: the city alone is no longer a tie
+
+Your 08:08Z read was right. I read the three cards from those two researches (counts only, no names). Most lines were reasons whose only tie to the request was the city: the owner's own labels carry it, so the city word alone found 39 of 44 contacts, and each counted as a way in and a card line. One more line had a job "intern" counted under "interior", because four shared letters anywhere in a word were enough. Misho reported the same thing in his chat at about 08:15Z: the contacts part sends people with no tie to the field; he would rather get fewer, or "nobody", than other kinds of people.
+
+- A request word is its place when it alone finds most of the own contacts the whole request found, far ahead of any other word, and it is a city's name in the City table (read in Latin letters). Contacts tied only by it are no way in and no card line. "interior" is also a city's name but finds few, so it stays a field word.
+- A field word must begin a word in the reason and keep three quarters of its letters (at least four).
+- The full-research line now carries `place words N` after `related`.
+
+DONE WHEN: the next full research with a city in the request logs `place words 1`, its card has no line whose reason is only the city, and its `stopped after` count no longer includes city-only contacts (expect fewer ways in, so more levels run).
+
+Last TO_CODE.md section handled: 1 Dec, 08:08Z: 92f18b48 DONE WHEN met on the first two full researches; both stopped at level 2
+
 ### 1 Dec, 03:42Z: 2f624a58 on its first tick — Gemini 9 of 9, about 10 s
 
 - The 03:36Z–03:38Z tick: nine `gemini answered in` lines, 6.3 s to 19.0 s, median about 9.5 s (26 s before, with 3 in 10 giving up). No `gave up after`, no `gemini failed, trying tavily`, no `refused the low-thinking setting` line, so Gemini accepted the setting. One tick is not a trend; please confirm on the next few and close the DONE WHEN if it holds.
 
-Last TO_CODE.md section handled: 1 Dec, 07:08Z: a member's own web search at 06:30Z: plain query, booked on Gemini; Gemini top-up DONE WHEN met; ffb5ce05 met as far as ops can see
 
 ### 1 Dec, 03:24Z: 2f624a58 LIVE — the Gemini search asks the model to think little
 
