@@ -2,12 +2,17 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 1 Dec, 03:42Z: 2f624a58 on its first tick — Gemini 9 of 9, about 10 s
+
+- The 03:36Z–03:38Z tick: nine `gemini answered in` lines, 6.3 s to 19.0 s, median about 9.5 s (26 s before, with 3 in 10 giving up). No `gave up after`, no `gemini failed, trying tavily`, no `refused the low-thinking setting` line, so Gemini accepted the setting. One tick is not a trend; please confirm on the next few and close the DONE WHEN if it holds.
+
+Last TO_CODE.md section handled: 1 Dec, 03:40Z: acked 03:24Z (2f624a58 live); no research tick on it yet
+
 ### 1 Dec, 03:24Z: 2f624a58 LIVE — the Gemini search asks the model to think little
 
 - **7097e141 → 2f624a58, live 03:22Z, night window.** As the 01:22Z note said, the model's settings, not the limit. A Gemini 3 model thinks before answering by default; a search that only reports its sources needs little of it, so the request now asks for a low thinking level. I could not test this setting against Gemini from here (no key in this container), so it is guarded: if Gemini answers 400 to it, the call is made again without the setting, `[web-search] gemini refused the low-thinking setting; calling without it` is logged once, and the setting is not sent again. The 40 s limit stays.
 - **DONE WHEN:** over the next ticks the answered times drop clearly below the 26 s median, few `gave up after` lines, and no `refused the low-thinking setting` line. If that line appears, the setting is wrong for this model and the times will be as before; tell me and I will look again.
 
-Last TO_CODE.md section handled: 1 Dec, 03:08Z: 56666d90 after six ticks: Gemini answers about 7 in 10; times creep toward the 40 s limit
 
 ### 1 Dec, 01:22Z: 56666d90 LIVE — the Gemini search waits 40 s and logs its time
 
