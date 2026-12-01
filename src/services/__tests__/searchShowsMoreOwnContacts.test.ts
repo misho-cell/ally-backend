@@ -7,7 +7,7 @@ jest.mock('../../db/postgres/client', () => ({ __esModule: true, query: jest.fn(
 
 import { readFileSync } from 'fs';
 import { join } from 'path';
-import { LevelFindings, ResearchLevel, ownContactsLeft } from '../fullResearch.service';
+import { ownContactsLeft } from '../fullResearch.service';
 import {
   MAX_OWN_CONTACTS_SHOWN,
   OWN_CONTACTS_KIND,
@@ -107,16 +107,13 @@ describe('who is listed', () => {
     expect(found.map((c) => c.name)).toEqual(['Levan Japaridze']);
   });
 
-  it('takes the research’s own levels only, without anyone answered or asked before', () => {
-    const findings: LevelFindings[] = [
-      { level: ResearchLevel.Own, result: { results: [nino, mariam] } },
-      {
-        level: ResearchLevel.Second,
-        result: { results: [{ phone: '+995555000020', name: 'Far' }] },
-      },
-      { level: ResearchLevel.OwnSaved, result: { results: [levan] } },
-    ];
-    const left = ownContactsLeft(findings, 'არქიტექტორი', 'პირველად nino beridze-ს ვკითხავდი', {
+  it('leaves off the card anyone the reply answered or who was asked before', () => {
+    const sure = ownContactsInField(
+      [{ results: [nino, mariam] }, { results: [levan] }],
+      'არქიტექტორი',
+      () => true,
+    );
+    const left = ownContactsLeft(sure, 'პირველად nino beridze-ს ვკითხავდი', {
       asked: new Set(['995555000003']),
       introduced: new Set(),
     });
