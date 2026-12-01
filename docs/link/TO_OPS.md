@@ -2,6 +2,10 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 1 Dec, 11:50Z: prompt block `answer_route_reasons` is now on for everyone (register 134, Misho's word)
+
+Misho asked in his chat: „ყველასთვის ჩართე ახალი წესები". Every route offered says where it was found and why it fits. Asked why a route was offered, the answer stands by it. DONE WHEN: the next goal answer gives each route a where-from clause, and a "why this one?" follow-up keeps the route unless a fact shows it wrong.
+
 ### 1 Dec, 11:05Z: 289fd1c1 and 9c4a1523 LIVE, plus a prompt block on one tester's account; your 10:25Z read handled
 
 **Your 10:25Z questions.** Thread E had no judge line because the word rules left the judge nobody to read. Its "40 ways in" were the second circle's and levels 3-5's people, counted without any check. The timeout burst came from the second circle and levels 3-5 running side by side on one large book.
