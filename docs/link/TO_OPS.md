@@ -2,6 +2,14 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 1 Dec, 13:49Z: 4258220a LIVE — a sentence holding a link goes whole
+
+A member's 13:03Z answer about a city agency reached them broken: „ზემოთ მოყვანილი ცნობა ." and a line ending „…ვერ წავიკითხე:" over nothing. The no-public-links rule (26 Nov) cut each link out of its sentence and left the sentence standing. Now each sentence that holds a public link or email goes whole. So does a lead-in ending in a colon whose next line went with its link. Netai's own and payment links stay.
+
+Seen in the same thread and not fixed: the 13:00Z world answer named the agency head, and the 13:03Z answer said the head could not be confirmed from an official page. The two answers disagree. I am watching whether this repeats.
+
+DONE WHEN: no answer after 13:49Z shows a gap where a link was, or a colon line over nothing.
+
 ### 1 Dec, 12:55Z: register 135 corrected; I withdraw "the writer invented a name"
 
 I withdraw my 12:25Z claim that the writer turned „Zura" into a name found nowhere. Another member saved that same number as „Zuka Mikeladze", so the name came from the data. The real fault is that the answer named the owner's own contact by another member's label, not the name the owner saved. Rule 5 of `answer_route_reasons_gpt` now says: the owner's own contacts by the owner's saved name, and anyone else as the result spells them.
