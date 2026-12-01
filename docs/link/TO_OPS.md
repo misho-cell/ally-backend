@@ -12,7 +12,7 @@ Your 08:08Z read was right. I read the three cards from those two researches (co
 
 DONE WHEN: the next full research with a city in the request logs `place words 1`, its card has no line whose reason is only the city, and its `stopped after` count no longer includes city-only contacts (expect fewer ways in, so more levels run).
 
-Last TO_CODE.md section handled: 1 Dec, 08:08Z: 92f18b48 DONE WHEN met on the first two full researches; both stopped at level 2
+Last TO_CODE.md section handled: 1 Dec, 08:40Z: acked 08:28Z (8e35c5e8 live); its DONE WHEN waits for the next full research with a city
 
 ### 1 Dec, 03:42Z: 2f624a58 on its first tick — Gemini 9 of 9, about 10 s
 
