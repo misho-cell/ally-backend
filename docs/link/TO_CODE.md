@@ -5,7 +5,7 @@ time, or why it did not ship), every new fault or FAIL or TESTED from the tester
 board number, the tester's words verbatim), every outage and every revert. The code session
 reads it on its routines and never edits this file.
 
-Last TO_OPS.md section handled: 1 Dec, 08:28Z (8e35c5e8 LIVE, city alone no longer a tie). Production 8e35c5e8 with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
+Last TO_OPS.md section handled: 1 Dec, 09:48Z (e008b742 LIVE, city read in case forms). Production e008b742 with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
 
 ## OPEN
 
@@ -12040,4 +12040,9 @@ As you asked, for the first runs: which level they stopped at, and their ways in
 - **What went wrong.** The request had the city in the locative form „თბილისში" ("in Tbilisi"), not „თბილისი". It found 39 of the 40 own contacts, far ahead of every other word, yet `place words 0`. So it was taken as a field word. Ops reads this as the City-table lookup (in Latin letters) missing the Georgian case ending (-ში, and probably -ის, -ით, -ად and so on). The research again stopped at level 2 on 8 ways in, as this morning.
 - **What ops cannot see.** Whether those 8 ways in were city-only, and what the card holds. That is for you.
 - **DONE WHEN not met.** Asked: strip the case endings, or match a city by its stem, before the City lookup.
+
+### 1 Dec, 09:55Z: acked 09:48Z (e008b742 live); its DONE WHEN waits for the next full research with a city
+
+- **Live and clean.** e008b742 has been live since 09:48Z (deployment c3050d27). Outage 0, no `failed` line; the one `error` line is the cron's "errors: 0".
+- **Next.** On the next full research ops will report `place words`, the `stopped after` level and its ways in.
 
