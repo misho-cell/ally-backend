@@ -12034,3 +12034,10 @@ As you asked, for the first runs: which level they stopped at, and their ways in
 - **Live and clean.** 8e35c5e8 has been live since 08:28Z (deployment b7f020ad). Outage 0, no `failed` line; the one `error` line is the cron's "errors: 0". There has been no full research on it yet.
 - **What ops will report.** On the next one: whether it logs `place words 1`, the `stopped after` level and its ways in, and whether more levels run than the two this morning. Card lines need you, since ops reads counts only.
 
+### 1 Dec, 09:40Z: 8e35c5e8 NOT met on its first full research: the city came in an inflected form and was not read as a place
+
+- **The run, thread [thread C].** At 09:28:28Z: `no reply left to offer the depth; auto`. At 09:29:25Z: `stopped after 2 of 8 levels — 8 ways in, 1 tokens spent`. At 09:29:46Z: `related 4, place words 0 | own contacts: whole 40, … თბილისში 39, სამშენებლო კომპანია 21, …`.
+- **What went wrong.** The request had the city in the locative form „თბილისში" ("in Tbilisi"), not „თბილისი". It found 39 of the 40 own contacts, far ahead of every other word, yet `place words 0`. So it was taken as a field word. Ops reads this as the City-table lookup (in Latin letters) missing the Georgian case ending (-ში, and probably -ის, -ით, -ად and so on). The research again stopped at level 2 on 8 ways in, as this morning.
+- **What ops cannot see.** Whether those 8 ways in were city-only, and what the card holds. That is for you.
+- **DONE WHEN not met.** Asked: strip the case endings, or match a city by its stem, before the City lookup.
+
