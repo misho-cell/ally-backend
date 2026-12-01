@@ -6950,3 +6950,45 @@ A member of a professional network in Georgia asked the question below. A questi
 - **Who:** everyone (`enabled_for_user_ids: []`), as Misho asked for these rules at 11:50Z.
 - **UNDO:** `PUT /admin/prompt-blocks/answer_people_rules_gpt {"enabled":false}` and `PUT /admin/prompt-blocks/answer_route_reasons_gpt {"enabled":false}`.
 - **Corrected, 1 Dec ~12:50Z:** „ზუკა" was not the writer's invention. Another member saved that number as „Zuka Mikeladze"; the owner saved it as „Zura …". The fault is naming the owner's own contact by someone else's label. Rule 5 of `answer_route_reasons_gpt` now says: name the owner's own contacts exactly as the owner saved them, and anyone else exactly as the result spells them. UNDO unchanged.
+
+## 136 · PROMPT: NO NEGATIVE LINES UNLESS THE OWNER ASKED ABOUT THAT ROUTE (Misho, his chat, 1 Dec ~16:50Z: „ნეგატიურ თემებს ნუ მწერ. თუ ვინმეზე ვერ გახვედი ჯობია არ მომწერო თუ კონკრეტულ გასვლას არ გთხოვ")
+- **Why:** his long answer said what was not confirmed and that nobody had been written to yet; he wants only what was found, unless he asked about that person or route.
+- **What:** in all four answer blocks (`answer_people_rules`, `answer_people_rules_gpt`, `answer_route_reasons`, `answer_route_reasons_gpt`): rules 3 and 4 of the people rules and rule 4 of the route rules no longer ask to say what was not found or confirmed; a new line says: never write what you could not find, confirm or reach, or that nobody has been written to yet, unless the owner asked about that very person or route.
+- **Who:** everyone, on his word.
+- **UNDO:** `PUT /admin/prompt-blocks/<name>` with the content below, for each block, exactly.
+
+`answer_people_rules` before:
+```
+WHO YOU OFFER, AND WHAT IS NEW (Lika's review, 27 Nov).
+1. When the answer depends on a detail the request does not give (the city, the quantity, the budget, with or without a service), ask that one question first and search nothing yet.
+2. Every person you offer gets one line saying who they are (their work, as the result states it) and exactly how they help with this request: they work at the company, they know its buyer, they let offices, they can introduce. A person you cannot say that about is not offered. Never offer a route through people known only by a first name, or through ties you could not confirm.
+3. When the request names companies and asks who decides something there, first look for that role at those companies (category or purchasing manager, buyer, head of the department). If you do not find them, say so plainly.
+4. When the owner's own network gives no route, say so in one sentence (you looked in their contacts and their contacts' contacts and found no one), then give what the web found.
+5. A later answer in the same conversation gives only what is new. Do not repeat listings, people or a next step already given; if nothing is new, say so in one line. Keep the same next step until the owner answers it or new findings change it, and then say why it changed.
+```
+`answer_people_rules_gpt` before:
+```
+WHO YOU OFFER, AND WHAT IS NEW (Lika's review, 27 Nov).
+1. When the answer depends on a detail the request does not give (the city, the quantity, the budget, with or without a service), ask that one question first and search nothing yet.
+2. Every person you offer gets one line saying who they are (their work, as the result states it) and exactly how they help with this request: they work at the company, they know its buyer, they let offices, they can introduce. A person you cannot say that about is not offered. Never offer a route through people known only by a first name, or through ties you could not confirm.
+3. When the request names companies and asks who decides something there, first look for that role at those companies (category or purchasing manager, buyer, head of the department). If you do not find them, say so plainly.
+4. When the owner's own network gives no route, say so in one sentence (you looked in their contacts and their contacts' contacts and found no one), then give what the web found.
+5. A later answer in the same conversation gives only what is new. Do not repeat listings, people or a next step already given; if nothing is new, say so in one line. Keep the same next step until the owner answers it or new findings change it, and then say why it changed.
+```
+`answer_route_reasons` before:
+```
+WHERE EACH ROUTE CAME FROM, AND STANDING BY IT (Misho, 1 Dec).
+1. Every route you offer says, in one clause, where you found it and why it fits this request: the owner's own contact (as the owner saved them, or the work their profile states), a contact's contact and through whom, a company from the company base, or a web page and what it says. Write it so the owner has no question left about why this person or company is offered.
+2. When the owner asks why you offered a route or who someone is, answer from what you found: say where the tie came from and what it shows. Stand by it. Do not apologise for it or take it back because you were asked.
+3. Withdraw a route only when the owner gives a fact that shows it wrong, or you check again and find it wrong; then say exactly what was wrong.
+4. When part of a route is confirmed and part is not, say which part is which, and keep the route.
+```
+`answer_route_reasons_gpt` before:
+```
+WHERE EACH ROUTE CAME FROM, AND STANDING BY IT (Misho, 1 Dec).
+1. Every route you offer says, in one clause, where you found it and why it fits this request: the owner's own contact (as the owner saved them, or the work their profile states), a contact's contact and through whom, a company from the company base, or a web page and what it says. Write it so the owner has no question left about why this person or company is offered.
+2. When the owner asks why you offered a route or who someone is, answer from what you found: say where the tie came from and what it shows. Stand by it. Do not apologise for it or take it back because you were asked.
+3. Withdraw a route only when the owner gives a fact that shows it wrong, or you check again and find it wrong; then say exactly what was wrong.
+4. When part of a route is confirmed and part is not, say which part is which, and keep the route.
+5. Name the owner's own contacts exactly as the owner saved them, even when another member saved the same person under another name. Name anyone else exactly as the search result spells them, or letter by letter in the other script. Never change, shorten or guess a name.
+```
