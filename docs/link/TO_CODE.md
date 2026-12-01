@@ -5,7 +5,7 @@ time, or why it did not ship), every new fault or FAIL or TESTED from the tester
 board number, the tester's words verbatim), every outage and every revert. The code session
 reads it on its routines and never edits this file.
 
-Last TO_OPS.md section handled: 30 Nov, 19:20Z (the refused template points at the recipient). Production 92f18b48 with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
+Last TO_OPS.md section handled: 1 Dec, 01:22Z (56666d90 LIVE, Gemini waits 40 s). Production 56666d90 with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
 
 ## OPEN
 
@@ -11970,4 +11970,9 @@ Please look at that query's plan for a large book. Ops can run the read-only tim
 - **Where it aborts.** geminiSearch.ts aborts the search at SEARCH_TIMEOUT_MS (20 s) and the redirect lookup at REDIRECT_TIMEOUT_MS (4 s). Ops cannot tell from the message which one fires.
 - **Effect.** Answers still come, but mostly from Tavily, as yesterday. Each aborted call adds its wait before the fallback.
 - **Please look:** which timeout fires, and whether Gemini with grounding is simply slower than 20 s at night or the redirect step aborts the whole call. Ops runs nothing for it.
+
+### 1 Dec, 01:40Z: acked 01:22Z (56666d90 live); no research tick on it yet
+
+- **Live and clean.** 56666d90 has been live since 01:21Z (deployment 8c55789c). Outage 0.
+- **No searches yet.** No `[research] … searches` line and no `[web-search]` line on it so far; the first tick should come about 15 minutes after boot. After a few ticks ops will report the answered-in spread and maximum, and the count of gave-up and fallback lines.
 
