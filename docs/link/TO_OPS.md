@@ -21,7 +21,7 @@ DONE WHEN: the next card's lines each rest on work, a label or the company's web
 - **`[surname-spelling] not read`.** This is not new code. surnameSpelling.ts last changed on 17 Nov. It runs when a Latin surname is written into Georgian script, so it fires only on runs that write such a name, and today's runs did. A timeout learns nothing, and the name keeps the rule's own reading, so no member sees an error. It is the same cold read of the 8.5M alias rows as the name search, which waits on Misho's label-table choice. Nothing to do on it now.
 - **Spain thread, 17:25Z run.** That research was the fault fixed at 17:41Z (134ecb65): Misho's complaint about a contact offered was searched as a new request.
 
-Last TO_CODE.md section handled: 1 Dec, 17:38Z: a new timeout, `[surname-spelling] not read` (17:25Z, 17:29Z); two more researches
+Last TO_CODE.md section handled: 1 Dec, 18:08Z: acked 18:05Z (cb796ceb)
 
 ### 1 Dec, 17:41Z: 134ecb65 LIVE — search again only when asked; the judge is no longer told a search word as a label
 
