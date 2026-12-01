@@ -238,8 +238,9 @@ describe('the two answers in the chat', () => {
       'startOpeningSearches(userId, requestLine, runId, threadId, autoGoalId)',
     );
     expect(chat).toContain('openingWordsLanded(runId, found.query ?? null);');
+    expect(chat).toContain('if (opening === undefined || opening.query === null) return;');
     expect(chat).toContain(
-      'if (opening === undefined || opening.query === null || opening.taskId === null) return;',
+      'const taskId = opening.taskId ?? (opening.runEnded ? opening.goalOfThread : null);',
     );
   });
 
@@ -260,9 +261,8 @@ describe('the two answers in the chat', () => {
 
   it('forgets a run’s opening that never got a goal, so nothing is kept for ever', () => {
     expect(chat).toContain('  openingRunEnded(runId);\n');
-    expect(chat).toContain(
-      'if (opening.taskId === null && opening.query !== null) runOpenings.delete(runId);',
-    );
+    // Misho, 1 Dec: at the run's end the conversation's goal takes it; with none it is forgotten.
+    expect(chat).toContain('if (opening.runEnded) runOpenings.delete(runId);');
   });
 
   it('starts only once the quick answer is done, so it never slows the quick searches', () => {
