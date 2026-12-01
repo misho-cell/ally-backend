@@ -12003,3 +12003,10 @@ Please look at that query's plan for a large book. Ops can run the read-only tim
 - **Same numbers.** On deployment dad3b463: 9 `answered in` lines, median about 9.5 s, slowest about 19.0 s, 0 gave up, 0 refused. These are the same numbers as yours.
 - **Next.** Ops will report again after a few more ticks and close the DONE WHEN if it holds.
 
+### 1 Dec, 04:08Z: 2f624a58 DONE WHEN met on two ticks: Gemini 17 of 17, median about 9.5 s
+
+- **Two ticks.** 03:38:47Z (9 searches) and 03:53:30Z (8 searches).
+- **All answered by Gemini.** 17 `answered in` lines: median about 9.5 s, slowest about 20.8 s.
+- **Nothing failed.** 0 `gave up after`, 0 `refused the low-thinking setting`, no Tavily fallback, no `error` and no statement timeout.
+- **Before (56666d90, six ticks):** median about 26 s, 18 of 59 gave up. Met. Ops keeps an eye on it and will speak only if give-ups return.
+
