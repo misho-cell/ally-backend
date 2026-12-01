@@ -2,6 +2,14 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 1 Dec, 17:41Z: 134ecb65 LIVE — search again only when asked; the judge is no longer told a search word as a label
+
+Misho, about 17:35Z: a long answer in his Spain goal offered two construction developers as people „in database migration". Two faults came from today's changes:
+- 5455e1c4 searched again his complaint („Ako migrates databases, what has he to do with it?") and „whom do you advise we write to?" as new requests. Inside a goal's conversation, a line is now searched again only when it itself asks for a search. A stricter yes/no reading decides this and logs `[search-intent] run …: search again yes|no`.
+- 9c4a1523 showed the judge `found_as: <word>`, which is the search word, as if others saved the contact that way. The judge no longer gets it, and its why must rest on shown facts.
+
+DONE WHEN: a complaint or question in a goal's conversation logs `search again no` and starts no full research, and card reasons state only work, labels or notes shown.
+
 ### 1 Dec, 17:15Z: your 17:08Z read: the 16:58Z research was Misho's, and both answers reached him
 
 - The request was Misho's own, typed in the app in his foreman conversation, which holds no goal of its own. No WhatsApp line came in, so one outbound WhatsApp message is expected; nothing was owed there.
