@@ -1,33 +1,40 @@
 import { MAIN_MODEL, noThinkingFor } from './aiModels';
 import { recordClaudeUsage } from './costLedger.service';
-import { OwnContactInField } from './ownContactsInField';
+import { OwnContactInField, OwnTieKind } from './ownContactsInField';
 
 /**
  * Misho, 1 Dec: „show only people who are certainly, or very likely, from this
  * field. Rather fewer, or tell me there is nobody, than other kinds of people."
+ * Then, the same day: the check passed nobody, not even Tornike for a developer
+ * request, because word rules had already dropped him (others in the network
+ * know him as a developer; his own profile says ARCI). „It must not be that
+ * strict; it should show someone, and say why."
  *
- * Words alone cannot be sure: a request word like „good" or a city in a saved
- * label ties a stranger to the request. So each contact the words found is
- * read by the model, with the owner's request beside it, and only those it
- * judges certainly or very likely in the field are kept. When the reading
- * fails, nobody is kept: an empty card is not sent, a doubtful one would be.
+ * So the model reads every contact the words found, with what is known of
+ * them, keeps those likely in the field, and writes for each the reason the
+ * owner reads on the card. When the reading fails, nobody is kept.
  */
 export const JUDGE_MAX_CONTACTS = 30;
-const JUDGE_TIMEOUT_MS = 20_000;
-const JUDGE_MAX_TOKENS = 400;
+const JUDGE_TIMEOUT_MS = 25_000;
+const JUDGE_MAX_TOKENS = 1_500;
 const MAX_REQUEST_CHARS = 400;
+const MAX_WHY_CHARS = 140;
 const USAGE_KIND = 'own_contacts_judge';
 
 const JUDGE_PROMPT = [
   'The owner of a phone book asked for people in a field (REQUEST).',
-  'Below are contacts from their own phone book, numbered, each with the name the owner',
-  'saved them under and what ties them to the request (the owner’s label, note, or the',
-  'work their profile states).',
-  'Keep a contact ONLY if what is shown makes it certain, or very likely, that this person',
-  'works in the requested field or directly delivers what is asked. A shared city, a',
-  'general word (good, best, company, service), a similar-looking word, or a guess is NOT',
-  'enough. When unsure, leave them out: fewer people, or none, is the right answer.',
-  'Reply with JSON only: {"keep":[numbers]}. An empty list is a valid answer.',
+  'Below are contacts from their own phone book, numbered: the name the owner saved them',
+  'under, the owner\u2019s own label or note if any, the work their profile states, and the',
+  'search words other people in the network saved them under (found_as).',
+  'Keep a contact when what is shown makes it likely that they work in the requested field,',
+  'run or lead a company in it, or can directly deliver what is asked. A shared city alone,',
+  'a general word (good, best, company, service) alone, or a look-alike word alone is not',
+  'enough. Use what you know of the companies named. Keep the ones that fit; leave out',
+  'only those with nothing pointing to the field.',
+  'For each kept contact write `why`: one short sentence, in the language of the REQUEST,',
+  'telling the owner what ties this person to the request (their work, company, role).',
+  'Never say how other people saved them or that others saved them at all.',
+  'Reply with JSON only: {"keep":[{"n":number,"why":"..."}]}. An empty list is valid.',
 ].join('\n');
 
 export interface JudgeContext {
@@ -39,14 +46,17 @@ export interface JudgeContext {
 export function judgeLines(contacts: readonly OwnContactInField[]): string {
   return contacts
     .map((c, i) => {
-      const why = c.tie.value === '' ? c.tie.kind : `${c.tie.kind}: ${c.tie.value}`;
-      return `${i + 1}. saved as "${c.name}" | ${why}`;
+      const parts = [`${i + 1}. saved as "${c.name}"`];
+      if (c.tie.value !== '') parts.push(`${c.tie.kind}: ${c.tie.value}`);
+      if ((c.work ?? '') !== '') parts.push(`work: ${c.work}`);
+      if ((c.othersSay ?? '') !== '') parts.push(`found_as: ${c.othersSay}`);
+      return parts.join(' | ');
     })
     .join('\n');
 }
 
-/** Pure: the kept numbers from the model's reply; null when it cannot be read. */
-export function keptNumbers(reply: string, count: number): Set<number> | null {
+/** Pure: the kept numbers and their reasons from the model's reply; null when unreadable. */
+export function keptReasons(reply: string, count: number): Map<number, string> | null {
   const json = /\{[\s\S]*\}/.exec(reply)?.[0];
   if (json === undefined) return null;
   try {
@@ -54,7 +64,14 @@ export function keptNumbers(reply: string, count: number): Set<number> | null {
     if (typeof parsed !== 'object' || parsed === null) return null;
     const keep = (parsed as { keep?: unknown }).keep;
     if (!Array.isArray(keep)) return null;
-    return new Set(keep.filter((n): n is number => Number.isInteger(n) && n >= 1 && n <= count));
+    const kept = new Map<number, string>();
+    for (const item of keep) {
+      if (typeof item !== 'object' || item === null) continue;
+      const { n, why } = item as { n?: unknown; why?: unknown };
+      if (!Number.isInteger(n) || (n as number) < 1 || (n as number) > count) continue;
+      kept.set(n as number, typeof why === 'string' ? why.trim().slice(0, MAX_WHY_CHARS) : '');
+    }
+    return kept;
   } catch {
     return null;
   }
@@ -103,13 +120,17 @@ export async function surelyInField(
     return [];
   }
   try {
-    const kept = keptNumbers(await askTheModel(request, judgeLines(asked), context), asked.length);
+    const kept = keptReasons(await askTheModel(request, judgeLines(asked), context), asked.length);
     if (kept === null) throw new Error('reply not readable');
     // eslint-disable-next-line no-console
     console.info(
       `[own-contacts] thread ${context.threadId}: judge kept ${kept.size} of ${asked.length}`,
     );
-    return asked.filter((_, i) => kept.has(i + 1));
+    return asked.flatMap((contact, i) => {
+      const why = kept.get(i + 1);
+      if (why === undefined) return [];
+      return [why === '' ? contact : { ...contact, tie: { kind: OwnTieKind.Judged, value: why } }];
+    });
   } catch (err) {
     // eslint-disable-next-line no-console
     console.warn(
