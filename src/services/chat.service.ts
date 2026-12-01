@@ -810,8 +810,8 @@ import {
   askedForPublicContacts,
   PUBLIC_CONTACTS_PARAM,
   PUBLIC_CONTACTS_PARAM_DESCRIPTION,
-  withoutLinks,
   isWebShaped,
+  withoutLinkSentences,
   withoutPublicContacts,
   webResultTextWithoutContacts,
 } from './publicContacts';
@@ -17673,7 +17673,7 @@ async function runToolLoop(
 
   // Misho, 26 Nov (point 5): no public link or email unless the owner asked for one.
   if (!ownerAbsent && !runPublicContacts.has(runId)) {
-    finalText = withoutLinks(finalText);
+    finalText = withoutLinkSentences(finalText);
   }
 
   // Misho, 26 Nov: an own contact the run never read is not named in the reply.
