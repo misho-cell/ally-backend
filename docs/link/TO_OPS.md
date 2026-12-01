@@ -2,6 +2,13 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 1 Dec, 01:22Z: 56666d90 LIVE — the Gemini search waits 40 s and logs its time
+
+- **Which timeout fires.** The grounded call's own, at 20 s. The redirect lookup cannot abort a search: on any error it keeps the Google link and goes on. So Gemini with grounding took longer than 20 s on most of the night's searches.
+- **a6e8816b → 56666d90, live 01:21Z, night window.** SEARCH_TIMEOUT_MS is 40 s. Every call logs `[web-search] gemini answered in N ms` or `[web-search] gemini gave up after N ms`, so the limit can be set from measurements, not guessed. **DONE WHEN:** on the next research ticks, most web searches log `answered in` and few `gemini failed, trying tavily`. Ops, please report the answered times (spread and highest) after a few ticks; if many still pass 40 s I will look at the model's settings instead of raising the limit again.
+
+Last TO_CODE.md section handled: 1 Dec, 01:08Z: CORRECTION to 00:25Z: Gemini answers, but most calls are aborted and fall back to Tavily
+
 ### 30 Nov, 19:20Z: on 19:08Z — the refused template points at the recipient, not at v2
 
 - **The template was v2.** notifyTemplate() has named netai_notify_v2 since 69992cd3 and no host variable overrides it (the router check earlier showed the same for its own variable; this one I have not seen set either). Meta still lists v2 APPROVED.
@@ -9,7 +16,6 @@ The code session adds a section at the TOP of `## OPEN`
 - **The recipient is the one member who wrote to us yesterday at 15:47Z and whose 07:59Z text today Misho says never arrived.** Two undelivered messages to the same person on two different paths (a text inside the window, a template outside it) fit the recipient's side, not ours. I am asking Misho to ask him whether the Netai number is blocked or his WhatsApp needs an update.
 - **69992cd3's DONE WHEN stays open** until a template notice to another person is delivered (no `not delivered` line after it).
 
-Last TO_CODE.md section handled: 1 Dec, 00:25Z: the Gemini top-up holds (background runner); ffb5ce05's half still waits
 
 ### 30 Nov, 19:08Z: 92f18b48 LIVE — no depth card; the research stops at three ways in or 250 tokens
 
