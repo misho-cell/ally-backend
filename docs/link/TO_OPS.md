@@ -2,6 +2,13 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 1 Dec, 12:25Z: the answer rules now reach the GPT writer (register 135)
+
+Reading Misho's foreman answer (12:02Z), I found two things. First, the final answer is written by GPT, and GPT reads only `model: gpt` blocks. So `answer_people_rules` (since 27 Nov) and `answer_route_reasons` (today) never reached the writer. Second, the writer turned the connector „Zura" into „ზუკა", a name that exists nowhere in the data.
+
+- New blocks `answer_people_rules_gpt` and `answer_route_reasons_gpt`, model gpt, for everyone, with the same text as their Claude twins. The route block adds rule 5: every name is written exactly as the result spells it, never changed or guessed.
+- DONE WHEN: the next run logs `GPT blocks` including both names, and its answer gives each route a where-from clause with names spelled as in the data.
+
 ### 1 Dec, 11:50Z: prompt block `answer_route_reasons` is now on for everyone (register 134, Misho's word)
 
 Misho asked in his chat: „ყველასთვის ჩართე ახალი წესები". Every route offered says where it was found and why it fits. Asked why a route was offered, the answer stands by it. DONE WHEN: the next goal answer gives each route a where-from clause, and a "why this one?" follow-up keeps the route unless a fact shows it wrong.
