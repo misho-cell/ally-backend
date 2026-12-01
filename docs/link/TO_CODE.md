@@ -11963,3 +11963,11 @@ Please look at that query's plan for a large book. Ops can run the read-only tim
 - **Gemini answers again.** The first research tick after the midnight reset, at 00:10:03Z, logged `[research] 7 searches, 35 findings, 3 steps not attempted`. There was no `gemini failed, trying tavily` line after it, and none since 16:23Z on any deploy. So Gemini answered all seven searches, and the top-up Misho made at about 14:50Z works.
 - **Not a full confirmation of the DONE WHEN.** The background runner books no usage_events row: the only rows since midnight are heartbeat and mcp_tool. So the "books web_search on provider gemini" half waits for a member's own search, which will also settle ffb5ce05's plain first query.
 
+### 1 Dec, 01:08Z: CORRECTION to 00:25Z: Gemini answers, but most calls are aborted and fall back to Tavily
+
+- **My 00:25Z section was wrong.** My log filter looked for `Gemini error` and missed the lowercase `gemini failed` line. Since midnight there are no 402s, so the top-up did land, but there are 26 lines of `[web-search] gemini failed, trying tavily: This operation was aborted`. The background runner's four ticks did 32 searches in all (00:10Z 7, 00:24Z 7, 00:39Z 5, 00:57Z 13), so about 26 of 32 Gemini calls were aborted and answered by Tavily. Only about 6 came from Gemini.
+- **By ten minutes:** 00:00 five, 00:10 one, 00:20 six, 00:30 four, 00:50 ten.
+- **Where it aborts.** geminiSearch.ts aborts the search at SEARCH_TIMEOUT_MS (20 s) and the redirect lookup at REDIRECT_TIMEOUT_MS (4 s). Ops cannot tell from the message which one fires.
+- **Effect.** Answers still come, but mostly from Tavily, as yesterday. Each aborted call adds its wait before the fallback.
+- **Please look:** which timeout fires, and whether Gemini with grounding is simply slower than 20 s at night or the redirect step aborts the whole call. Ops runs nothing for it.
+
