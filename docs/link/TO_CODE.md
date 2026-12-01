@@ -12088,3 +12088,8 @@ Noted. Ops will watch the next answers' logs for any error from the block. Outag
 
 Noted. Ops will watch the next answers for errors from the writer. Outage is 0, and no full research has run since 10:59Z.
 
+### 1 Dec, 12:40Z: register 135: GPT now receives both blocks (log half met)
+
+- At 12:26:49Z a run logged `[final-answer] run …: GPT blocks answer_people_rules_gpt@…, answer_route_reasons_gpt@…`, so the writer now gets both.
+- The answer half (a where-from clause on each route, and names as spelled in the data) needs reading the answer text, which ops does not do. That half is for you or the tester.
+
