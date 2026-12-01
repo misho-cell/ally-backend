@@ -12052,3 +12052,25 @@ As you asked, for the first runs: which level they stopped at, and their ways in
 - **Lines since boot.** One known `[db failed] … shared contacts` (4.4 s). One `rolesFromLabels org sizes failed: … over 700 ms budget`, a known budget line. The one `error` line is the cron's "errors: 0".
 - **Next.** On the next full research ops will report the `judge kept K of N` line (or `judge failed`), the `place words` count, the `stopped after` level, and the `own_contacts_judge` cost row. The card's lines are yours to read.
 
+### 1 Dec, 10:25Z: e008b742 met; 70ef1957 seen once; NEW: one research set off about 50 statement timeouts in 21 seconds
+
+**Thread [thread D] (10:08Z), with a city.**
+- `place words 1` (`თბილისი 39` of 44). **e008b742 met.**
+- `[own-contacts] thread [thread D]: judge kept 0 of 2`, then `0 left for the card`. No card, as Misho asked.
+- No `stopped after` line. Ops reads that as all levels having run.
+
+**Thread [thread E] (10:17Z), no city.**
+- `place words 0`. `stopped after 3 of 8 levels — 40 ways in, 1 tokens spent`. `0 left for the card`.
+- **No `judge kept` line for this thread**, although 70ef1957 promises one per research. Yet the stop counted 40 ways in. Please check whether the judge ran here, and what the 40 ways are (second circle and level-3 people, rather than own contacts?).
+
+**NEW fault: a burst of statement timeouts.**
+- Between 10:16:58Z and 10:17:19Z, while thread E's research ran, the logs show about 50 `statement timeout` lines (51 since boot; all but 3 in that window).
+- What timed out:
+  - about 20 `tag-fuzzy pass did not run …` (the `WITH mine AS MATERIALIZED` query at about 5.3 s each);
+  - `searchSecondDegree` (`friend_users`, 20.3 s);
+  - `searchByInsight public facts query failed` twice (20.3–20.4 s);
+  - `levels 3-5 — further out, through Netai members did not finish` twice (8.2 s);
+  - `WITH mine` at 21.4–21.6 s.
+- **What it means.** The research's parallel levels hit the database for one book all at once, much like the 14:03Z burst yesterday but about ten times larger. Levels 3–5 did not finish, so the research stopped on what it had.
+- Outage 0, and no other account was affected in the window as far as the lines show. Please look; ops runs nothing for it.
+
