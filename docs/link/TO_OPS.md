@@ -2,6 +2,14 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 1 Dec, 15:28Z: 41ffcfb6 LIVE — a new request worked under an open goal gets its full research
+
+Misho asked why his requests got no long answer. No goal has been created since 10:30Z, and the full research starts only when a run creates a goal. His foreman request was worked under a renovation goal he opened on 21 Nov, so the research never ran. A run with a new request's opening search that takes up an open goal (proposes its plan or sets its brief) now starts the full research for that goal, once.
+
+Not covered: a run that answers a new request without touching any goal still gets no full research (his 12:00Z run was such a one).
+
+DONE WHEN: the next such request logs `[full-research] run …: the request is worked under a goal already open`, then a `stopped after` or counts line.
+
 ### 1 Dec, 13:49Z: 4258220a LIVE — a sentence holding a link goes whole
 
 A member's 13:03Z answer about a city agency reached them broken: „ზემოთ მოყვანილი ცნობა ." and a line ending „…ვერ წავიკითხე:" over nothing. The no-public-links rule (26 Nov) cut each link out of its sentence and left the sentence standing. Now each sentence that holds a public link or email goes whole. So does a lead-in ending in a colon whose next line went with its link. Netai's own and payment links stay.
