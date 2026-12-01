@@ -276,7 +276,7 @@ describe('the request’s place is not its field', () => {
   it('reads the place from a city note, in either script', () => {
     const stems = stemsOf(words);
     const places = placeStems([row(1, ['city: Tbilisi'])], stems);
-    expect([...places]).toEqual(['თბილ']);
+    expect([...places]).toEqual(['თბილის']);
     expect(onlyThePlace(row(2, ['Tbilisi Startup Bureau']), stems, places)).toBe(true);
     expect(onlyThePlace(row(3, ['აუქციონები, Tbilisi']), stems, places)).toBe(false);
   });

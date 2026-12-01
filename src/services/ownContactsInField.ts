@@ -45,6 +45,13 @@ export interface OwnContactInField {
 const MAX_TAGS_SHOWN = 2;
 /** A word's first letters that must appear in a tag for it to be the matching one. */
 const STEM_LETTERS = 4;
+/**
+ * Misho, 1 Dec: „until you are sure the person is from this field, don't send
+ * them". A long word keeps most of itself: „interior" no longer matches
+ * „intern", while a Georgian ending still changes freely.
+ */
+const STEM_SHARE = 0.75;
+const WORD_START = /[\s,.;:!?„"“”()/-]/u;
 /** A reason longer than this is cut: it is one line. */
 const MAX_REASON_CHARS = 80;
 /** An owner's hidden note is matched, never shown (searchByInsight writes this). */
@@ -108,7 +115,7 @@ export function stemsOf(words: string): string[] {
         .toLocaleLowerCase()
         .split(/[\s,.;:!?„"“”()]+/u)
         .filter((w) => [...w].length >= STEM_LETTERS)
-        .map((w) => [...w].slice(0, STEM_LETTERS).join('')),
+        .map((w) => [...w].slice(0, stemLength([...w].length)).join('')),
     ),
   ];
 }
@@ -162,12 +169,25 @@ function nameOf(row: Row): string | null {
 }
 
 /** A stem in a value, in either script: „Tbilisi" carries „თბილ". */
+/** Pure: how many of a word's first letters a tag must carry. */
+function stemLength(letters: number): number {
+  return Math.max(STEM_LETTERS, Math.ceil(letters * STEM_SHARE));
+}
+
+/** Pure: whether `stem` begins one of the words of `value`. */
+function startsAWord(value: string, stem: string): boolean {
+  let at = value.indexOf(stem);
+  while (at !== -1) {
+    if (at === 0 || WORD_START.test(value[at - 1])) return true;
+    at = value.indexOf(stem, at + 1);
+  }
+  return false;
+}
+
 function carriesStem(value: string, stem: string): boolean {
   const lower = value.toLocaleLowerCase();
-  return (
-    lower.includes(stem) ||
-    georgianToLatin(lower).toLocaleLowerCase().includes(georgianToLatin(stem).toLocaleLowerCase())
-  );
+  const latin = georgianToLatin(lower).toLocaleLowerCase();
+  return startsAWord(lower, stem) || startsAWord(latin, georgianToLatin(stem).toLocaleLowerCase());
 }
 
 function carries(values: readonly string[], stems: readonly string[]): boolean {
@@ -230,15 +250,17 @@ export function isInField(row: Row, stems: readonly string[]): boolean {
  * Every own contact the research's own-contact results name, once each, ranked
  * by how many searches found them and then by how much their reason says.
  * `left` takes out who the answers already gave or who was written to.
+ * `placeWords` are the request's place as the research found it (researchPlaces).
  */
 export function ownContactsInField(
   results: readonly object[],
   words: string,
   left: (phone: string, name: string) => boolean,
+  placeWords: readonly string[] = [],
 ): OwnContactInField[] {
   const allStems = stemsOf(words);
   const rows = results.flatMap(personRecordsIn);
-  const places = placeStems(rows, allStems);
+  const places = new Set([...placeStems(rows, allStems), ...stemsOf(placeWords.join(' '))]);
   const stems = allStems.filter((stem) => !places.has(stem));
   const byPhone = new Map<string, OwnContactInField>();
   for (const row of rows) {
