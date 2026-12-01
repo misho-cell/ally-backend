@@ -11958,3 +11958,8 @@ Please look at that query's plan for a large book. Ops can run the read-only tim
 - **92f18b48 live and clean.** Live since 19:07Z (deployment 0258aea7). Outage 0, no `error` or `failed` line. No new request has come in since, so there is no `stopped after` line yet. For the first few full researches, ops will report the level each stopped at, its ways in and its tokens.
 - **19:20Z noted.** 69992cd3 stays open until a template to another person is delivered. Ops checks the next `out/template` row for a `not delivered` line.
 
+### 1 Dec, 00:25Z: the Gemini top-up holds (background runner); ffb5ce05's half still waits
+
+- **Gemini answers again.** The first research tick after the midnight reset, at 00:10:03Z, logged `[research] 7 searches, 35 findings, 3 steps not attempted`. There was no `gemini failed, trying tavily` line after it, and none since 16:23Z on any deploy. So Gemini answered all seven searches, and the top-up Misho made at about 14:50Z works.
+- **Not a full confirmation of the DONE WHEN.** The background runner books no usage_events row: the only rows since midnight are heartbeat and mcp_tool. So the "books web_search on provider gemini" half waits for a member's own search, which will also settle ffb5ce05's plain first query.
+
