@@ -163,3 +163,17 @@ describe('#7690: a search with the switch on', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });
+
+/** Ops, 1 Dec: most grounded searches were aborted at 20 s and fell back. */
+describe('a grounded search', () => {
+  it('waits 40 s before giving up, and says how long each one took', () => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { readFileSync } = require('fs') as typeof import('fs');
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { join } = require('path') as typeof import('path');
+    const source = readFileSync(join(__dirname, '..', 'geminiSearch.ts'), 'utf8');
+    expect(source).toContain('const SEARCH_TIMEOUT_MS = 40_000;');
+    expect(source).toContain('[web-search] gemini answered in');
+    expect(source).toContain('[web-search] gemini gave up after');
+  });
+});

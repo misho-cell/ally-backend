@@ -18,7 +18,13 @@ const GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models
 // 27 Oct: a key made after 18 Sep gets 404 on gemini-2.5-flash ("no longer
 // available to new users"); the error itself names this one.
 const DEFAULT_MODEL = 'gemini-3.8-flash';
-const SEARCH_TIMEOUT_MS = 20_000;
+/**
+ * Ops, 1 Dec 01:08Z: after midnight about 26 of 32 grounded searches were
+ * aborted at 20 s and answered by the fallback instead. A grounded search runs
+ * Google and then writes; 20 s was too short for most of them. Each call's
+ * time is logged (geminiSearch) so this can be set from what it measures.
+ */
+const SEARCH_TIMEOUT_MS = 40_000;
 const REDIRECT_TIMEOUT_MS = 4_000;
 const MAX_RESULTS = 5;
 const SNIPPET_CHARS = 600;
@@ -156,6 +162,15 @@ export async function groundedCall(
 
 /** One grounded search. Throws GeminiSearchError when Gemini cannot answer; the caller decides what follows. */
 export async function geminiSearch(query: string, apiKey: string): Promise<GeminiHit[]> {
-  const data = await groundedCall(SEARCH_INSTRUCTION + query, apiKey);
-  return withPageAddresses(groundedHits(data));
+  const started = Date.now();
+  try {
+    const data = await groundedCall(SEARCH_INSTRUCTION + query, apiKey);
+    // eslint-disable-next-line no-console
+    console.info(`[web-search] gemini answered in ${Date.now() - started} ms`);
+    return await withPageAddresses(groundedHits(data));
+  } catch (err) {
+    // eslint-disable-next-line no-console
+    console.info(`[web-search] gemini gave up after ${Date.now() - started} ms`);
+    throw err;
+  }
 }
