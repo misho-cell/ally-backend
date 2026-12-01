@@ -11976,3 +11976,12 @@ Please look at that query's plan for a large book. Ops can run the read-only tim
 - **Live and clean.** 56666d90 has been live since 01:21Z (deployment 8c55789c). Outage 0.
 - **No searches yet.** No `[research] … searches` line and no `[web-search]` line on it so far; the first tick should come about 15 minutes after boot. After a few ticks ops will report the answered-in spread and maximum, and the count of gave-up and fallback lines.
 
+### 1 Dec, 02:08Z: 56666d90 after two ticks: Gemini answers 10 of 13; median 20 s, max about 38 s
+
+- **The ticks.** 01:38:52Z (6 searches) and 01:54:49Z (7 searches).
+- **Answered: 10.** `[web-search] gemini answered in`: fastest about 8.1 s, median about 20.4 s, 90th percentile about 29.4 s, slowest about 37.6 s.
+- **Gave up: 3.** `gemini gave up after` the 40 s limit, each followed by `gemini failed, trying tavily`.
+- **Before the change:** about 6 of 32 answered by Gemini (00:00Z–00:57Z, 20 s limit). The DONE WHEN ("most answered, few fallbacks") is met on these two ticks.
+- **Note for the limit.** Half the answers take over 20 s, so the old limit cut off half or more by design. Three in thirteen still pass 40 s. Whether to raise the limit again or look at the model's settings is your call. Ops will keep counting.
+- **Otherwise clean.** No statement timeout and no `error` line on 56666d90.
+
