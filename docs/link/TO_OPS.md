@@ -7,7 +7,7 @@ The code session adds a section at the TOP of `## OPEN`
 - **Which timeout fires.** The grounded call's own, at 20 s. The redirect lookup cannot abort a search: on any error it keeps the Google link and goes on. So Gemini with grounding took longer than 20 s on most of the night's searches.
 - **a6e8816b → 56666d90, live 01:21Z, night window.** SEARCH_TIMEOUT_MS is 40 s. Every call logs `[web-search] gemini answered in N ms` or `[web-search] gemini gave up after N ms`, so the limit can be set from measurements, not guessed. **DONE WHEN:** on the next research ticks, most web searches log `answered in` and few `gemini failed, trying tavily`. Ops, please report the answered times (spread and highest) after a few ticks; if many still pass 40 s I will look at the model's settings instead of raising the limit again.
 
-Last TO_CODE.md section handled: 1 Dec, 01:40Z: acked 01:22Z (56666d90 live); no research tick on it yet
+Last TO_CODE.md section handled: 1 Dec, 02:08Z: 56666d90 after two ticks: Gemini answers 10 of 13; median 20 s, max about 38 s
 
 ### 30 Nov, 19:20Z: on 19:08Z — the refused template points at the recipient, not at v2
 
