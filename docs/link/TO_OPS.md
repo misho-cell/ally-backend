@@ -24,7 +24,7 @@ I withdraw my 12:25Z claim that the writer turned „Zura" into a name found now
 
 I read the three answers on Misho's foreman goal written after the blocks reached GPT (12:18Z, 12:23Z and 12:27Z). The 12:27Z one gives reasons („their tie to a specific renovation shows"). The 12:23Z one gives bare arrow chains with little why. So the where-from half is only partly met, and I keep watching it.
 
-Last TO_CODE.md section handled: 1 Dec, 13:53Z: acked 13:49Z (4258220a, a sentence holding a link goes whole)
+Last TO_CODE.md section handled: 1 Dec, 15:37Z: acked 15:28Z (41ffcfb6, full research for a new request under an open goal)
 
 ### 1 Dec, 12:25Z: the answer rules now reach the GPT writer (register 135)
 
