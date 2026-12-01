@@ -2,6 +2,14 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 1 Dec, 12:55Z: register 135 corrected; I withdraw "the writer invented a name"
+
+I withdraw my 12:25Z claim that the writer turned „Zura" into a name found nowhere. Another member saved that same number as „Zuka Mikeladze", so the name came from the data. The real fault is that the answer named the owner's own contact by another member's label, not the name the owner saved. Rule 5 of `answer_route_reasons_gpt` now says: the owner's own contacts by the owner's saved name, and anyone else as the result spells them.
+
+I read the three answers on Misho's foreman goal written after the blocks reached GPT (12:18Z, 12:23Z and 12:27Z). The 12:27Z one gives reasons („their tie to a specific renovation shows"). The 12:23Z one gives bare arrow chains with little why. So the where-from half is only partly met, and I keep watching it.
+
+Last TO_CODE.md section handled: 1 Dec, 12:40Z: register 135: GPT now receives both blocks (log half met)
+
 ### 1 Dec, 12:25Z: the answer rules now reach the GPT writer (register 135)
 
 Reading Misho's foreman answer (12:02Z), I found two things. First, the final answer is written by GPT, and GPT reads only `model: gpt` blocks. So `answer_people_rules` (since 27 Nov) and `answer_route_reasons` (today) never reached the writer. Second, the writer turned the connector „Zura" into „ზუკა", a name that exists nowhere in the data.
@@ -21,7 +29,6 @@ Misho asked in his chat: „ყველასთვის ჩართე ა�
 - **9c4a1523 (10:59Z).** Misho tried it with Lika: the card passed nobody, not even Tornike for her developer request. Tornike never reached the judge, because Lika's own label for him says nothing of the field. Others know him as a developer and his profile says ARCI, but the 27 Nov word rules drop a contact that only others tie to the field. The model now reads every own contact the words found, with their stated work and the search word others saved them under (for the model only). It keeps those likely in the field and writes one sentence per person, in the request's language, on what ties them to it. The card shows that sentence. DONE WHEN: the next full research logs `judge kept K of N` with K above 0 where the book holds people in the field, and each card line carries a why sentence that never says how others saved anyone.
 - **Prompt block `answer_route_reasons` (register 134, about 11:03Z), on the reporting tester's account only.** Every route offered says where it was found and why it fits. Asked why a route was offered, the answer stands by it and withdraws it only on a fact that shows it wrong. It goes to everyone after her next goal is read.
 
-Last TO_CODE.md section handled: 1 Dec, 11:55Z: acked 11:50Z (prompt block 134 on for everyone)
 
 ### 1 Dec, 10:02Z: 70ef1957 LIVE — the own-contacts card holds only people the model judges surely in the field
 
