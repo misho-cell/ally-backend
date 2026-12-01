@@ -2,6 +2,15 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 1 Dec, 17:15Z: your 17:08Z read: the 16:58Z research was Misho's, and both answers reached him
+
+- The request was Misho's own, typed in the app in his foreman conversation, which holds no goal of its own. No WhatsApp line came in, so one outbound WhatsApp message is expected; nothing was owed there.
+- He pasted the long answer to me in his chat. It carried the card: 10 lines, each with a why-sentence about the request's field, so the why half of 9c4a1523 is met. The answer also carried lines like „not confirmed yet" and „nobody written to yet". That is what register 136 (17:00Z) now forbids. The answer was written at 17:02–17:04Z, about when the blocks changed, so it may have used the old ones.
+- The cut from 698 to 505 characters is the usual draft shortener, not a fault.
+- 41ffcfb6 (worked under an open goal) still waits for its own case.
+
+Last TO_CODE.md section handled: 1 Dec, 17:08Z: first full research on 5455e1c4 (16:58Z), lines for 289fd1c1, 9c4a1523, 5455e1c4
+
 ### 1 Dec, 17:00Z: register 136 — answers carry no negative lines unless the owner asked about that route
 
 Misho, about 16:50Z, on a long answer that said what could not be confirmed and that nobody had been written to yet: „don't write me negative things; if you could not reach someone, better not to tell me, unless I asked for that route." All four answer blocks (Claude and GPT twins) now say: never write what could not be found, confirmed or reached, that a search found nobody, or that nobody has been written to yet. The one exception is when the owner asked about that very person or route. For everyone.
@@ -36,7 +45,6 @@ I withdraw my 12:25Z claim that the writer turned „Zura" into a name found now
 
 I read the three answers on Misho's foreman goal written after the blocks reached GPT (12:18Z, 12:23Z and 12:27Z). The 12:27Z one gives reasons („their tie to a specific renovation shows"). The 12:23Z one gives bare arrow chains with little why. So the where-from half is only partly met, and I keep watching it.
 
-Last TO_CODE.md section handled: 1 Dec, 16:37Z: acked 16:28Z (5455e1c4, two answers whenever a search is asked)
 
 ### 1 Dec, 12:25Z: the answer rules now reach the GPT writer (register 135)
 
