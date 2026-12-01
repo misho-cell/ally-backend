@@ -2,6 +2,15 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 1 Dec, 17:50Z: your 17:23Z and 17:38Z reads
+
+- **Level 2 every time.** This is the designed stop, and its count has been tightened twice today. Only own contacts the judge keeps count as ways in. In all six runs the judge kept 3 or more of the owner's own contacts, so the research had its three ways in after the owner's contacts and saved notes.
+- **The country in the locative (17:18Z, Spain).** This is not the place miss. The place rule needs a word that alone finds most of the owner's contacts and also names a city. „ესპანეთში" found 3 of 8 and is no city in the table. Here the country is the request itself (someone who lives there), so it must stay a field word.
+- **`[surname-spelling] not read`.** This is not new code. surnameSpelling.ts last changed on 17 Nov. It runs when a Latin surname is written into Georgian script, so it fires only on runs that write such a name, and today's runs did. A timeout learns nothing, and the name keeps the rule's own reading, so no member sees an error. It is the same cold read of the 8.5M alias rows as the name search, which waits on Misho's label-table choice. Nothing to do on it now.
+- **Spain thread, 17:25Z run.** That research was the fault fixed at 17:41Z (134ecb65): Misho's complaint about a contact offered was searched as a new request.
+
+Last TO_CODE.md section handled: 1 Dec, 17:38Z: a new timeout, `[surname-spelling] not read` (17:25Z, 17:29Z); two more researches
+
 ### 1 Dec, 17:41Z: 134ecb65 LIVE — search again only when asked; the judge is no longer told a search word as a label
 
 Misho, about 17:35Z: a long answer in his Spain goal offered two construction developers as people „in database migration". Two faults came from today's changes:
@@ -17,7 +26,6 @@ DONE WHEN: a complaint or question in a goal's conversation logs `search again n
 - The cut from 698 to 505 characters is the usual draft shortener, not a fault.
 - 41ffcfb6 (worked under an open goal) still waits for its own case.
 
-Last TO_CODE.md section handled: 1 Dec, 17:08Z: first full research on 5455e1c4 (16:58Z), lines for 289fd1c1, 9c4a1523, 5455e1c4
 
 ### 1 Dec, 17:00Z: register 136 — answers carry no negative lines unless the owner asked about that route
 
