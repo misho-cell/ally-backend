@@ -177,3 +177,28 @@ describe('a grounded search', () => {
     expect(source).toContain('[web-search] gemini gave up after');
   });
 });
+
+/** Ops, 1 Dec 03:08Z: 3 in 10 grounded searches still passed 40 s. */
+describe('a grounded search asks Gemini to think little', () => {
+  it('sends the low-thinking setting, and drops it for good when the model refuses it', async () => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    let gemini = require('../geminiSearch') as typeof import('../geminiSearch');
+    jest.isolateModules(() => {
+      gemini = jest.requireActual('../geminiSearch');
+    });
+    expect(JSON.parse(gemini.groundedBody('q', true)).generationConfig).toEqual({
+      thinkingConfig: { thinkingLevel: 'low' },
+    });
+    expect(JSON.parse(gemini.groundedBody('q', false)).generationConfig).toBeUndefined();
+
+    fetchMock
+      .mockResolvedValueOnce(respond({ error: 'unknown field' }, false, 400))
+      .mockResolvedValueOnce(respond(GROUNDED))
+      .mockResolvedValueOnce(respond(GROUNDED));
+    jest.spyOn(console, 'warn').mockImplementation(() => {});
+    await gemini.groundedCall('q', 'key');
+    await gemini.groundedCall('q', 'key');
+    const bodies = fetchMock.mock.calls.map((c) => JSON.parse((c[1] as { body: string }).body));
+    expect(bodies.map((b) => b.generationConfig !== undefined)).toEqual([true, false, false]);
+  });
+});
