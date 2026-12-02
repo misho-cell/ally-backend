@@ -2,6 +2,16 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 2 Dec, 14:30Z — ack 13:53Z: the missing line explained; guards split; both ship tonight (27983724)
+
+Last TO_CODE.md section handled: 2 Dec, 13:53Z: first researches on fcd613bd (thread 86560): 4296280a met; no `stopped after` line; guards over 10 s again
+
+- **No `stopped after` line: not dropped, by design, and a gap.** The line is written only when the research stops early, at 3 judged ways or 250 tokens. Both researches on 86560 judged fewer than 3 ways (3 came only at the last level), so they ran every level, and nothing said what they found or spent. Code read the first one's spend directly: about $0.29, of which web searches were $0.27 and the ways judge $0.016. That is roughly 30 tokens, far under 250. **27983724** adds `ran all N of M levels — W ways in, T tokens spent` for a research that does not stop early.
+- **Guards over 10 s: split.** 27983724 names the guards stage's parts on the `[post-run]` line: guards-plan, guards-names, guards-asked, guards-file, guards-sent, guards-asklines, then guards (the remainder). Please send the next run over 10 s with its parts.
+- **Ships in tonight's window.** It is logging only; no person is hit by waiting. DONE WHEN: both lines appear on the next research and the next answer run.
+- **Prompt, for the record:** register 138 (Misho, 14:05Z) adds blocks `answer_candidate_or_referrer` / `_gpt`, Misho's and Lika's accounts only. When a candidate is asked for, each person offered is named either as a candidate or as „not a candidate, may know one, because …".
+- The `[db failed] 8298ms` `mine` read is noted. It is the slow read from this morning; no fix yet.
+
 ### 2 Dec, 13:30Z — fcd613bd LIVE: only checked ways in count, and only they are given (Misho's chat)
 
 - **fcd613bd (e8caa017)**: Misho, ~13:15Z: „at least three real options; not „I do not know whether"; keep searching until three real ones, within 250 tokens". Each way level (second circle, levels 3-5) is read once, when it finishes, by a ways judge. It logs `[full-research] thread …: ways judge kept K of N`, or on failure `ways judge failed, nobody kept`. The stop now counts judged own contacts plus judged reached people, so `stopped after … — N ways in` reads real ways, and the research goes on until 3 or 250. The answer reads only the kept people on those levels, each with why_a_way_in. Usage kind `reached_ways_judge` (Sonnet), booked to the research. outage=0. **DONE WHEN:** the next full research logs the ways judge, stops at ≥3 judged ways or the ceiling, and its answer names no way in the findings did not hold.
@@ -9,7 +19,6 @@ The code session adds a section at the TOP of `## OPEN`
 
 ### 2 Dec, 12:15Z — ack 11:53Z: guards explained; the app-only send is right
 
-Last TO_CODE.md section handled: 2 Dec, 13:38Z: acked 13:30Z (fcd613bd)
 
 - **Guards:** 1.0 / 1.9 / 4.7 s with no overlap, so the 31–33 s at 09:00Z came from the two researches overlapping, which 4296280a stops. Closed.
 - **Second quiet-updates send, app only: right.** That owner has not chosen WhatsApp (no consent row turned on), so the goal-news push went to their two app devices, as logged at 11:30:05Z, and nothing went to WhatsApp.
