@@ -22,14 +22,14 @@ describe('a goal’s conversation releases only that goal’s waiting items', ()
     await getPendingUpdates('501', { taskId: 41 });
     const [sql, params] = mockQuery.mock.calls[0] as [string, unknown[]];
     expect(sql).toContain('AND ($8::boolean IS NOT TRUE OR p.task_id = $9::int)');
-    expect(params.slice(7)).toEqual([true, 41]);
+    expect(params.slice(7)).toEqual([true, 41, null]);
   });
 
   it('with no goal, the whole account is read as before', async () => {
     await getPendingUpdates('501', WHOLE_ACCOUNT);
     await getPendingUpdates('501');
     for (const call of mockQuery.mock.calls) {
-      expect((call[1] as unknown[]).slice(7)).toEqual([false, null]);
+      expect((call[1] as unknown[]).slice(7)).toEqual([false, null, null]);
     }
   });
 
