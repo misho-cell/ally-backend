@@ -28,6 +28,7 @@ import { notAnExcludedHolder } from '../excludedHolders.service';
 import { collapseMergedPhones } from './mergedIdentities';
 import { rolesFromLabels } from './labelEmployer';
 import { nameOnlyFromLabel } from '../labelReader.service';
+import { withFullerNames } from './fullerNames';
 import { foldedLower, toMtavruli } from './georgianCase';
 import { FOUND_BY_OWN_WORK_NOTE } from './searchByTag';
 import { withEveryHolder } from './everyHolder';
@@ -1787,14 +1788,16 @@ export async function searchSecondDegree(
     });
     // Ticket 16 Task 23: one person, one row, in the second circle too.
     const merged = await collapseMergedPhones(shaped);
+    // Misho, 2 Dec: a lone first name gets the surname the network knows them by.
+    const named = await withFullerNames(userId, merged.rows);
     const total = trueTotal(result.rows, result.rows.length - rows.length, merged);
     return {
       found: true,
       count: merged.rows.length,
       total,
       ...(total > merged.rows.length && { total_note: cappedTotalNote(total, merged.rows.length) }),
-      results: merged.rows,
-      bridges: bridgesSummary(merged.rows),
+      results: named,
+      bridges: bridgesSummary(named),
       presentation: SECOND_CIRCLE_PRESENTATION,
     };
   } catch (err) {
