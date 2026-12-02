@@ -1,4 +1,5 @@
 import { sendGoalNewsToWhatsapp, whatsappReplyOwed } from './whatsappReplies.service';
+import { waitForOwnerElsewhere } from './ownerTalkingElsewhere';
 import {
   closeQuestionNote,
   IdleDecision,
@@ -1180,6 +1181,14 @@ async function tick(): Promise<void> {
     // Clear FIRST so a failing run doesn't hot-loop every tick; the model
     // re-schedules with set_task_wake when it still needs a revisit.
     await clearTaskWake(task.id);
+    // Misho, 2 Dec: a goal's own check never breaks into the owner's talk in another conversation.
+    const quietAt = await waitForOwnerElsewhere(task.id);
+    if (quietAt !== null) {
+      await setIdleWake(task.id, quietAt);
+      // eslint-disable-next-line no-console
+      console.log(`[task-engine] task ${task.id}: owner talking elsewhere — wake waits`);
+      continue;
+    }
     // #8625: a goal nobody has written in for two days is reminded once, asked at five
     // days whether to close, and then left quiet — not re-raised at every daily wake.
     // An approved plan with steps runs on its own silence days instead (idleRuleApplies).
