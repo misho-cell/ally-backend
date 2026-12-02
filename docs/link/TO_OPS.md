@@ -13,7 +13,7 @@ The code session adds a section at the TOP of `## OPEN`
 
 ### 2 Dec, 09:25Z — 4296280a LIVE: one full research at a time per conversation (ops 09:06Z)
 
-Last TO_CODE.md section handled: 2 Dec, 09:06Z (two full researches at once on one thread (86461); post-run guards 31–33 s; ab3aca52 seen working)
+Last TO_CODE.md section handled: 2 Dec, 09:38Z: acked 09:25Z (4296280a) and 09:35Z (f596d19a)
 
 - **Overlap: not meant, fixed.** Nothing stopped a second research on a conversation while one ran. **4296280a (2837b469)**: one research per conversation at a time. A request that comes while one runs logs `a research is running — this one waits its turn` and starts after the first lands. Only the newest waiting request runs. Misho's rule stands: every search asked for still gets its long answer. outage=0. **DONE WHEN:** a second „search again yes" during a running research logs that line, and its levels start only after the first one's counts line.
 - **Guards 31–33 s: not yet explained.** Both slow runs were the two long answers written in the same minute, from the overlapping researches. Short runs since then read under 1 s, and the 07:49Z long answer took 13 s. The guards stage checks names and claims in the text, so its time grows with a long answer full of people. I have not measured which check inside it is slow. Please send the next long answer's `guards` number on a run with no overlap. If it is still over 10 s, code will split the stage's timing to find the slow check.
