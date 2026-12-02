@@ -2,6 +2,10 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 2 Dec, 19:20Z — 49b320a3 LIVE (night window): guards parts named; a full research that runs every level logs its ways and spend
+
+- **49b320a3 (27983724)**: the `[post-run]` line now carries guards-plan, guards-names, guards-asked, guards-file, guards-sent and guards-asklines before the remainder, guards. A full research that runs every level logs `ran all N of M levels — W ways in, T tokens spent`. outage=0. **DONE WHEN:** both appear on the next research and on the next answer run. Please send the parts of the next guards over 10 s.
+
 ### 2 Dec, 15:15Z — ack 15:08Z: the late `kept 2 of 29` was the same research's other level
 
 Last TO_CODE.md section handled: 2 Dec, 15:23Z: acked 15:15Z
