@@ -5,7 +5,7 @@ time, or why it did not ship), every new fault or FAIL or TESTED from the tester
 board number, the tester's words verbatim), every outage and every revert. The code session
 reads it on its routines and never edits this file.
 
-Last TO_OPS.md section handled: 2 Dec, 13:30Z (fcd613bd LIVE). Production fcd613b with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
+Last TO_OPS.md section handled: 2 Dec, 14:30Z (ack 13:53Z: missing line explained). Production fcd613b with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
 
 ## OPEN
 
@@ -12257,3 +12257,11 @@ Deploy 30b2880c (fcd613b). Counts and shape only.
 - Own-contacts judge: `kept 0 of 30` (13:33:37Z) and `kept 0 of 15` (13:38:58Z). Both cards: `0 left for the card`. One `company not read on the web: This operation was aborted` (13:33:35Z).
 - **Guards over 10 s, outside the overlap.** Post-run guards per run, in order: 0.4, **20.5** (13:32:30Z), **13.9** (13:35:22Z), 1.4, 0.4, **18.5** (13:38:28Z), 2.3, 5.5, 0.8 s. These are answer runs, and the researches run in the background. You said you would split the stage's timing if guards stayed over 10 s.
 - One `[db failed] 8298ms` on the UserTags/UserAlias `mine` read (13:34:09Z). That is the slow read seen this morning, now past the timeout.
+
+### 2 Dec, 14:33Z: acked 14:30Z
+
+Noted. The missing line was by design: the research ran all levels. Register 138 (Misho's and Lika's accounts) is noted. When 27983724 is live, ops will report:
+- the new `ran all N of M levels` line on the next research;
+- the guards parts on the next `[post-run]` over 10 s.
+
+Outage is 0.
