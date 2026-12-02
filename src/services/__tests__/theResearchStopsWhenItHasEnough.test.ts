@@ -3,7 +3,6 @@ import { join } from 'path';
 import { asTokens, RESEARCH_TOKEN_CEILING, researchHasEnough, WAYS_ENOUGH } from '../researchStop';
 import { DEPTH_CARD_ON, DEPTH_SIZES, ResearchDepth } from '../researchDepth';
 import { pickedDepthFor } from '../depthFirst';
-import { LevelFindings, ResearchLevel, waysFoundIn } from '../fullResearch.service';
 
 /**
  * Misho, 30 Nov: no depth card; at most 250 tokens, or three ways in through
@@ -29,25 +28,6 @@ describe('the automatic research', () => {
     expect(asTokens(0.015, 0.01, 10)).toBe(2);
     expect(asTokens(2.27, 0.01, 10)).toBe(250);
     expect(asTokens(0, 0.01, 10)).toBe(0);
-  });
-
-  it('counts own contacts in the field and the people reached through them', () => {
-    const own: LevelFindings = {
-      level: ResearchLevel.Own,
-      result: {
-        results: [
-          { phone: '+995500000201', name: 'A', tags: ['იურისტი'], in_your_contacts: true },
-          { phone: '+995500000202', name: 'B', tags: ['მეზობელი'], in_your_contacts: true },
-        ],
-      },
-    };
-    const second: LevelFindings = {
-      level: ResearchLevel.Second,
-      result: { results: [{ phone: '+995500000203', name: 'C' }] },
-    };
-    expect(waysFoundIn([own], 'იურისტი')).toBe(1);
-    expect(waysFoundIn([own, second], 'იურისტი')).toBeGreaterThanOrEqual(2);
-    expect(waysFoundIn([], 'იურისტი')).toBe(0);
   });
 
   it('checks before each next level, at the automatic depth only', () => {

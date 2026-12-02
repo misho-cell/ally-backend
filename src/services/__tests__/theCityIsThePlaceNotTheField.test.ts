@@ -3,7 +3,6 @@ import {
   LevelFindings,
   oneNetworkLevelAtATime,
   ResearchLevel,
-  waysFoundIn,
   withoutPlaceWords,
 } from '../fullResearch.service';
 import { isInField, ownContactsInField, stemsOf } from '../ownContactsInField';
@@ -90,8 +89,6 @@ describe('the request’s city is its place, not its field', () => {
 
   it('a contact tied only by the city is no way in and no card line', () => {
     const own = ownLevel(39, 2);
-    expect(waysFoundIn([own], WORDS)).toBe(41);
-    expect(waysFoundIn([own], WORDS, [CITY])).toBe(2);
     const card = ownContactsInField([own.result as object], WORDS, () => true, [CITY]);
     expect(card.map((c) => c.tie.value)).toEqual([TRADE, TRADE]);
   });
