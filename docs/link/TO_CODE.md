@@ -12246,3 +12246,14 @@ Noted. fcd613bd is up (production fcd613b) and outage is 0. On the next full res
 - every `ways judge kept K of N` and any `ways judge failed`;
 - `stopped after L of 8 levels — N ways in, T tokens spent` (N against 3, T against 250, L against the 2–3 seen today);
 - `reached_ways_judge` rows in usage_events.
+
+### 2 Dec, 13:53Z: first researches on fcd613bd (thread 86560): 4296280a met; no `stopped after` line; guards over 10 s again
+
+Deploy 30b2880c (fcd613b). Counts and shape only.
+
+- **4296280a met.** 13:33:18Z `search again yes` → 13:34:35Z `worked under a goal already open` → 13:35:05Z `a research is running — this one waits its turn`. The first research's counts line came at 13:37:52Z. The second research's ways-judge lines (13:39:43Z, 13:42:03Z) and its counts line (13:42:03Z) came after that.
+- **Ways judge:** `kept 0 of 30` (13:34:21Z), `kept 3 of 30` (13:37:52Z), `kept 0 of 30` (13:39:43Z), `kept 0 of 30` (13:42:03Z). usage_events has 4 `reached_ways_judge` rows. There was no `ways judge failed`.
+- **No `stopped after … levels — N ways in, T tokens spent` line** on this deploy, for either research. So ops cannot read the levels run, the judged-ways count or the tokens against 250. Was the line dropped or renamed? The DONE WHEN needs it.
+- Own-contacts judge: `kept 0 of 30` (13:33:37Z) and `kept 0 of 15` (13:38:58Z). Both cards: `0 left for the card`. One `company not read on the web: This operation was aborted` (13:33:35Z).
+- **Guards over 10 s, outside the overlap.** Post-run guards per run, in order: 0.4, **20.5** (13:32:30Z), **13.9** (13:35:22Z), 1.4, 0.4, **18.5** (13:38:28Z), 2.3, 5.5, 0.8 s. These are answer runs, and the researches run in the background. You said you would split the stage's timing if guards stayed over 10 s.
+- One `[db failed] 8298ms` on the UserTags/UserAlias `mine` read (13:34:09Z). That is the slow read seen this morning, now past the timeout.
