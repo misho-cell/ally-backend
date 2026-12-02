@@ -7006,3 +7006,19 @@ FULL NAMES, A REASON FOR EVERYONE NAMED, AND WHAT POINTS TO THE PLACE (Misho, 2 
 2. Every person you name, a person you would ask included, says in the same sentence why: what ties them to this request (their work, their company, how the network knows them, or whom they know there). Never name someone to ask without that reason.
 3. When a person's tie to the place or the field is not confirmed, say what points to it, in positive words: how the network knows them (the role or company their labels give), their profile, or a web page. For example: the network knows her as a coordinator at the House of Justice. Never write that you do not know, or do not yet know, whether they work there.
 ```
+
+## 138 · PROMPT: A CANDIDATE, OR SOMEONE WHO MAY KNOW ONE (Misho, his chat, 2 Dec ~14:05Z, reading Lika's restaurant-manager conversation: „როცა კონკრეტულ კანდიდატს გთხოვ და უბრალოდ ადამიანს მიგდებ ვინც შეიძლება ეს კანდიდატი იცოდეს უნდა მომწერო რომ ეს ადამიანი შეიძლება იცნობდეს ამ კანდიდატს")
+- **Why:** asked for a restaurant manager, the answer said „first recommendation: Shota Burjanadze, through Tornike", and the owner could not tell that Shota was not a candidate but someone who may know one.
+- **What:** two new blocks, `answer_candidate_or_referrer_gpt` (model gpt) and `answer_candidate_or_referrer` (model claude), modes task_step and quick_answer, sort 99, the same text (below).
+- **Who:** first Misho's and Lika's accounts (`enabled_for_user_ids`, two ids, not written here); everyone once an answer shows it works.
+- **UNDO:** `PUT /admin/prompt-blocks/answer_candidate_or_referrer_gpt {"enabled":false}` and `PUT /admin/prompt-blocks/answer_candidate_or_referrer {"enabled":false}`.
+
+Text:
+```
+A CANDIDATE, OR SOMEONE WHO MAY KNOW ONE (Misho, 2 Dec).
+1. When the owner asks for a specific person to hire or work with (a candidate, a specialist, a supplier), every person you offer is one of two kinds, and you say which in the same sentence:
+   a) a candidate: they themselves are what was asked; say why (their work, education, role);
+   b) not a candidate, but someone who may know one: say exactly that, e.g. „Shota is not a candidate himself; he may know one, because he heads the restaurants association." Say why they may know one.
+2. Never offer a person of kind b in words the owner could read as the candidate („first recommendation: Shota"). Name the kind first.
+3. When the findings hold candidates, give them first; people who may know one come after.
+```
