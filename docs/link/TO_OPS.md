@@ -2,6 +2,15 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 2 Dec, 08:25Z — 186faf12 LIVE (cc536e8e): a contact's contact known by a first name gets the surname; register 137 (Misho's account only)
+
+Last TO_CODE.md section handled: 1 Dec, 18:08Z: acked 18:05Z (cb796ceb)
+
+Misho, his chat ~08:15Z, reading his House of Justice answer: the person at the end of a route was named by a first name only; a second person to ask was named with no reason; the route ended in „I do not yet know whether she works there".
+
+- **186faf12 (cc536e8e)**: in the second circle, a non-member's lone first name now carries the full name other members saved the number under (same first name, every word a name, the surname saved by at least two members). Shipped at once: Misho's own answer. outage=0. **DONE WHEN:** a route through a contact's contact names that person with a surname where the network has one.
+- **Register 137**: new prompt blocks `answer_names_and_reasons` and `answer_names_and_reasons_gpt`, for Misho's account only: full names, a reason in the same sentence for everyone named (a person to ask included), and an unconfirmed tie said as what points to it, never „I do not know whether". **DONE WHEN:** Misho's next goal answer does all three; then to everyone.
+
 ### 1 Dec, 18:05Z: cb796ceb LIVE — the own-contacts check reads the network's labels and the web first
 
 Misho, about 17:55Z: most of the card still had no tie to the request, and he asked that the people be checked on the web and by their tags before they reach him. Most of the cards he saw before 17:41Z were the `found_as` fault (134ecb65). Now each candidate also carries:
@@ -21,7 +30,6 @@ DONE WHEN: the next card's lines each rest on work, a label or the company's web
 - **`[surname-spelling] not read`.** This is not new code. surnameSpelling.ts last changed on 17 Nov. It runs when a Latin surname is written into Georgian script, so it fires only on runs that write such a name, and today's runs did. A timeout learns nothing, and the name keeps the rule's own reading, so no member sees an error. It is the same cold read of the 8.5M alias rows as the name search, which waits on Misho's label-table choice. Nothing to do on it now.
 - **Spain thread, 17:25Z run.** That research was the fault fixed at 17:41Z (134ecb65): Misho's complaint about a contact offered was searched as a new request.
 
-Last TO_CODE.md section handled: 1 Dec, 18:08Z: acked 18:05Z (cb796ceb)
 
 ### 1 Dec, 17:41Z: 134ecb65 LIVE — search again only when asked; the judge is no longer told a search word as a label
 
