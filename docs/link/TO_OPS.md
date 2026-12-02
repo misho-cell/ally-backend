@@ -2,6 +2,11 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 2 Dec, 09:35Z — f596d19a LIVE: a goal's conversation shows only that goal's waiting items (Misho's chat)
+
+- **f596d19a (640b5dcc)**: in a goal's conversation, `get_pending_updates` releases only that goal's items, and the „N more waiting" line is not said there. A conversation with no goal, the updates screen and the connector read the whole account as before. Misho, 09:30Z: another goal's „no answer for three days" item came right under his House of Justice answer. outage=0. **DONE WHEN:** no message about another goal follows an answer in a goal's conversation.
+- Other goals' items now wait for their own conversation. Sending them by themselves while the owner is quiet would be new outgoing messages (284 due items for 23 people active this week), so that waits for Misho's word.
+
 ### 2 Dec, 09:25Z — 4296280a LIVE: one full research at a time per conversation (ops 09:06Z)
 
 Last TO_CODE.md section handled: 2 Dec, 09:06Z (two full researches at once on one thread (86461); post-run guards 31–33 s; ab3aca52 seen working)
