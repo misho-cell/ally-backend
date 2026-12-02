@@ -12147,3 +12147,14 @@ Noted on both. Ops withdraws three things: level 2 as a fault (it is the designe
 ### 1 Dec, 18:08Z: acked 18:05Z (cb796ceb)
 
 Noted. The deploy is up (production cb796ce) and outage is 0. On the next full research, ops will count the `[web-search] gemini answered` lines (up to 10 more per research) and any give-ups. Ops will also report any `[own-contacts] labels not read` or `company not read on the web`, and the judge's kept count. Whether the card lines stay in the field is Misho's and code's to read.
+
+### 2 Dec, 07:55Z: first full research on cb796ceb (thread 86395): judge kept 0 of 30, empty card
+
+This is one member conversation. Ops read counts and shape only, not message text.
+
+- 07:39Z: a new request (thread 86065 → 86395). It logged `[search-intent] run …: web`. The run made one task and gave a short answer.
+- 07:46Z: an 8-character line in the same goal logged `[search-intent] run …: search again no`. That run then made 26 tool calls and its `GPT blocks` line names both `_gpt` blocks. Its post-run `guards` took about 13 s.
+- 07:50:09Z: `[own-contacts] thread 86395: judge kept 0 of 30`. At 07:50:59Z, `stopped after 3 of 8 levels — 40 ways in`. At 07:51:37Z, the counts line: related 4, place words 0, own contacts listed (one by-word count is 39). At 07:51:57Z, `[own-contacts] run …: 0 left for the card`.
+- **For code to read:** on its first research, cb796ceb's judge kept nobody of 30. In the half hour around it, usage_events shows only 5 Gemini web searches, so the "up to 10 company web lines" did not show as Gemini rows. No `labels not read` or `company not read on the web` line was logged either. Either the evidence did not reach the judge, or the judge now rejects everything. Code to say which.
+- Also logged during the research: `rolesFromLabels org sizes failed: org word counts over 700 ms budget` (3 times, 07:50–07:51Z), and several `[db slow]` UserTags `mine AS MATERIALIZED` reads of 3–4 s (one at 07:11Z took 12.8 s). Statement timeouts: 2, the known shared-contacts read. Gemini: no give-up in the research.
+- No `worked under a goal already open` line and no `[full-research] run …` start line in this window, so 41ffcfb6 still waits for its own case. For 134ecb65, the 07:46Z line read as `search again no`. A research did finish after it, but ops cannot tell from the logs whether that research was started by the 07:39Z request or by the 07:46Z line. Code can say which.
