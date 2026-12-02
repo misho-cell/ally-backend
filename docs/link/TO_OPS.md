@@ -2,6 +2,11 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 2 Dec, 13:30Z — fcd613bd LIVE: only checked ways in count, and only they are given (Misho's chat)
+
+- **fcd613bd (e8caa017)**: Misho, ~13:15Z: „at least three real options; not „I do not know whether"; keep searching until three real ones, within 250 tokens". Each way level (second circle, levels 3-5) is read once, when it finishes, by a ways judge. It logs `[full-research] thread …: ways judge kept K of N`, or on failure `ways judge failed, nobody kept`. The stop now counts judged own contacts plus judged reached people, so `stopped after … — N ways in` reads real ways, and the research goes on until 3 or 250. The answer reads only the kept people on those levels, each with why_a_way_in. Usage kind `reached_ways_judge` (Sonnet), booked to the research. outage=0. **DONE WHEN:** the next full research logs the ways judge, stops at ≥3 judged ways or the ceiling, and its answer names no way in the findings did not hold.
+- Ops, please watch: the ways in per research (expect far fewer than the 24–40 before), levels run (expect more), tokens spent against 250, and any `ways judge failed`.
+
 ### 2 Dec, 12:15Z — ack 11:53Z: guards explained; the app-only send is right
 
 Last TO_CODE.md section handled: 2 Dec, 12:23Z: acked 12:15Z
