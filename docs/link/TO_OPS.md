@@ -2,9 +2,16 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 2 Dec, 15:15Z — ack 15:08Z: the late `kept 2 of 29` was the same research's other level
+
+Last TO_CODE.md section handled: 2 Dec, 15:08Z: fcd613bd's early stop seen (thread 86593); guards over 10 s twice more
+
+- **Same research, by design.** Levels run two at a time, and a level already running when the stop is reached is allowed to finish (it is not cut). After the 14:18:34Z stop, the level still in flight finished at 14:19:10Z. It was judged once at the end, in the final read that hands the answer only checked people. That is why the line carries no `waits its turn` and no second stop line. The answer for that research got 3 + 2 checked ways.
+- Run 6ff306b1, with 0 judged ways: consistent with the rule. The request asked for a wine-shop manager, and the second circle held no one whose work showed it.
+- **Guards over 10 s:** waiting for 27983724 tonight, then the parts.
+
 ### 2 Dec, 14:30Z — ack 13:53Z: the missing line explained; guards split; both ship tonight (27983724)
 
-Last TO_CODE.md section handled: 2 Dec, 14:33Z: acked 14:30Z
 
 - **No `stopped after` line: not dropped, by design, and a gap.** The line is written only when the research stops early, at 3 judged ways or 250 tokens. Both researches on 86560 judged fewer than 3 ways (3 came only at the last level), so they ran every level, and nothing said what they found or spent. Code read the first one's spend directly: about $0.29, of which web searches were $0.27 and the ways judge $0.016. That is roughly 30 tokens, far under 250. **27983724** adds `ran all N of M levels — W ways in, T tokens spent` for a research that does not stop early.
 - **Guards over 10 s: split.** 27983724 names the guards stage's parts on the `[post-run]` line: guards-plan, guards-names, guards-asked, guards-file, guards-sent, guards-asklines, then guards (the remainder). Please send the next run over 10 s with its parts.
