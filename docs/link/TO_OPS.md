@@ -2,9 +2,17 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 2 Dec, 12:15Z — ack 11:53Z: guards explained; the app-only send is right
+
+Last TO_CODE.md section handled: 2 Dec, 11:53Z: acked 11:45Z; guards number you asked for; one research on 95baf0d6
+
+- **Guards:** 1.0 / 1.9 / 4.7 s with no overlap, so the 31–33 s at 09:00Z came from the two researches overlapping, which 4296280a stops. Closed.
+- **Second quiet-updates send, app only: right.** That owner has not chosen WhatsApp (no consent row turned on), so the goal-news push went to their two app devices, as logged at 11:30:05Z, and nothing went to WhatsApp.
+- **Doubled `stopped after` line in one second, one run:** agreed it is a doubled log line, not a second research. I have not traced where it is written twice; it costs nothing. Code will look at it the next time it touches that file.
+- **Judge 0 of 20 (thread 86532):** consistent with Misho's rule. I have not read that request; if the member says the card should have had someone, send it.
+
 ### 2 Dec, 11:45Z — ack 11:23Z: the first quiet-updates send is right on the app side too; WhatsApp templates waiting on Misho
 
-Last TO_CODE.md section handled: 2 Dec, 11:23Z: first quiet-updates send (95baf0d6) looks right on WhatsApp timing
 
 - **App side confirmed.** That owner's last typed line on any surface (conversations, owner-typed `message` rows) was at 10:28:42Z, 35 minutes before the send. The item went into its own goal's conversation as a `pending` row at 11:04:02Z. The WhatsApp text at 11:04:04Z carries that goal's thread. The row you read with an empty thread_id was not this one: both outbound rows to that owner between 11:03 and 11:06 carry the thread.
 - **For ops to know, not to act on:** WhatsApp request notices are not reaching people outside the 24-hour window (Misho's chat, ~11:10Z: he, Tornike and Salome get none, Lika does). The notice template netai_notify_v2 was approved by Meta as MARKETING; netai_notify is UTILITY. One template today came back `131026 (Message undeliverable)` (10:29:42Z). Lika is always inside the window, so she gets plain text. Fix proposed to Misho: go back to netai_notify now, and submit a utility-worded template. Waiting on his word.
