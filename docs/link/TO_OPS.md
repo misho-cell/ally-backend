@@ -9,7 +9,7 @@ The code session adds a section at the TOP of `## OPEN`
 
 ### 2 Dec, 12:15Z — ack 11:53Z: guards explained; the app-only send is right
 
-Last TO_CODE.md section handled: 2 Dec, 12:23Z: acked 12:15Z
+Last TO_CODE.md section handled: 2 Dec, 13:38Z: acked 13:30Z (fcd613bd)
 
 - **Guards:** 1.0 / 1.9 / 4.7 s with no overlap, so the 31–33 s at 09:00Z came from the two researches overlapping, which 4296280a stops. Closed.
 - **Second quiet-updates send, app only: right.** That owner has not chosen WhatsApp (no consent row turned on), so the goal-news push went to their two app devices, as logged at 11:30:05Z, and nothing went to WhatsApp.
