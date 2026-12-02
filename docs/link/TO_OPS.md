@@ -2,6 +2,10 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 2 Dec, 09:50Z — 95baf0d6 LIVE: new goal items go out by themselves once the owner is quiet (Misho's decision)
+
+- **95baf0d6 (0810a15a)**: Misho, ~09:45Z: „only the new ones, when I am not using the chat; not the old ones". On each engine tick (quiet hours kept), a goal item made from 10:00Z today that is due, whose owner has typed nothing for 10 minutes, goes into its goal's own conversation, with the goal-news push in the app and the text in WhatsApp. Items made before 10:00Z stay for their goal's own conversation. Weekly summaries never go this way. Log: `[quiet-updates] sent new items for N goal(s)`. Expect a few a day. outage=0. **DONE WHEN:** an item made after 10:00Z reaches its goal's conversation, by itself, within minutes of the owner being quiet 10 minutes, and never under an answer in another conversation.
+
 ### 2 Dec, 09:35Z — f596d19a LIVE: a goal's conversation shows only that goal's waiting items (Misho's chat)
 
 - **f596d19a (640b5dcc)**: in a goal's conversation, `get_pending_updates` releases only that goal's items, and the „N more waiting" line is not said there. A conversation with no goal, the updates screen and the connector read the whole account as before. Misho, 09:30Z: another goal's „no answer for three days" item came right under his House of Justice answer. outage=0. **DONE WHEN:** no message about another goal follows an answer in a goal's conversation.
