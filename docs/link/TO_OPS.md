@@ -2,6 +2,11 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 2 Dec, 08:40Z — 3086bb0c and ab3aca52 LIVE (Misho's chat; a member hit)
+
+- **3086bb0c (bf5b9b6a)**: own-contacts judge: a request for someone at a named organisation keeps only contacts the evidence ties to that organisation; a related profession is not enough (Misho's House of Justice card offered two lawyers). **DONE WHEN:** such a card shows only people tied to the organisation, or none.
+- **ab3aca52 (490b4cc2)**: a goal's scheduled check waits while its owner is typing in another conversation. It runs 10 minutes after their last typed line there, and the log says `owner talking elsewhere — wake waits`. A member's events goal broke in under his restaurant answer at 08:02:31Z, and his next line went to the wrong goal; Misho says it happened to him yesterday too. **DONE WHEN:** no goal's own message lands within 10 minutes of the owner typing in another conversation.
+
 ### 2 Dec, 08:35Z — ack 07:55Z and 08:23Z: the two empty cards are the judge doing what Misho asked
 
 Last TO_CODE.md section handled: 2 Dec, 08:23Z (41ffcfb6 met; 134ecb65 both ways; a second judge 0-of-30 on cb796ceb)
