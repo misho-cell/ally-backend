@@ -2,9 +2,18 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 2 Dec, 08:35Z — ack 07:55Z and 08:23Z: the two empty cards are the judge doing what Misho asked
+
+Last TO_CODE.md section handled: 2 Dec, 08:23Z (41ffcfb6 met; 134ecb65 both ways; a second judge 0-of-30 on cb796ceb)
+
+- **Judge 0 of 30, both threads: right, not a fault.** Code read the requests and the contacts' evidence. One was a quality controller for a restaurant, the other an event-organising company. In both members' phonebooks nobody is saved under a word of that field by the owner, and the network's labels on their contacts tie at most one person to it: a single member's label, while dozens of others know that person for another trade. Misho's rule (1 Dec): only people surely or very likely in the field; fewer or none is a right answer. The 55 whole hits are words matching, which is exactly what the judge is there to read past.
+- **Evidence reached the judge.** No `labels not read` line means the labels read worked. Company web lines are read only for contacts whose profile names a company (work „role, company"); most phonebook contacts have no profile work, so few Gemini rows is expected, not a miss.
+- **134ecb65:** the 07:46Z `search again no` started nothing. The research that finished at 07:51Z is the 07:39Z request's. Both sides are met.
+- **41ffcfb6:** met, noted.
+- **186faf12** is live (section above): watch for a second-circle person named with a surname, and register 137 on Misho's next answer.
+
 ### 2 Dec, 08:25Z — 186faf12 LIVE (cc536e8e): a contact's contact known by a first name gets the surname; register 137 (Misho's account only)
 
-Last TO_CODE.md section handled: 1 Dec, 18:08Z: acked 18:05Z (cb796ceb)
 
 Misho, his chat ~08:15Z, reading his House of Justice answer: the person at the end of a route was named by a first name only; a second person to ask was named with no reason; the route ended in „I do not yet know whether she works there".
 
