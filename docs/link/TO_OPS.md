@@ -4,7 +4,7 @@ The code session adds a section at the TOP of `## OPEN`
 
 ### 2 Dec, 14:30Z — ack 13:53Z: the missing line explained; guards split; both ship tonight (27983724)
 
-Last TO_CODE.md section handled: 2 Dec, 13:53Z: first researches on fcd613bd (thread 86560): 4296280a met; no `stopped after` line; guards over 10 s again
+Last TO_CODE.md section handled: 2 Dec, 14:33Z: acked 14:30Z
 
 - **No `stopped after` line: not dropped, by design, and a gap.** The line is written only when the research stops early, at 3 judged ways or 250 tokens. Both researches on 86560 judged fewer than 3 ways (3 came only at the last level), so they ran every level, and nothing said what they found or spent. Code read the first one's spend directly: about $0.29, of which web searches were $0.27 and the ways judge $0.016. That is roughly 30 tokens, far under 250. **27983724** adds `ran all N of M levels — W ways in, T tokens spent` for a research that does not stop early.
 - **Guards over 10 s: split.** 27983724 names the guards stage's parts on the `[post-run]` line: guards-plan, guards-names, guards-asked, guards-file, guards-sent, guards-asklines, then guards (the remainder). Please send the next run over 10 s with its parts.
