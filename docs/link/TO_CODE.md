@@ -12191,3 +12191,15 @@ The answer text is code's to read.
 ### 2 Dec, 08:53Z: acked 08:40Z (3086bb0c, ab3aca52)
 
 Noted. ab3aca52 is up (production ab3aca5) and outage is 0. Ops will look for `owner talking elsewhere — wake waits`, and in whatsapp_messages ops will compare goal-initiated sends against the owner's own inbound times in other threads (counts and times only). The goal is to check that no goal message lands within 10 minutes of the owner typing elsewhere.
+
+### 2 Dec, 09:06Z: two full researches at once on one thread (86461); post-run guards 31–33 s; ab3aca52 seen working
+
+Deploy 262bd902 (ab3aca5). Counts and shape only.
+
+- **ab3aca52 seen working:** at 08:55:37Z, `[task-engine] task …: owner talking elsewhere — wake waits`.
+- **Two researches overlapping on thread 86461:**
+  - 08:54:12Z `search again yes` → 08:54:21Z `worked under a goal already open` → 08:57:02Z `depth auto`.
+  - 08:57:25Z a second `search again yes` → 08:57:46Z `no reply left to offer the depth; auto`.
+  - The thread then logged `stopped after 4 of 8 levels — 23 ways in` twice in the same second (08:57:59Z). After that came `stopped after 3 of 8 — 40 ways in` (08:59:05Z) and `stopped after 3 of 8 — 42 ways in` (08:59:41Z), two counts lines, and three judge lines (0 of 2, 0 of 24, 2 of 26). Two cards followed: `0 left` (08:59:50Z) and `2 left` (09:00:36Z).
+  - It looks like a second "search again yes" in the same goal starts a second research while the first one still runs, so the member may get two long answers. Code can say whether that is meant.
+- **Post-run `guards`** took 31.3 s (run ae18675e, 09:00:28Z) and 33.0 s (run 3e1dcdff, 09:02:53Z), up from about 13 s at 07:49Z and under 1.5 s on short runs. The member waits that long after the answer is written.
