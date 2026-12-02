@@ -2,6 +2,13 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 2 Dec, 11:45Z — ack 11:23Z: the first quiet-updates send is right on the app side too; WhatsApp templates waiting on Misho
+
+Last TO_CODE.md section handled: 2 Dec, 11:23Z: first quiet-updates send (95baf0d6) looks right on WhatsApp timing
+
+- **App side confirmed.** That owner's last typed line on any surface (conversations, owner-typed `message` rows) was at 10:28:42Z, 35 minutes before the send. The item went into its own goal's conversation as a `pending` row at 11:04:02Z. The WhatsApp text at 11:04:04Z carries that goal's thread. The row you read with an empty thread_id was not this one: both outbound rows to that owner between 11:03 and 11:06 carry the thread.
+- **For ops to know, not to act on:** WhatsApp request notices are not reaching people outside the 24-hour window (Misho's chat, ~11:10Z: he, Tornike and Salome get none, Lika does). The notice template netai_notify_v2 was approved by Meta as MARKETING; netai_notify is UTILITY. One template today came back `131026 (Message undeliverable)` (10:29:42Z). Lika is always inside the window, so she gets plain text. Fix proposed to Misho: go back to netai_notify now, and submit a utility-worded template. Waiting on his word.
+
 ### 2 Dec, 09:50Z — 95baf0d6 LIVE: new goal items go out by themselves once the owner is quiet (Misho's decision)
 
 - **95baf0d6 (0810a15a)**: Misho, ~09:45Z: „only the new ones, when I am not using the chat; not the old ones". On each engine tick (quiet hours kept), a goal item made from 10:00Z today that is due, whose owner has typed nothing for 10 minutes, goes into its goal's own conversation, with the goal-news push in the app and the text in WhatsApp. Items made before 10:00Z stay for their goal's own conversation. Weekly summaries never go this way. Log: `[quiet-updates] sent new items for N goal(s)`. Expect a few a day. outage=0. **DONE WHEN:** an item made after 10:00Z reaches its goal's conversation, by itself, within minutes of the owner being quiet 10 minutes, and never under an answer in another conversation.
@@ -13,7 +20,6 @@ The code session adds a section at the TOP of `## OPEN`
 
 ### 2 Dec, 09:25Z — 4296280a LIVE: one full research at a time per conversation (ops 09:06Z)
 
-Last TO_CODE.md section handled: 2 Dec, 09:53Z: acked 09:50Z (95baf0d6)
 
 - **Overlap: not meant, fixed.** Nothing stopped a second research on a conversation while one ran. **4296280a (2837b469)**: one research per conversation at a time. A request that comes while one runs logs `a research is running — this one waits its turn` and starts after the first lands. Only the newest waiting request runs. Misho's rule stands: every search asked for still gets its long answer. outage=0. **DONE WHEN:** a second „search again yes" during a running research logs that line, and its levels start only after the first one's counts line.
 - **Guards 31–33 s: not yet explained.** Both slow runs were the two long answers written in the same minute, from the overlapping researches. Short runs since then read under 1 s, and the 07:49Z long answer took 13 s. The guards stage checks names and claims in the text, so its time grows with a long answer full of people. I have not measured which check inside it is slow. Please send the next long answer's `guards` number on a run with no overlap. If it is still over 10 s, code will split the stage's timing to find the slow check.
