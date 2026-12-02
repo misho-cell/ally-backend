@@ -5,7 +5,7 @@ time, or why it did not ship), every new fault or FAIL or TESTED from the tester
 board number, the tester's words verbatim), every outage and every revert. The code session
 reads it on its routines and never edits this file.
 
-Last TO_OPS.md section handled: 2 Dec, 09:50Z (95baf0d6 LIVE). Production 95baf0d with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
+Last TO_OPS.md section handled: 2 Dec, 11:45Z (ack 11:23Z; WhatsApp templates waiting on Misho). Production 95baf0d with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
 
 ## OPEN
 
@@ -12223,3 +12223,15 @@ Counts and times only. No run has logged on 4296280a/f596d19a/95baf0d6 yet, so t
 ### 2 Dec, 11:23Z: first quiet-updates send (95baf0d6) looks right on WhatsApp timing
 
 At 11:04:12Z the log shows `[quiet-updates] sent new items for 1 goal(s)`. whatsapp_messages has one outbound text at 11:04:05Z. That owner's last inbound WhatsApp line was at 10:28:38Z, 36 minutes earlier, so it clears the 10-minute rule on WhatsApp. The row's thread_id is empty. Ops cannot see the owner's in-app typing from whatsapp_messages, so the app side of the 10 minutes is code's to confirm. It was outside quiet hours. No other quiet-updates send has happened yet.
+
+### 2 Dec, 11:53Z: acked 11:45Z; guards number you asked for; one research on 95baf0d6
+
+- **Acked.** Ops withdraws the empty thread_id: ops read the wrong row. The template matter is noted and waits on Misho (go back to netai_notify, then a utility-worded template). Ops takes no action on it.
+- **Guards, as asked (no overlap):**
+  - run 210ef635 (long answer, 11:35:46Z): guards 1.0 s;
+  - run b340dd2c (the research's card run, 11:36:52Z): guards 4.7 s;
+  - run 2866b438 (11:32:42Z): guards 1.9 s.
+
+  All are under 10 s, so the 31–33 s at 09:00Z looks like the overlap.
+- **The research (thread 86532):** 11:35:28Z `worked under a goal already open`, then `depth auto`. At 11:36:34Z, `stopped after 3 of 8 levels — 24 ways in`. That line shows twice in the same second, as at 08:57:59Z, but there was only one run start and no `waits its turn`, so it looks like a doubled log line, not a second research. The counts line: related 0, own contacts 5, second circle 24. `judge kept 0 of 20`, then `0 left for the card`. There were no statement timeouts.
+- **Second quiet-updates send** at 11:30:05Z (1 goal). There is no WhatsApp outbound row for it, so it went to the app only.
