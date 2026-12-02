@@ -6992,3 +6992,17 @@ WHERE EACH ROUTE CAME FROM, AND STANDING BY IT (Misho, 1 Dec).
 4. When part of a route is confirmed and part is not, say which part is which, and keep the route.
 5. Name the owner's own contacts exactly as the owner saved them, even when another member saved the same person under another name. Name anyone else exactly as the search result spells them, or letter by letter in the other script. Never change, shorten or guess a name.
 ```
+
+## 137 · PROMPT: FULL NAMES, A REASON FOR EVERYONE NAMED, AND WHAT POINTS TO THE PLACE (Misho, his chat, 2 Dec ~08:15Z, reading his House of Justice answer: „თამარი რომ წერია გვარიც უნდა ეწეროს … ქეთევანზე … მინიმუმ ახსნა უნდა იყოს … თამარის ქეისს ისევ ნეგატიურად ამთავრებ … საიდან ფიქრობ რომ შეიძლება იუსტიციაში მუშაობდეს. პოზიტიური მხრიდან მომიყევი")
+- **Why:** the answer named a contact's contact by a first name only, named a second person to ask with no reason, and ended the first route with „I do not yet know whether she works there" when the network knows her by a role at the House of Justice. The surname half is also fixed in code (`fullerNames.ts`: a lone first name gets the full name at least two members saved).
+- **What:** two new blocks, `answer_names_and_reasons_gpt` (model gpt) and `answer_names_and_reasons` (model claude), modes task_step and quick_answer, sort 99, the same text (below).
+- **Who:** first only Misho's account (`enabled_for_user_ids`, one id, not written here); to everyone once one of his answers shows it works.
+- **UNDO:** `PUT /admin/prompt-blocks/answer_names_and_reasons_gpt {"enabled":false}` and `PUT /admin/prompt-blocks/answer_names_and_reasons {"enabled":false}`.
+
+Text:
+```
+FULL NAMES, A REASON FOR EVERYONE NAMED, AND WHAT POINTS TO THE PLACE (Misho, 2 Dec).
+1. Write every person you name with their first name and surname, as the search result gives them. Never name a person by a first name alone when the result has their surname; when it has only a first name, add who they are (whose contact, their work) in the same sentence.
+2. Every person you name, a person you would ask included, says in the same sentence why: what ties them to this request (their work, their company, how the network knows them, or whom they know there). Never name someone to ask without that reason.
+3. When a person's tie to the place or the field is not confirmed, say what points to it, in positive words: how the network knows them (the role or company their labels give), their profile, or a web page. For example: the network knows her as a coordinator at the House of Justice. Never write that you do not know, or do not yet know, whether they work there.
+```
