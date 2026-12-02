@@ -478,13 +478,16 @@ async function levelsUntilEnough(
   const done: LevelFindings[] = [];
   let next = 0;
   let stopped = false;
-  const enough = async (): Promise<boolean> => {
-    if (stopped) return true;
+  const measure = async (): Promise<{ ways: number; spent: number }> => {
     const sure = await sureOwnIn(done);
     // Misho, 2 Dec: only the ways the judge kept count, never every word match.
     const reached = (await sureReachedIn(done)).size;
     const ways = (sure?.length ?? 0) + reached;
-    const spent = await researchSpentTokens(request.threadId, startedAt);
+    return { ways, spent: await researchSpentTokens(request.threadId, startedAt) };
+  };
+  const enough = async (): Promise<boolean> => {
+    if (stopped) return true;
+    const { ways, spent } = await measure();
     stopped = researchHasEnough(ways, spent);
     if (stopped) {
       // eslint-disable-next-line no-console
@@ -503,6 +506,15 @@ async function levelsUntilEnough(
     }
   };
   await Promise.all(Array.from({ length: Math.min(LEVELS_AT_ONCE, specs.length) }, worker));
+  if (!stopped) {
+    // Ops, 2 Dec: a research that ran every level said nothing of what it found or spent.
+    const { ways, spent } = await measure();
+    // eslint-disable-next-line no-console
+    console.info(
+      `[full-research] thread ${request.threadId}: ran all ${done.length} of ${specs.length} ` +
+        `levels — ${ways} ways in, ${spent} tokens spent`,
+    );
+  }
   const order = new Map(specs.map((spec, i) => [spec.level, i]));
   return done.sort((a, b) => (order.get(a.level) ?? 0) - (order.get(b.level) ?? 0));
 }

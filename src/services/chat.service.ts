@@ -19957,6 +19957,8 @@ export async function processChat(
         : withoutPlanClosingQuestion(effectiveFinal, language, planToNobody);
   effectiveFinal = withoutCallOffer(effectiveFinal, language);
   effectiveFinal = withoutRepeatedParagraphs(effectiveFinal);
+  // Ops, 2 Dec: guards took 13-20 s on some answers; each part is named on the [post-run] line.
+  lap(postRun, 'guards-plan');
   if (language === 'ka' && choices !== undefined) {
     effectiveFinal = channelQuestionInNetaisVoice(effectiveFinal, choices);
   }
@@ -19968,6 +19970,7 @@ export async function processChat(
       await sureSpellingsForRun(userId, runId),
     );
   }
+  lap(postRun, 'guards-names');
   if (!runPlanForReply.has(runId)) effectiveFinal = withoutOpeningSolvedWhen(effectiveFinal);
   if (runIntroSent.has(runId)) effectiveFinal = withoutSendItQuestion(effectiveFinal, language);
   // 45679 (conv 44096): a run whose question went says so, never „I cannot send".
@@ -19989,6 +19992,7 @@ export async function processChat(
     effectiveFinal = withAssistantsSentLine(effectiveFinal, askedOne, language, shownNames);
     effectiveFinal = withoutOfferToSendAgain(effectiveFinal, askedOne);
   }
+  lap(postRun, 'guards-asked');
   // D796 / D800, #6074: a file ask (Excel, Word, Markdown) answered with a list says where the file is.
   if (askedFileFormat(userMessage) !== null && tableFromMessage(effectiveFinal) === null) {
     const earlier = await lastShownAssistantReply(threadId).catch((err: unknown) => {
@@ -20008,6 +20012,7 @@ export async function processChat(
     );
   }
   effectiveFinal = withFileLine(effectiveFinal, userMessage, language);
+  lap(postRun, 'guards-file');
   // #961 (37604): nothing can be sent today, the approve button goes (row 203), so its question goes.
   if (runNothingToSend.has(runId)) {
     effectiveFinal = withoutClosingApprovalAsk(
@@ -20049,6 +20054,7 @@ export async function processChat(
     const ownLines = [userMessage, ...(await ownersRecentLines(threadId))];
     effectiveFinal = withoutSentRestatement(effectiveFinal, sentSide, language, ownLines);
   }
+  lap(postRun, 'guards-sent');
   // #1189 (Giorgi, 4 and 5 Oct): a wake that only re-set its reminder left a
   // bubble holding „•". A reply with no letter or digit in it says nothing; it is
   // empty, and a system run with nothing to say ends quietly below.
@@ -20060,6 +20066,7 @@ export async function processChat(
   if (thread.type === 'incoming_ask' && (laterTapped || laterDaysOf(userMessage) !== null)) {
     effectiveFinal = await withLaterLine(effectiveFinal, threadId, language, userMessage);
   }
+  lap(postRun, 'guards-asklines');
   const onlyButtons =
     !effectiveFinal.trim() && ((choices?.length ?? 0) > 0 || (options?.length ?? 0) > 0);
   // The tester's 1145 (37893): the plan turn the server started after a goal was
