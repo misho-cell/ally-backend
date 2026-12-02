@@ -426,6 +426,8 @@ import {
   INTRO_REQUEST_KIND,
   NOTHING_NAMED,
   getPendingUpdates,
+  UpdateScope,
+  WHOLE_ACCOUNT,
   listSeenUpdates,
   queueResult,
 } from './pendingUpdates.service';
@@ -13178,8 +13180,10 @@ async function executeToolCall(
       // spent on work that could have overlapped. The release-then-count pair
       // stays ordered, because that order is load-bearing: getPendingUpdates
       // RELEASES rows and countHeldUpdates must not count them again.
+      // Misho, 2 Dec: in a goal's conversation, only that goal's items; others wait for theirs.
+      const scope = await conversationScope(threadId);
       const [updates, curiosity, alreadyShown] = await Promise.all([
-        getPendingUpdates(userId).then((rows) => filterStaleDebriefs(userId, rows)),
+        getPendingUpdates(userId, scope).then((rows) => filterStaleDebriefs(userId, rows)),
         maybeCuriosityUpdate(userId).catch((err: unknown) => {
           // eslint-disable-next-line no-console
           console.error('[curiosity] pending-update check failed:', (err as Error).message);
@@ -13209,7 +13213,8 @@ async function executeToolCall(
        * asking the model to append becomes the same shape as everything else
        * it no longer appends.
        */
-      if (!PENDING_AS_MESSAGES_OFF && morePending > 0) {
+      // The count names other goals' items too: said only where no goal is being talked about.
+      if (!PENDING_AS_MESSAGES_OFF && morePending > 0 && scope === WHOLE_ACCOUNT) {
         /**
          * Row 250 — the count now carries WHAT it is counting. The founder:
          * say what they are, or do not appear. Read from the same rows and
@@ -14975,6 +14980,19 @@ async function postWorldAnswer(
  * line is still the question, and is searched.
  */
 const FOLLOW_UP_READ_TIMEOUT_MS = 3_000;
+
+/** Which waiting items this conversation may show: its own goal's, or, with no goal, the whole account's. */
+async function conversationScope(threadId: number | undefined): Promise<UpdateScope | null> {
+  if (threadId === undefined) return WHOLE_ACCOUNT;
+  try {
+    const goal = await getOpenTaskByThread(threadId);
+    return goal === null ? WHOLE_ACCOUNT : { taskId: goal.id };
+  } catch (err) {
+    // eslint-disable-next-line no-console
+    console.warn(`[pending] thread ${threadId}: goal not read:`, (err as Error).message);
+    return WHOLE_ACCOUNT;
+  }
+}
 
 /** The goal of a conversation Netai has already answered in; null when it has none, or no answer yet. */
 async function goalOfAFollowUp(threadId: number): Promise<number | null> {

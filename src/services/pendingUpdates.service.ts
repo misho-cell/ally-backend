@@ -274,7 +274,26 @@ export async function queueFollowUp(
  * The updates due now (release_at reached), flipped to 'seen' so each is
  * reported once. Held-but-not-yet-due updates stay for a later day.
  */
-export async function getPendingUpdates(userId: string): Promise<PendingUpdate[]> {
+/**
+ * Misho, 2 Dec: „while I talk about one subject it brings up earlier ones; it
+ * should ask those at another time". A three-day „no answer from Iro" item of
+ * another goal landed right under his House of Justice answer. A conversation
+ * with a goal releases only that goal's items; other goals' stay held for
+ * their own conversation. A conversation with no goal reads the whole account,
+ * as before: that is where „what is new?" is asked.
+ */
+export interface UpdateScope {
+  /** The conversation's goal. */
+  readonly taskId: number;
+}
+
+/** Every due item, as before: the updates screen and the connector read the whole account. */
+export const WHOLE_ACCOUNT: UpdateScope | null = null;
+
+export async function getPendingUpdates(
+  userId: string,
+  scope: UpdateScope | null = WHOLE_ACCOUNT,
+): Promise<PendingUpdate[]> {
   const result = await query<PendingUpdate>(
     // Most updates are news: shown once, then done. A GOAL'S BLOCKING QUESTION
     // is not news — it is a state the goal sits in until somebody answers, and
@@ -303,6 +322,8 @@ export async function getPendingUpdates(userId: string): Promise<PendingUpdate[]
        FROM pending_updates p
        LEFT JOIN tasks t ON t.id = p.task_id AND t.user_id = $1
        WHERE p.user_id = $1 AND p.status = 'held' AND p.release_at <= NOW()
+         -- $8/$9 (Misho, 2 Dec): a goal's conversation takes only that goal's items.
+         AND ($8::boolean IS NOT TRUE OR p.task_id = $9::int)
          -- $7: the kinds a closed goal is the REASON for, not a reason to
          -- drop. Without it goal_feedback is queued by the close and then
          -- refused by the close. (No backtick in here -- see the note below.)
@@ -360,6 +381,8 @@ export async function getPendingUpdates(userId: string): Promise<PendingUpdate[]
       MAX_BLOCKING_QUESTIONS_PER_READ,
       UNSPENT_KINDS,
       KINDS_THAT_OUTLIVE_THEIR_GOAL,
+      scope !== null,
+      scope?.taskId ?? null,
     ],
     QUERY_TIMEOUT_MS,
   );
