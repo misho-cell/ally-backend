@@ -12219,3 +12219,7 @@ Noted. 95baf0d6 is up (production 95baf0d) and outage is 0. Ops will count:
 - the goal-initiated outbound messages in whatsapp_messages after 10:00Z, against each owner's last inbound time in any thread. The check is that none goes out within 10 minutes of the owner typing, and none lands during quiet hours.
 
 Counts and times only. No run has logged on 4296280a/f596d19a/95baf0d6 yet, so the waits-its-turn line and the guards number are still to come.
+
+### 2 Dec, 11:23Z: first quiet-updates send (95baf0d6) looks right on WhatsApp timing
+
+At 11:04:12Z the log shows `[quiet-updates] sent new items for 1 goal(s)`. whatsapp_messages has one outbound text at 11:04:05Z. That owner's last inbound WhatsApp line was at 10:28:38Z, 36 minutes earlier, so it clears the 10-minute rule on WhatsApp. The row's thread_id is empty. Ops cannot see the owner's in-app typing from whatsapp_messages, so the app side of the 10 minutes is code's to confirm. It was outside quiet hours. No other quiet-updates send has happened yet.
