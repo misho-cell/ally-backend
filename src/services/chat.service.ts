@@ -18728,13 +18728,15 @@ async function languageOfPendingTarget(
   });
 }
 
-async function deliverPendingMessages(
+/** Each item as its own message in its goal's conversation; the texts that went out. */
+export async function deliverPendingMessages(
   userId: string,
   threadId: number,
   runId: string,
   language: RunLanguage,
   items: readonly PendingItemInput[],
-): Promise<void> {
+): Promise<string[]> {
+  const delivered: string[] = [];
   for (const item of items) {
     try {
       // Row 250.1: its own goal's thread, not whichever one the run was in.
@@ -18777,6 +18779,7 @@ async function deliverPendingMessages(
        */
       const text = scrubMechanicalForStorage(rendered.text);
       const messageId = await savePendingMessage(userId, target, runId, text, choices, rendered);
+      delivered.push(text);
       // Misho, 24 Nov: a run nobody typed in WhatsApp sends its cards under its news there.
       if (!addCardToOwedReply(Number(userId), threadId, text)) {
         holdCardForNews(Number(userId), threadId, text);
@@ -18793,6 +18796,7 @@ async function deliverPendingMessages(
       console.error('[pending-message] delivery failed:', (err as Error).message);
     }
   }
+  return delivered;
 }
 
 /**

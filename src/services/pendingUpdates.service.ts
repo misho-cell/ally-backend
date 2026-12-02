@@ -285,6 +285,8 @@ export async function queueFollowUp(
 export interface UpdateScope {
   /** The conversation's goal. */
   readonly taskId: number;
+  /** Only items made at or after this moment (Misho, 2 Dec: the new ones only). */
+  readonly createdFrom?: Date;
 }
 
 /** Every due item, as before: the updates screen and the connector read the whole account. */
@@ -324,6 +326,7 @@ export async function getPendingUpdates(
        WHERE p.user_id = $1 AND p.status = 'held' AND p.release_at <= NOW()
          -- $8/$9 (Misho, 2 Dec): a goal's conversation takes only that goal's items.
          AND ($8::boolean IS NOT TRUE OR p.task_id = $9::int)
+         AND ($10::timestamptz IS NULL OR p.created_at >= $10::timestamptz)
          -- $7: the kinds a closed goal is the REASON for, not a reason to
          -- drop. Without it goal_feedback is queued by the close and then
          -- refused by the close. (No backtick in here -- see the note below.)
@@ -383,6 +386,7 @@ export async function getPendingUpdates(
       KINDS_THAT_OUTLIVE_THEIR_GOAL,
       scope !== null,
       scope?.taskId ?? null,
+      scope?.createdFrom ?? null,
     ],
     QUERY_TIMEOUT_MS,
   );
@@ -858,6 +862,50 @@ export async function updatesForAdmin(userId: string): Promise<AdminUpdateRow[]>
       ORDER BY id DESC
       LIMIT $2`,
     [userId, ADMIN_UPDATES_READ_LIMIT],
+    QUERY_TIMEOUT_MS,
+  );
+  return result.rows;
+}
+
+/**
+ * Misho, 2 Dec: „only the new ones, when I am not using the chat; from now on,
+ * remind me of what comes; not the old ones". Items made before this moment
+ * stay for their goal's own conversation, as they always did.
+ */
+export const NEW_UPDATES_FROM = new Date('2026-12-02T10:00:00Z');
+const GOALS_PER_QUIET_SWEEP = 20;
+
+export interface GoalWithNewUpdates {
+  readonly user_id: string;
+  readonly task_id: number;
+  readonly thread_id: number;
+  readonly title: string | null;
+}
+
+/**
+ * Open goals with a new item due, whose owner has typed nothing for the last
+ * `quietMinutes`. Weekly summaries are never sent this way: they are shown and
+ * left, so they would go out on every sweep.
+ */
+export async function goalsWithNewDueUpdates(
+  createdFrom: Date,
+  quietMinutes: number,
+): Promise<GoalWithNewUpdates[]> {
+  const result = await query<GoalWithNewUpdates>(
+    `SELECT DISTINCT ON (p.task_id) p.user_id, p.task_id, t.thread_id, t.title
+       FROM pending_updates p
+       JOIN tasks t ON t.id = p.task_id AND t.status = 'open' AND t.thread_id IS NOT NULL
+      WHERE p.status = 'held' AND p.release_at <= NOW()
+        AND p.created_at >= $1
+        AND p.kind <> ALL($2::text[])
+        AND NOT EXISTS (
+          SELECT 1 FROM conversations c
+           WHERE c.user_id = p.user_id::int AND c.role = 'user' AND c.kind = 'message'
+             AND length(c.content) > 0
+             AND c.created_at > NOW() - make_interval(mins => $3))
+      ORDER BY p.task_id
+      LIMIT $4`,
+    [createdFrom, UNSPENT_KINDS, quietMinutes, GOALS_PER_QUIET_SWEEP],
     QUERY_TIMEOUT_MS,
   );
   return result.rows;

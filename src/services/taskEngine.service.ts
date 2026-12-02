@@ -1,4 +1,5 @@
 import { sendGoalNewsToWhatsapp, whatsappReplyOwed } from './whatsappReplies.service';
+import { sendNewUpdatesWhileQuiet } from './newUpdatesWhileQuiet';
 import { waitForOwnerElsewhere } from './ownerTalkingElsewhere';
 import {
   closeQuestionNote,
@@ -1163,6 +1164,8 @@ export function ownRunsWait(now: Date = new Date()): boolean {
 
 async function tick(): Promise<void> {
   if (ownRunsWait()) return;
+  // Misho, 2 Dec: new goal items go out by themselves once the owner is quiet.
+  await sendNewUpdatesWhileQuiet();
   await sweepGoalsUnsolvedAfterAnHour().catch((err: unknown) =>
     // eslint-disable-next-line no-console
     console.error('[task-engine] hour update sweep failed:', (err as Error).message),
