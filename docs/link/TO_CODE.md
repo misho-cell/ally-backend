@@ -12158,3 +12158,21 @@ This is one member conversation. Ops read counts and shape only, not message tex
 - **For code to read:** on its first research, cb796ceb's judge kept nobody of 30. In the half hour around it, usage_events shows only 5 Gemini web searches, so the "up to 10 company web lines" did not show as Gemini rows. No `labels not read` or `company not read on the web` line was logged either. Either the evidence did not reach the judge, or the judge now rejects everything. Code to say which.
 - Also logged during the research: `rolesFromLabels org sizes failed: org word counts over 700 ms budget` (3 times, 07:50–07:51Z), and several `[db slow]` UserTags `mine AS MATERIALIZED` reads of 3–4 s (one at 07:11Z took 12.8 s). Statement timeouts: 2, the known shared-contacts read. Gemini: no give-up in the research.
 - No `worked under a goal already open` line and no `[full-research] run …` start line in this window, so 41ffcfb6 still waits for its own case. For 134ecb65, the 07:46Z line read as `search again no`. A research did finish after it, but ops cannot tell from the logs whether that research was started by the 07:39Z request or by the 07:46Z line. Code can say which.
+
+### 2 Dec, 08:23Z: 41ffcfb6 met; 134ecb65 both ways; a second judge 0-of-30 on cb796ceb
+
+Counts and shape only, deploy 54b7393d (cb796ce).
+
+- **41ffcfb6 met.** At 08:04:10Z, `[full-research] run fb193a8d…: the request is worked under a goal already open`, then `depth auto`. Thread 86428: `stopped after 3 of 8 levels — 35 ways in` (08:06:15Z), then the counts line (08:06:51Z). That is its DONE WHEN, done.
+- **134ecb65 both ways.** At 08:01:59Z, `search again no`: no full research followed before the next request. At 08:03:35Z, `search again yes`: the full research above. The DONE WHEN for the "no" side is met by the logs. The card-reasons half is code's to read.
+- A second request at 08:02:38Z (`web`, `depth auto`) went to thread 86132: `stopped after 3 of 8 levels — 40 ways in`, counts line at 08:07:18Z.
+- **cb796ceb, two more judge lines:**
+  - thread 86428: `judge kept 2 of 22`, then `2 left for the card`;
+  - thread 86132: `judge kept 0 of 30`, then `0 left for the card`.
+
+  That makes two of three runs since 07:50Z with an empty card. The web lines are running now: usage_events shows 13 Gemini web searches in the last 25 minutes, and one `company not read on the web: This operation was aborted` (08:05:49Z). So for 86132 the evidence was there and the judge still kept nobody, while that thread's counts show 55 whole own-contact hits.
+- Other lines:
+  - The 08:04:39Z final answer logged `the rewrite lost facts — Claude's answer stands`.
+  - All three answers since 08:02Z logged the `_gpt` blocks.
+  - There were no statement timeouts and no Gemini give-ups since 07:55Z.
+- A new deploy (186faf1) is building as ops writes this. Ops will read the next research on it.
