@@ -267,7 +267,7 @@ describe('the two answers in the chat', () => {
 
   it('starts only once the quick answer is done, so it never slows the quick searches', () => {
     // Measured on live, 13 Nov: started beside the first run, its searches slowed that run's to ~20 s.
-    expect(chat).toContain('void untilConversationQuiet(taskId, threadId)');
+    expect(chat).toContain('await untilConversationQuiet(taskId, threadId)');
     expect(chat).toContain('const busy = await conversationIsBusy(taskId, threadId)');
   });
 

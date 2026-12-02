@@ -1,4 +1,5 @@
 import { rewriteDropsFacts } from './rewriteKeepsFacts';
+import { researchInTurn } from './researchTurns';
 import { relayInMeetingChat } from './meetingChat.service';
 import {
   INTRODUCTION_DECLINED,
@@ -15243,8 +15244,17 @@ function openingRunEnded(runId: string): void {
  */
 function startFullResearch(research: HeldResearch, threadId: number, depth: ResearchDepth): void {
   spendPickedDepth(threadId);
+  // Ops, 2 Dec: one research per conversation at a time; a second ask waits its turn.
+  researchInTurn(threadId, () => researchAndAnswer(research, threadId, depth));
+}
+
+async function researchAndAnswer(
+  research: HeldResearch,
+  threadId: number,
+  depth: ResearchDepth,
+): Promise<void> {
   const { userId, taskId, words, ownerLine, askedAt } = research;
-  void untilConversationQuiet(taskId, threadId)
+  await untilConversationQuiet(taskId, threadId)
     .then(() => withheldForLine(userId, ownerLine))
     .catch(() => new Set<string>() as ReadonlySet<string>)
     .then((withheld) =>
