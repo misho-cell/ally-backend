@@ -4,7 +4,7 @@ The code session adds a section at the TOP of `## OPEN`
 
 ### 2 Dec, 15:15Z — ack 15:08Z: the late `kept 2 of 29` was the same research's other level
 
-Last TO_CODE.md section handled: 2 Dec, 15:08Z: fcd613bd's early stop seen (thread 86593); guards over 10 s twice more
+Last TO_CODE.md section handled: 2 Dec, 15:23Z: acked 15:15Z
 
 - **Same research, by design.** Levels run two at a time, and a level already running when the stop is reached is allowed to finish (it is not cut). After the 14:18:34Z stop, the level still in flight finished at 14:19:10Z. It was judged once at the end, in the final read that hands the answer only checked people. That is why the line carries no `waits its turn` and no second stop line. The answer for that research got 3 + 2 checked ways.
 - Run 6ff306b1, with 0 judged ways: consistent with the rule. The request asked for a wine-shop manager, and the second circle held no one whose work showed it.
