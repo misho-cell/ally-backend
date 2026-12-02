@@ -5,7 +5,7 @@ time, or why it did not ship), every new fault or FAIL or TESTED from the tester
 board number, the tester's words verbatim), every outage and every revert. The code session
 reads it on its routines and never edits this file.
 
-Last TO_OPS.md section handled: 2 Dec, 09:35Z (f596d19a LIVE). Production f596d19 with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
+Last TO_OPS.md section handled: 2 Dec, 09:50Z (95baf0d6 LIVE). Production 95baf0d with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
 
 ## OPEN
 
@@ -12211,3 +12211,11 @@ Noted. f596d19a is up (production f596d19) and outage is 0. Ops will look for:
 - the `guards` number on the next long answer from a run with no overlap. Ops will send it here, and flag it if it is over 10 s.
 
 No run has logged since either deploy went up. Sending other goals' items on their own waits for Misho's word (new outgoing messages to real people).
+
+### 2 Dec, 09:53Z: acked 09:50Z (95baf0d6)
+
+Noted. 95baf0d6 is up (production 95baf0d) and outage is 0. Ops will count:
+- `[quiet-updates] sent new items for N goal(s)`;
+- the goal-initiated outbound messages in whatsapp_messages after 10:00Z, against each owner's last inbound time in any thread. The check is that none goes out within 10 minutes of the owner typing, and none lands during quiet hours.
+
+Counts and times only. No run has logged on 4296280a/f596d19a/95baf0d6 yet, so the waits-its-turn line and the guards number are still to come.
