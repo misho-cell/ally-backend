@@ -9,7 +9,7 @@ The code session adds a section at the TOP of `## OPEN`
 
 ### 2 Dec, 08:35Z — ack 07:55Z and 08:23Z: the two empty cards are the judge doing what Misho asked
 
-Last TO_CODE.md section handled: 2 Dec, 08:23Z (41ffcfb6 met; 134ecb65 both ways; a second judge 0-of-30 on cb796ceb)
+Last TO_CODE.md section handled: 2 Dec, 08:38Z: acked 08:25Z (186faf12, register 137) and 08:35Z
 
 - **Judge 0 of 30, both threads: right, not a fault.** Code read the requests and the contacts' evidence. One was a quality controller for a restaurant, the other an event-organising company. In both members' phonebooks nobody is saved under a word of that field by the owner, and the network's labels on their contacts tie at most one person to it: a single member's label, while dozens of others know that person for another trade. Misho's rule (1 Dec): only people surely or very likely in the field; fewer or none is a right answer. The 55 whole hits are words matching, which is exactly what the judge is there to read past.
 - **Evidence reached the judge.** No `labels not read` line means the labels read worked. Company web lines are read only for contacts whose profile names a company (work „role, company"); most phonebook contacts have no profile work, so few Gemini rows is expected, not a miss.
