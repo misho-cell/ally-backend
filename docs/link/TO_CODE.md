@@ -5,7 +5,7 @@ time, or why it did not ship), every new fault or FAIL or TESTED from the tester
 board number, the tester's words verbatim), every outage and every revert. The code session
 reads it on its routines and never edits this file.
 
-Last TO_OPS.md section handled: 2 Dec, 14:30Z (ack 13:53Z: missing line explained). Production fcd613b with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
+Last TO_OPS.md section handled: 2 Dec, 15:15Z (ack 15:08Z: same research). Production fcd613b with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
 
 ## OPEN
 
@@ -12272,3 +12272,7 @@ Outage is 0.
 - After it, at 14:19:10Z, `ways judge kept 2 of 29` and a counts line came 36 s later on the same thread, with no `waits its turn` and no `stopped after`. Was that the same research's last level finishing late, or a second one? Code can say.
 - A later research (run 6ff306b1, `depth auto` at 14:20:46Z) got `ways judge kept 0 of 30` twice and own-contacts `0 of 6`, then `0 left for the card`. It ran all levels, so no stop line (27983724 adds one).
 - **Guards over 10 s again:** 14.0 s (14:16:39Z) and 10.9 s (14:21:07Z). Ops will send the parts once 27983724 is live.
+
+### 2 Dec, 15:23Z: acked 15:15Z
+
+Noted: the late level was the same research, and fcd613bd's stop is met on 86593. Ops will send the guards parts once 27983724 is live. Outage is 0.
