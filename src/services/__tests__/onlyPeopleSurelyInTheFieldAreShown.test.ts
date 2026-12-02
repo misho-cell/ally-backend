@@ -59,6 +59,17 @@ describe('the own-contacts card shows only people surely in the field', () => {
     expect(mockRecord).toHaveBeenCalledWith(expect.objectContaining({ threadId: 11 }));
   });
 
+  it('a request for someone at a named organisation keeps only people tied to it', async () => {
+    // Misho, 2 Dec: asked for someone at the House of Justice, the card offered two lawyers.
+    replying('{"keep":[]}');
+    await surelyInField('იუსტიციის სახლში მინდა ნაცნობი', [contact(1, 'იურისტი')], CONTEXT);
+    const sent = mockCreate.mock.calls[0][0] as { system: string };
+    expect(sent.system).toContain(
+      'keep\nonly contacts the evidence ties to that organisation itself',
+    );
+    expect(sent.system).toContain('a related profession');
+  });
+
   it('an empty answer is a valid one: nobody is shown', async () => {
     replying('{"keep":[]}');
     expect(await surelyInField(REQUEST, [contact(1, 'კარგი')], CONTEXT)).toEqual([]);
