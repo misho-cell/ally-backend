@@ -94,14 +94,21 @@ export function keptReasons(reply: string, count: number): Map<number, string> |
   }
 }
 
-async function askTheModel(request: string, lines: string, context: JudgeContext): Promise<string> {
+/** One judging read: the system prompt, the request and the numbered lines; the model's reply. */
+export async function askTheJudge(
+  system: string,
+  request: string,
+  lines: string,
+  context: JudgeContext,
+  usageKind: string,
+): Promise<string> {
   const { default: anthropic } = await import('../config/anthropic');
   const response = await anthropic.messages.create(
     {
       model: MAIN_MODEL,
       ...noThinkingFor(MAIN_MODEL),
       max_tokens: JUDGE_MAX_TOKENS,
-      system: JUDGE_PROMPT,
+      system,
       messages: [
         {
           role: 'user',
@@ -113,7 +120,7 @@ async function askTheModel(request: string, lines: string, context: JudgeContext
   );
   await recordClaudeUsage({
     userId: context.userId,
-    kind: USAGE_KIND,
+    kind: usageKind,
     model: MAIN_MODEL,
     usage: response.usage,
     threadId: context.threadId,
@@ -139,7 +146,8 @@ export async function surelyInField(
   try {
     const evidence = await evidenceFor(asked, context);
     const lines = judgeLines(asked, evidence);
-    const kept = keptReasons(await askTheModel(request, lines, context), asked.length);
+    const reply = await askTheJudge(JUDGE_PROMPT, request, lines, context, USAGE_KIND);
+    const kept = keptReasons(reply, asked.length);
     if (kept === null) throw new Error('reply not readable');
     // eslint-disable-next-line no-console
     console.info(

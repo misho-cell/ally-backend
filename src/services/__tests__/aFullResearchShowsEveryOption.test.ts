@@ -1,3 +1,8 @@
+// Misho, 2 Dec: the ways judge is a model read; here it keeps everyone it is shown.
+jest.mock('../reachedWaysJudge', () => ({
+  surelyReached: async (_request: string, people: readonly { phone: string }[]) =>
+    new Map(people.map((p) => [p.phone.replace(/\D/g, ''), ''])),
+}));
 jest.mock('../tools/relatedTrades', () => ({
   __esModule: true,
   relatedTrades: jest.fn().mockResolvedValue([]),

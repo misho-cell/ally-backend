@@ -4,7 +4,8 @@ import { FarDepth, farMembersHolding } from './farCircles.service';
 import { phoneDigits } from './phone';
 import { goalReachesANamedPerson } from './openingSearch.service';
 import { OwnContactInField, ownContactsInField } from './ownContactsInField';
-import { peopleListed, personLine, personRowsIn } from './researchPeopleList';
+import { PersonRow, peopleListed, personLine, personRowsIn } from './researchPeopleList';
+import { surelyReached } from './reachedWaysJudge';
 import { webCounts, webLevel } from './researchWeb';
 import { findCompaniesForNeed } from './tools/findCompaniesForNeed';
 import { findPeopleInBase } from './tools/findPeopleInBase';
@@ -284,6 +285,8 @@ export interface Research {
   readonly places: readonly string[];
   /** The owner's contacts the model judged surely in the field (ownContactsJudge). */
   readonly sureOwn: readonly OwnContactInField[];
+  /** Misho, 2 Dec: the people reached through contacts whom the model judged surely what was asked. */
+  readonly sureReached: ReadonlyMap<string, string>;
 }
 
 /** What the research searches: the request's words one by one, then each related trade. */
@@ -346,26 +349,6 @@ const WAY_LEVELS: ReadonlySet<ResearchLevel> = new Set([
   ResearchLevel.Further,
 ]);
 
-/**
- * Misho, 30 Nov: the ways found so far through the owner's own contacts — own
- * contacts in the field, and the people the second circle and further reach
- * through them, as the answer would list them.
- */
-export function waysFoundIn(
-  findings: readonly LevelFindings[],
-  words: string,
-  places: readonly string[] = [],
-): number {
-  return ownContactsFound(findings, words, places).length + reachedWaysIn(findings);
-}
-
-/** Pure: the people the second circle and further reach, as the answer would list them. */
-export function reachedWaysIn(findings: readonly LevelFindings[]): number {
-  return findings
-    .filter((f) => WAY_LEVELS.has(f.level))
-    .reduce((sum, f) => sum + peopleListed(narrowestFirst(f), LISTED_PER_LEVEL).length, 0);
-}
-
 /** Pure: every own contact the words tie to the request, before the model reads them. */
 function ownContactsFound(
   findings: readonly LevelFindings[],
@@ -377,6 +360,82 @@ function ownContactsFound(
 }
 
 type SureOwnRead = (found: readonly LevelFindings[]) => Promise<OwnContactInField[] | null>;
+type SureReachedRead = (found: readonly LevelFindings[]) => Promise<Map<string, string>>;
+
+/** Pure: the people a way level lists, as the answer would list them. */
+function listedOn(found: LevelFindings): PersonRow[] {
+  return peopleListed(narrowestFirst(found), LISTED_PER_LEVEL);
+}
+
+/**
+ * Misho, 2 Dec: only real ways in count, and only they are given. Each way
+ * level that has finished is read once by the ways judge; the people it kept,
+ * from every such level, each with the reason.
+ */
+function sureReachedOnceJudged(request: ResearchRequest, placesIn: PlacesRead): SureReachedRead {
+  const judged = new Map<ResearchLevel, Promise<Map<string, string>>>();
+  const asked = request.ownerLine.trim() === '' ? request.words : request.ownerLine;
+  const context = { userId: request.userId, threadId: request.threadId };
+  return async (found) => {
+    const places = await placesIn(found);
+    for (const level of found.filter((f) => WAY_LEVELS.has(f.level))) {
+      if (judged.has(level.level)) continue;
+      judged.set(
+        level.level,
+        surelyReached(asked, listedOn(withoutPlaceWords(level, places)), context),
+      );
+    }
+    const sure = new Map<string, string>();
+    for (const kept of await Promise.all(judged.values())) {
+      kept.forEach((why, digits) => sure.set(digits, why));
+    }
+    return sure;
+  };
+}
+
+/** Pure: a result with only the person rows kept, each carrying why it was kept. */
+function onlyKeptPeople(value: unknown, keep: ReadonlyMap<string, string>): unknown {
+  if (Array.isArray(value)) {
+    return value
+      .filter((item) => !isPersonObject(item) || keep.has(phoneDigits(item.phone)))
+      .map((item) => onlyKeptPeople(item, keep));
+  }
+  if (value === null || typeof value !== 'object') return value;
+  if (isPersonObject(value)) {
+    const why = keep.get(phoneDigits(value.phone));
+    return why === undefined || why === '' ? value : { ...value, why_a_way_in: why };
+  }
+  return Object.fromEntries(
+    Object.entries(value).map(([field, inner]) => [field, onlyKeptPeople(inner, keep)]),
+  );
+}
+
+function isPersonObject(value: unknown): value is Record<string, unknown> & { phone: string } {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) return false;
+  const phone = (value as Record<string, unknown>).phone;
+  return typeof phone === 'string' && phoneDigits(phone) !== '';
+}
+
+/**
+ * Pure: a way level holding only the people the ways judge kept (Misho, 2 Dec:
+ * „not the cases where it writes it does not know for sure"). Other levels are
+ * left as they are.
+ */
+export function onlyCheckedWays(
+  found: LevelFindings,
+  sure: ReadonlyMap<string, string>,
+): LevelFindings {
+  if (!WAY_LEVELS.has(found.level)) return found;
+  const keep = (result: object | null): object | null =>
+    result === null ? null : (onlyKeptPeople(result, sure) as object);
+  return {
+    ...found,
+    result: keep(found.result),
+    ...(found.byWord !== undefined && {
+      byWord: found.byWord.map((w) => ({ ...w, result: keep(w.result) })),
+    }),
+  };
+}
 
 /**
  * Misho, 1 Dec: only people surely in the field. Read once, as soon as both own
@@ -414,7 +473,7 @@ async function levelsUntilEnough(
   run: (spec: LevelSearch) => Promise<LevelFindings>,
   startedAt: Date,
   sureOwnIn: SureOwnRead,
-  placesIn: PlacesRead,
+  sureReachedIn: SureReachedRead,
 ): Promise<LevelFindings[]> {
   const done: LevelFindings[] = [];
   let next = 0;
@@ -422,8 +481,8 @@ async function levelsUntilEnough(
   const enough = async (): Promise<boolean> => {
     if (stopped) return true;
     const sure = await sureOwnIn(done);
-    const places = await placesIn(done);
-    const reached = reachedWaysIn(done.map((found) => withoutPlaceWords(found, places)));
+    // Misho, 2 Dec: only the ways the judge kept count, never every word match.
+    const reached = (await sureReachedIn(done)).size;
     const ways = (sure?.length ?? 0) + reached;
     const spent = await researchSpentTokens(request.threadId, startedAt);
     stopped = researchHasEnough(ways, spent);
@@ -461,18 +520,24 @@ export async function researchEveryLevel(
   );
   const placesIn = placesOnceRead();
   const sureOwnIn = sureOwnOnceJudged(request, placesIn);
+  const sureReachedIn = sureReachedOnceJudged(request, placesIn);
   const findings =
     request.depth === ResearchDepth.Auto
-      ? await levelsUntilEnough(request, specs, run, new Date(now), sureOwnIn, placesIn)
+      ? await levelsUntilEnough(request, specs, run, new Date(now), sureOwnIn, sureReachedIn)
       : await inTurnsOf(LEVELS_AT_ONCE, specs, run);
   const places = await placesIn(findings);
+  const sureReached = await sureReachedIn(findings);
   return {
     findings: findings.map((found) =>
-      withoutPlaceWords(withoutWithheld(found, request.withheld), places),
+      onlyCheckedWays(
+        withoutPlaceWords(withoutWithheld(found, request.withheld), places),
+        sureReached,
+      ),
     ),
     related: words.related,
     places,
     sureOwn: (await sureOwnIn(findings)) ?? [],
+    sureReached,
   };
 }
 
@@ -761,6 +826,12 @@ export const FULL_RESEARCH_HEADER =
   'whose phone has them and as what, and that others’ phones tie them to the company — never ' +
   'quote those others’ labels); (4) the owner’s own contact there; (5) people saved under the ' +
   'company’s name further out.\n' +
+  '- CHECKED WAYS IN (Misho, 2 Dec: „at least three real options; not the cases where it writes ' +
+  'it does not know for sure"): the people found through the owner\u2019s contacts and further ' +
+  'were each checked, and only those whose work, company or role shows they are what was asked ' +
+  'are listed; why_a_way_in says what ties each one. Use it as their reason. Give every one of ' +
+  'them, best first. Never add a way in that is not in the findings, and never offer one with ' +
+  '„I do not know whether they work there": if fewer than three were found, give those.\n' +
   'WHAT TO GIVE (Misho, 16 Nov: the owner must see exactly how to reach the result; the tester, ' +
   '17 Nov: „it should press on the people I know"):\n' +
   '- The network comes first. An option with a real path through people the owner knows comes ' +
