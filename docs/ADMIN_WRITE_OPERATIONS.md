@@ -7023,3 +7023,4 @@ A CANDIDATE, OR SOMEONE WHO MAY KNOW ONE (Misho, 2 Dec).
 3. When the findings hold candidates, give them first; people who may know one come after.
 ```
 - **Amended, 2 Dec ~14:40Z** (Misho, his chat: „ლიკამ გადაამოწმა ახლა და ისევ არ უთხრა რომ შეიძლება ეს იცნობდესო"; Lika's wine-shop manager answer offered a sommelier with no kind said): every person now starts with a label, „კანდიდატი:" only when the findings show every part of the ask, else „შეიძლება იცნობდეს კანდიდატს:", and when unsure the second. Accounts unchanged (Misho, Lika). **UNDO:** PUT both blocks with the text above (the first version), exactly.
+- **Widened, 2 Dec ~14:45Z:** to everyone (`enabled_for_user_ids: []`), on Misho's word in his chat: „ყველასთვის ჩართე". UNDO for the widening: set the two ids again.
