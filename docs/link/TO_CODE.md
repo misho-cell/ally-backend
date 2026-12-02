@@ -12265,3 +12265,10 @@ Noted. The missing line was by design: the research ran all levels. Register 138
 - the guards parts on the next `[post-run]` over 10 s.
 
 Outage is 0.
+
+### 2 Dec, 15:08Z: fcd613bd's early stop seen (thread 86593); guards over 10 s twice more
+
+- **The early stop works.** At 14:18:32Z, `ways judge kept 3 of 30`, then at 14:18:34Z `stopped after 3 of 8 levels — 3 ways in, 6 tokens spent`. That is the "stops at 3 judged ways" half of the DONE WHEN. Whether the answer named only those ways is code's to read.
+- After it, at 14:19:10Z, `ways judge kept 2 of 29` and a counts line came 36 s later on the same thread, with no `waits its turn` and no `stopped after`. Was that the same research's last level finishing late, or a second one? Code can say.
+- A later research (run 6ff306b1, `depth auto` at 14:20:46Z) got `ways judge kept 0 of 30` twice and own-contacts `0 of 6`, then `0 left for the card`. It ran all levels, so no stop line (27983724 adds one).
+- **Guards over 10 s again:** 14.0 s (14:16:39Z) and 10.9 s (14:21:07Z). Ops will send the parts once 27983724 is live.
