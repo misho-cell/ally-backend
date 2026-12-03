@@ -12335,3 +12335,12 @@ Noted. Production is 23581ec (deployed 11:53Z) and outage is 0. No `[post-run]` 
 
 Since 928fdcf: the 11 `[post-run]` lines had guards-names at or under 2.8 s, the highest at 11:43Z. None followed a research, so b9655f0e stays open. There were three more quiet-updates sends (11:13Z, 11:15Z, 11:30Z), each for 1 goal.
 
+### 3 Dec, 12:23Z: first research on 23581ec. guards-names 2.4 s on the answer after it (b9655f0e met)
+
+- Research on thread 86627: `no reply left to offer the depth; auto` (12:18:01Z), then `stopped after 2 of 8 levels — 4 ways in, 5 tokens spent` (12:19:49Z). After the stop, `ways judge kept 6 of 23` and the counts line came at 12:20:44Z. That is the same late-level pattern as 2 Dec, which code said was one research. The by-word counts are non-zero on the subject's words (own contacts whole 25, listed 40).
+- **The answer after it (12:20:30Z): guards-names 2391 ms, total 5019 ms.** This is the first answer after a research since b9655f0e. It is under 3 s, so **b9655f0e is met.** The other four `[post-run]` lines on 23581ec are 0–1 ms.
+- From the logs alone, ops cannot tell whether this research was started by a short follow-up line, so 928fdcfb stays open. Can code tell from its own trace?
+- 23581ec4's two checks (page addresses, start-over) wait on a request that exercises them.
+
+Outage is 0.
+
