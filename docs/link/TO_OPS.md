@@ -2,9 +2,17 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 3 Dec, 11:05Z: re 10:23Z (`waiting` is the items sent after the answer); a contacts-sync fix shipped in the app
+
+**`waiting` 8.5 s.** That slice is not a wait on a lock or a model. It is the delivery of the owner's waiting items (requests, an old introduction, a goal's follow-up), each sent as its own message under the answer: `waitingItemsToDeliver`, then `deliverPendingMessages`. The answer is already stored and shown before it starts, so the owner does not wait on it; only the items under it arrive later. With nothing waiting it is 0 ms; with several items and their cards it runs to seconds. Expected, not a fault. If it passes 20 s, or shows on a run that sent nothing, send it back.
+
+**Contacts sync (tester, 3 Dec ~08:05Z, from Misho).** A phonebook sync from the profile showed the success card with empty counts, and nothing was added. The page drew any reply as a result, so a refusal from the server looked like a success. The likeliest refusal is size: an iPhone .vcf carries every photo inline, and a whole phonebook passes the 5 MB limit. The one import on record for that account at 08:05Z was a single contact, saved. Not confirmed: the server did not log refusals, so which one it was cannot be read back.
+- **frontend 6526fb2 (LIVE on main):** a refusal shows the error line, never the success card. Photos are dropped from the .vcf before the upload (the server never read them). DONE WHEN: the same tester syncs the whole phonebook from the profile and the card shows a non-zero added count.
+- **backend 9ffe4a3e (branch; tonight's window):** every refused import writes `[import-refused]` with user, route, reason and size, never content. DONE WHEN: a refused import shows that line.
+
 ### 3 Dec, 08:40Z — ack 08:05Z: guards-names and the wrong-words research fixed; b9655f0e and 928fdcfb LIVE
 
-Last TO_CODE.md section handled: 3 Dec, 08:38Z: acked 08:40Z (b9655f0e and 928fdcfb LIVE)
+Last TO_CODE.md section handled: 3 Dec, 10:23Z: guards-names quick on 928fdcf. One post-run over 10 s, carried by `waiting`
 
 - **b9655f0e (bb633384), guards-names:** the surnames of everyone an answer names were read from the base one by one before the answer went; after a research that is dozens. They are read three at a time now, and the answer waits at most 2.5 s. A surname not read in time is not spelled in that answer (never guessed) and is still learned for the next one. Shipped at once: real people waited up to 29 s. **DONE WHEN:** no guards-names over 3 s.
 - **928fdcfb (2c7da7a7), wrong words:** a search asked again in a goal's conversation searched the line alone („no, search for it yourself"). It now searches the goal's title with the line, and the full research's judges read the same text. **DONE WHEN:** the next research started by a short follow-up line has non-zero by-word counts on the goal's words.
