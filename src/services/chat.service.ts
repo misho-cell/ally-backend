@@ -811,6 +811,7 @@ import {
 } from './depthFirst';
 import {
   askedForPublicContacts,
+  ownerAskedForLinks,
   PUBLIC_CONTACTS_PARAM,
   PUBLIC_CONTACTS_PARAM_DESCRIPTION,
   isWebShaped,
@@ -844,6 +845,7 @@ import anthropic from '../config/anthropic';
 import { ChatToolDefinition } from '../types';
 import { stepClock } from './stepClock';
 import { withoutWebLinks } from './planReplyLinks';
+import { ownerStartsOver } from './ownerStartsOver';
 import { withAssistantsSentLine, withoutOfferToSendAgain } from './assistantsSentLine';
 import {
   georgianNamesFor,
@@ -11719,10 +11721,13 @@ async function executeToolCall(
        * invent the next move, and what it invents here is a second goal under
        * a slightly different title.
        */
-      const alreadyOpen =
-        input['separate'] === true
-          ? null
-          : await findOpenTaskNamedIn(userId, title).catch(() => null);
+      // Giorgi, 3 Dec: „forget the earlier talk, start over" is the owner saying it is separate.
+      const separate =
+        input['separate'] === true ||
+        (runId !== undefined && ownerStartsOver(runOwnerLine.get(runId) ?? ''));
+      const alreadyOpen = separate
+        ? null
+        : await findOpenTaskNamedIn(userId, title).catch(() => null);
       if (alreadyOpen !== null) {
         return {
           created: false,
@@ -11742,7 +11747,7 @@ async function executeToolCall(
       // one goal's conversation was opened as a goal of its own, in a new conversation,
       // and their „yes" then met „my question was unclear". A conversation that already
       // holds an open goal keeps the new item in it unless the owner said it is separate.
-      if (occupied !== null && input['separate'] !== true) {
+      if (occupied !== null && !separate) {
         return {
           created: false,
           this_conversation_goal: { task_ref: `task_${occupied.id}`, title: occupied.title },
@@ -16478,6 +16483,8 @@ async function runToolLoop(
   // #1921: a file attached while this run answers reaches it (lateFiles.ts).
   const lateFiles = lateFilesFor(threadId, messages);
   const ctx: RunContext = { userId, runId, threadId };
+  // Giorgi, 3 Dec: a link the owner asks for in their own words is not cut from the reply.
+  const linksAsked = !ownerAbsent && ownerAskedForLinks(lastUserText(messages));
   // Stream each turn's text to the UI token-by-token (append-only, phone-safe).
   // The streamer is PER TURN: if a turn ends wanting tools, its text was
   // narration, not the answer — we emit answer_reset so the client clears its
@@ -17778,7 +17785,7 @@ async function runToolLoop(
   }
 
   // Misho, 26 Nov (point 5): no public link or email unless the owner asked for one.
-  if (!ownerAbsent && !runPublicContacts.has(runId)) {
+  if (!ownerAbsent && !runPublicContacts.has(runId) && !linksAsked) {
     finalText = withoutLinkSentences(finalText);
   }
 

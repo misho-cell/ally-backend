@@ -185,6 +185,15 @@ describe('every wire that opens a goal asks first', () => {
     expect(body).toContain('await findOpenTaskNamedIn(userId, title)');
   });
 
+  it('an owner who says to start over gets a new goal, not the old one (Giorgi, 3 Dec)', () => {
+    const at = chat.indexOf("case 'create_task': {");
+    const body = chat.slice(at, at + 4000);
+
+    expect(body).toContain("ownerStartsOver(runOwnerLine.get(runId) ?? '')");
+    expect(body).toContain('const alreadyOpen = separate');
+    expect(body).toContain('if (occupied !== null && !separate)');
+  });
+
   it('the connector’s create_task checks before creating', () => {
     expect(handlers).toContain('args.separate === true ? null');
     expect(handlers).toContain('already_open');
