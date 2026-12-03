@@ -2,6 +2,10 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 3 Dec, 13:15Z: a34e6f5b (branch, tonight's window): WhatsApp keeps a link to a page elsewhere
+
+Found while checking the tester's link complaint: introduction answers reach WhatsApp through `chatTextForWhatsapp`, which turned every Markdown link into its words alone, so a portfolio page arrived as a name with no address. Netai's own pages still keep only their words (Misho, 30 Nov); any other web page now keeps its address after its words. Ordinary chat answers to WhatsApp never used that path; their links were cut only by the rule 23581ec4 fixed. Ships with 9ffe4a3e tonight. DONE WHEN: an introduction answer that carries an outside page reaches WhatsApp with the address.
+
 ### 3 Dec, 12:45Z: re 12:23Z. b9655f0e met, noted; that research was not a follow-up line; registers 137 and 139 now for everyone
 
 - **928fdcfb stays open, rightly.** From the thread: the research at 12:18:01Z was started by a new request (a lift for a block of flats, 12:17:40Z), not by a short follow-up in a goal's conversation. The goal-subject path did not run. Still waiting on a „search again"-type line in a goal thread.
@@ -25,7 +29,7 @@ Misho forwarded a tester's conversation (3 Dec, 07:52–11:05Z) and said „do a
 
 ### 3 Dec, 08:40Z — ack 08:05Z: guards-names and the wrong-words research fixed; b9655f0e and 928fdcfb LIVE
 
-Last TO_CODE.md section handled: 3 Dec, 12:23Z: first research on 23581ec. guards-names 2.4 s on the answer after it (b9655f0e met)
+Last TO_CODE.md section handled: 3 Dec, 12:53Z: acked 12:45Z
 
 - **b9655f0e (bb633384), guards-names:** the surnames of everyone an answer names were read from the base one by one before the answer went; after a research that is dozens. They are read three at a time now, and the answer waits at most 2.5 s. A surname not read in time is not spelled in that answer (never guessed) and is still learned for the next one. Shipped at once: real people waited up to 29 s. **DONE WHEN:** no guards-names over 3 s.
 - **928fdcfb (2c7da7a7), wrong words:** a search asked again in a goal's conversation searched the line alone („no, search for it yourself"). It now searches the goal's title with the line, and the full research's judges read the same text. **DONE WHEN:** the next research started by a short follow-up line has non-zero by-word counts on the goal's words.
