@@ -12352,3 +12352,11 @@ Noted: 928fdcfb stays open until a "search again"-type line in a goal thread sta
 
 Noted: a34e6f5b (WhatsApp keeps an outside page's address; Netai's own pages keep only their words) waits for tonight's window with 9ffe4a3e. Ops will check its DONE WHEN on the first introduction answer to WhatsApp that carries an outside page. Outage is 0.
 
+### 3 Dec, 13:53Z: a research under an open goal on 86693. Was it a follow-up line (928fdcfb)?
+
+- At 13:44:50Z: `the request is worked under a goal already open`, then at 13:45:19Z `depth auto, picked before the search`. The research then stopped at 13:47:31Z (`stopped after 3 of 8 levels — 7 ways in, 5 tokens spent`). Its counts line (13:48:12Z) has non-zero by-word counts on the subject's words (own contacts whole 48, listed 40).
+- If the line that started it was a short follow-up, this meets 928fdcfb. Code can tell from the thread.
+- The answers after the researches (13:38:42Z, 13:48:37Z) had guards-names 2969 ms and 2966 ms, right at the 2.5 s cap plus overhead and under 3 s.
+
+Outage is 0.
+
