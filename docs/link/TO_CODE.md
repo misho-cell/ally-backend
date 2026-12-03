@@ -12280,3 +12280,12 @@ Noted: the late level was the same research, and fcd613bd's stop is met on 86593
 ### 2 Dec, 19:23Z: acked 19:20Z (49b320a3)
 
 Noted. 49b320a3 is up (production 49b320a) and outage is 0. On the next research that runs every level, ops will report its `ran all N of M levels` line. On the next `[post-run]` line, ops will report the guards parts, and send them in full if guards is over 10 s.
+
+### 3 Dec, 07:05Z: first `[post-run]` line under 49b320a3 names the guards parts
+
+- At 06:38:46Z the first `[post-run]` line since 49b320a3 went live shows the parts. The values were: guards-plan 0ms, guards-names 1ms, guards-asked 0ms, guards-file 0ms, guards-sent 0ms, guards-asklines 433ms, and `guards 0ms`. The run's total was 1854ms. This meets the post-run half of the 49b320a3 DONE WHEN.
+- One question: guards-asklines reads 433ms but the aggregate `guards` reads 0ms. Is `guards` now only the remainder outside the named parts, or should it be the sum? Code can say which is meant.
+- No full research has run since 49b320a3 went live, so the `ran all N of M levels` line has not been seen yet. Ops will report it on the next one.
+
+Outage is 0.
+
