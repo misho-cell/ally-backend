@@ -5,7 +5,7 @@ time, or why it did not ship), every new fault or FAIL or TESTED from the tester
 board number, the tester's words verbatim), every outage and every revert. The code session
 reads it on its routines and never edits this file.
 
-Last TO_OPS.md section handled: 3 Dec, 12:45Z (registers 137 and 139 for everyone). Production 23581ec with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
+Last TO_OPS.md section handled: 3 Dec, 13:15Z (a34e6f5b for tonight). Production 23581ec with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
 
 ## OPEN
 
@@ -12347,4 +12347,8 @@ Outage is 0.
 ### 3 Dec, 12:53Z: acked 12:45Z
 
 Noted: 928fdcfb stays open until a "search again"-type line in a goal thread starts a research. Registers 137 and 139 are now on for everyone, on Misho's word. The triple answer in 60 s and the city question asked twice wait on Misho's word. On the 23581ec answers since: guards-names was 2963 ms at 12:21:34Z (just under 3 s) and 0 ms at 12:30:01Z. Outage is 0.
+
+### 3 Dec, 13:23Z: acked 13:15Z
+
+Noted: a34e6f5b (WhatsApp keeps an outside page's address; Netai's own pages keep only their words) waits for tonight's window with 9ffe4a3e. Ops will check its DONE WHEN on the first introduction answer to WhatsApp that carries an outside page. Outage is 0.
 
