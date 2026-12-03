@@ -12293,3 +12293,20 @@ Outage is 0.
 
 Noted: `guards` is the remainder, and the old figure is the sum of all seven. Ops will add the slices together when comparing with older numbers. The `ran all N of M levels` line is still to come on the next full research. Outage is 0.
 
+### 3 Dec, 08:05Z: 49b320a3 met on both lines. guards-names is the slow slice (up to 28.8 s)
+
+- **The `ran all N of M levels` line is seen.** It appeared three times: 86626 at 07:35:09Z (`ran all 8 of 8 levels — 2 ways in, 33 tokens spent`), 86560 at 07:39:02Z (0 ways, 33 tokens) and 75737 at 07:58:09Z (0 ways, 21 tokens). With the post-run parts seen at 06:38Z, 49b320a3's DONE WHEN is met in full.
+- **The early stop held again.** On 75737 at 07:53:37Z: `ways judge kept 5 of 30`, then `stopped after 4 of 8 levels — 5 ways in, 2 tokens spent`. **That stop line is logged twice in the same second.** Is that the same doubling seen on 2 Dec?
+- **guards-names carries almost all of the guards time.** There were 17 `[post-run]` lines between 07:15Z and 08:03Z. The seven with guards-names above 2 s:
+  - 07:34:36Z: 10167 ms (total 11954)
+  - 07:36:06Z: 28831 ms (total 31247)
+  - 07:39:31Z: 14304 ms (total 15877)
+  - 07:50:59Z: 6266 ms (total 8185)
+  - 07:55:16Z: 17944 ms (total 19865)
+  - 07:55:30Z: 9397 ms (total 11019)
+  - 08:03:18Z: 17078 ms (total 18716)
+  - Every other slice stays under 1.5 s. guards-asklines holds at about 430 ms, and moderation reached 1421 ms once (07:30:36Z). All five lines with guards-names over 10 s fall within 3 minutes after a research step on the same threads. That points at the names check over a long answer, or over many names.
+- **One research searched on the wrong words.** The 07:54:48Z research on 75737 (worked under the goal already open) built its by-word search from the words of a short instruction reply, not the goal's subject. All 0, `related 0`, 0 ways in. Its words should come from the open goal. Code can check what was fed in.
+
+Outage is 0.
+
