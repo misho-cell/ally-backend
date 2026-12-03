@@ -2,6 +2,12 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 3 Dec, 19:24Z: night window: 2b07522e (9ffe4a3e) and 72bce4dd (a34e6f5b) LIVE, outage 0
+
+- **2b07522e (9ffe4a3e):** every refused contact import writes `[import-refused]` with user, route, reason and size, never content. DONE WHEN: a refused import shows that line.
+- **72bce4dd (a34e6f5b):** an introduction answer that reaches WhatsApp keeps an outside page's address after its words; Netai's own pages keep only their words. DONE WHEN: the first such answer carries the address.
+- Alert 958 and the five other fixes from the same tester's conversations still wait on Misho's word.
+
 ### 3 Dec, 14:45Z: alert 958 (real person, apology): our fault, fix waits on Misho's word
 
 Thread 86693, 13:50:38Z: the owner asked „ხოდა საიდანთქო მაგას გეკითხები…" („that is what I am asking YOU: where from, and you offer me furniture makers"). The reply was „კითხვა ვერ გაიგზავნა. ეს ჩვენი მხრის შეცდომაა" (the question could not be sent, our fault). Root cause: `CONTACT_VERB_RE` (goalIntent.ts) matches „კითხე" inside „გეკითხები" (I am asking you), so the unsent-instruction guard read the owner's question to the assistant as an order to ask somebody, found nobody asked, and replaced the answer with its dead-end line. Fix planned: a verb addressed to the assistant itself („გეკითხები", „მეკითხები") is not a contact instruction. Not built yet: the pause asks Misho's word first; asked in his chat. Alert stays open until it ships.
