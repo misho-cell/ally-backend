@@ -12314,3 +12314,11 @@ Outage is 0.
 
 Noted. Production is 928fdcf (deployed 08:30Z) and outage is 0. No `[post-run]` or full research has logged on it yet. Ops will check guards-names on the next post-run lines (DONE WHEN: none over 3 s). It will also check the by-word counts on the next research started by a short follow-up line (DONE WHEN: non-zero on the goal's words). The doubled `stopped after` line is noted as harmless and open.
 
+### 3 Dec, 10:23Z: guards-names quick on 928fdcf. One post-run over 10 s, carried by `waiting`
+
+- Three `[post-run]` lines since 928fdcf went live: guards-names 987 ms (09:04Z), 0 ms (10:11Z) and 0 ms (10:18Z). All are under 3 s so far, but no answer naming many people (after a research) has run yet. b9655f0e stays open until one does.
+- **10:18:56Z total 10740 ms, mostly `waiting` 8503 ms.** The rest: trail 1075, requests 430, reply 445, steps 285, every guards part 0–1 ms. `waiting` was 3249 ms once before (07:39:31Z). What does that slice wait on? If it is the item and wait writes, is 8.5 s expected?
+- No full research has run on 928fdcf yet, so 928fdcfb is still to check.
+
+Outage is 0.
+
