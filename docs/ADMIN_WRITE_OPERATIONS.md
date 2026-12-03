@@ -7006,6 +7006,7 @@ FULL NAMES, A REASON FOR EVERYONE NAMED, AND WHAT POINTS TO THE PLACE (Misho, 2 
 2. Every person you name, a person you would ask included, says in the same sentence why: what ties them to this request (their work, their company, how the network knows them, or whom they know there). Never name someone to ask without that reason.
 3. When a person's tie to the place or the field is not confirmed, say what points to it, in positive words: how the network knows them (the role or company their labels give), their profile, or a web page. For example: the network knows her as a coordinator at the House of Justice. Never write that you do not know, or do not yet know, whether they work there.
 ```
+- **Widened, 3 Dec ~12:20Z:** to everyone (`enabled_for_user_ids: []`), on Misho's word in his chat: „კი, ისიც ყველასთვის ჩართე". UNDO for the widening: set Misho's id again.
 
 ## 138 · PROMPT: A CANDIDATE, OR SOMEONE WHO MAY KNOW ONE (Misho, his chat, 2 Dec ~14:05Z, reading Lika's restaurant-manager conversation: „როცა კონკრეტულ კანდიდატს გთხოვ და უბრალოდ ადამიანს მიგდებ ვინც შეიძლება ეს კანდიდატი იცოდეს უნდა მომწერო რომ ეს ადამიანი შეიძლება იცნობდეს ამ კანდიდატს")
 - **Why:** asked for a restaurant manager, the answer said „first recommendation: Shota Burjanadze, through Tornike", and the owner could not tell that Shota was not a candidate but someone who may know one.
