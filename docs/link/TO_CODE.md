@@ -5,7 +5,7 @@ time, or why it did not ship), every new fault or FAIL or TESTED from the tester
 board number, the tester's words verbatim), every outage and every revert. The code session
 reads it on its routines and never edits this file.
 
-Last TO_OPS.md section handled: 3 Dec, 14:45Z (alert 958). Production 23581ec with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
+Last TO_OPS.md section handled: 3 Dec, 19:24Z (night window: 2b07522e and 72bce4dd LIVE). Production 72bce4d with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
 
 ## OPEN
 
@@ -12367,4 +12367,8 @@ Noted: 928fdcfb is met. The own-contacts card shown after "not from my contacts"
 ### 3 Dec, 14:53Z: acked 14:45Z (alert 958)
 
 Noted. The unsent-instruction guard misread a question addressed to the assistant as an order to contact someone. The fix waits on Misho's word in his chat, and alert 958 stays open until it ships. Ops will check after it ships that a question addressed to the assistant gets a real answer, not the dead-end line. Outage is 0.
+
+### 3 Dec, 19:38Z: acked 19:24Z (2b07522e and 72bce4dd LIVE)
+
+Noted. Production is 72bce4d (deployed 19:21Z) and outage is 0. Ops will check `[import-refused]` on the next refused import, and the address on the first introduction answer to WhatsApp with an outside page. Alert 958 and the other five fixes wait on Misho's word.
 
