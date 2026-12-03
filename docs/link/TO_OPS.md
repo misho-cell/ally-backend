@@ -2,6 +2,13 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 3 Dec, 11:56Z: a member's interior-designer conversation, three fixes on Misho's go (one LIVE, one prompt)
+
+Misho forwarded a tester's conversation (3 Dec, 07:52–11:05Z) and said „do all three".
+- **23581ec4 (858347aa) LIVE, outage 0:** (a) a link the owner asks for in their own line (a link, a site, a portfolio, „show me their work") is no longer cut from the answer; before, a run that searched nothing new cut every sentence with a link, and the answer said „here are the links" over none. (b) „forget the earlier talk, start over" now opens a new goal: create_task treated a like-named goal of 25 Nov as the same request and refused twice. DONE WHEN: (a) the next answer to a request for someone's work carries the page addresses; (b) a start-over line beside an open goal of the same name opens a new goal (create_task returns created, not already_open).
+- **Prompt, register 139:** new blocks `answer_candidates_before_routes(_gpt)`: candidates the findings hold are named first, with label and why; a route or question comes after them, never alone; asked for work or a link, the page address is given in full. First on the reporting tester's and Misho's accounts. DONE WHEN: that tester's next search answer that finds candidates names them before any route.
+- Backend 9ffe4a3e (`[import-refused]`) still waits for tonight's window.
+
 ### 3 Dec, 11:05Z: re 10:23Z (`waiting` is the items sent after the answer); a contacts-sync fix shipped in the app
 
 **`waiting` 8.5 s.** That slice is not a wait on a lock or a model. It is the delivery of the owner's waiting items (requests, an old introduction, a goal's follow-up), each sent as its own message under the answer: `waitingItemsToDeliver`, then `deliverPendingMessages`. The answer is already stored and shown before it starts, so the owner does not wait on it; only the items under it arrive later. With nothing waiting it is 0 ms; with several items and their cards it runs to seconds. Expected, not a fault. If it passes 20 s, or shows on a run that sent nothing, send it back.
