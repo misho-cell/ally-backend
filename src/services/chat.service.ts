@@ -15021,6 +15021,29 @@ interface LateOpeningSearch {
   readonly forGoal: boolean;
 }
 
+/**
+ * Ops, 3 Dec (thread 75737): „no, search for it yourself" in a goal's
+ * conversation was searched as it stood, and every level found nothing. A
+ * search asked again in a goal's conversation searches the goal's subject with
+ * the line; a goal that cannot be read leaves the line as it is.
+ */
+export function searchTextWith(subject: string | null, line: string): string {
+  const title = subject?.trim() ?? '';
+  return title === '' ? line : `${title}. ${line}`;
+}
+
+async function withGoalSubject(line: string, goalId: number | null): Promise<string> {
+  if (goalId === null) return line;
+  try {
+    const goal = await getTaskById(goalId);
+    return searchTextWith(goal?.title ?? null, line);
+  } catch (err) {
+    // eslint-disable-next-line no-console
+    console.warn(`[opening-search] goal ${goalId} not read:`, (err as Error).message);
+    return line;
+  }
+}
+
 function startOpeningSearches(
   userId: string,
   goalText: string,
@@ -15052,9 +15075,14 @@ function startOpeningSearches(
         ? searchAskedAgain(userId, goalText, runId, threadId)
         : webIsWanted(userId, goalText, runId, threadId);
   void wanted
-    .then((go) =>
-      go ? runOpeningSearches(userId, goalText, runId, threadId, taskId !== null) : null,
-    )
+    .then(async (go) => {
+      if (!go) return null;
+      const searched = await withGoalSubject(goalText, taskId === null ? goalOfThread : null);
+      // The full research's judges read the same text as the search.
+      const opening = runOpenings.get(runId);
+      if (opening !== undefined) runOpenings.set(runId, { ...opening, ownerLine: searched });
+      return runOpeningSearches(userId, searched, runId, threadId, taskId !== null);
+    })
     .then((found) => {
       if (found === null) {
         runOpenings.delete(runId);

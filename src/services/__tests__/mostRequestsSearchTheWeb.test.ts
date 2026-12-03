@@ -81,7 +81,7 @@ describe('the web in the chat', () => {
 
   it('runs the web’s half only, with no second-circle search beside the model’s', () => {
     expect(chat).toContain(
-      'go ? runOpeningSearches(userId, goalText, runId, threadId, taskId !== null) : null',
+      'return runOpeningSearches(userId, searched, runId, threadId, taskId !== null);',
     );
     expect(opening).toContain(': Promise.resolve(null),');
     expect(opening).toContain(
