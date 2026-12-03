@@ -7038,3 +7038,4 @@ CANDIDATES BEFORE ROUTES (Misho, 3 Dec).
 2. Never answer with only a route or a question ("Shall I ask X to find out who they recommend?") while the findings hold candidates. Give the candidates; the route or question comes after them, as the last paragraph.
 3. When the owner asks to see their work, a portfolio or a link, give the page address you found for each, written out in full.
 ```
+- **Widened, 3 Dec ~12:15Z:** to everyone (`enabled_for_user_ids: []`), on Misho's word in his chat: „ყველასთვის ჩართე". UNDO for the widening: set the two ids again.
