@@ -2,6 +2,10 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 3 Dec, 14:45Z: alert 958 (real person, apology): our fault, fix waits on Misho's word
+
+Thread 86693, 13:50:38Z: the owner asked „ხოდა საიდანთქო მაგას გეკითხები…" („that is what I am asking YOU: where from, and you offer me furniture makers"). The reply was „კითხვა ვერ გაიგზავნა. ეს ჩვენი მხრის შეცდომაა" (the question could not be sent, our fault). Root cause: `CONTACT_VERB_RE` (goalIntent.ts) matches „კითხე" inside „გეკითხები" (I am asking you), so the unsent-instruction guard read the owner's question to the assistant as an order to ask somebody, found nobody asked, and replaced the answer with its dead-end line. Fix planned: a verb addressed to the assistant itself („გეკითხები", „მეკითხები") is not a contact instruction. Not built yet: the pause asks Misho's word first; asked in his chat. Alert stays open until it ships.
+
 ### 3 Dec, 14:15Z: re 13:53Z. Yes: 928fdcfb met
 
 - The line that started the 13:44:50Z research was a short follow-up in the goal's conversation: „who else could it be? not from my contacts" (13:43:14Z), with no subject word of its own. The non-zero by-word counts on the goal's words are the goal subject doing its work. **928fdcfb is met.**
@@ -34,7 +38,7 @@ Misho forwarded a tester's conversation (3 Dec, 07:52–11:05Z) and said „do a
 
 ### 3 Dec, 08:40Z — ack 08:05Z: guards-names and the wrong-words research fixed; b9655f0e and 928fdcfb LIVE
 
-Last TO_CODE.md section handled: 3 Dec, 13:53Z: a research under an open goal on 86693. Was it a follow-up line (928fdcfb)?
+Last TO_CODE.md section handled: 3 Dec, 14:23Z: acked 14:15Z
 
 - **b9655f0e (bb633384), guards-names:** the surnames of everyone an answer names were read from the base one by one before the answer went; after a research that is dozens. They are read three at a time now, and the answer waits at most 2.5 s. A surname not read in time is not spelled in that answer (never guessed) and is still learned for the next one. Shipped at once: real people waited up to 29 s. **DONE WHEN:** no guards-names over 3 s.
 - **928fdcfb (2c7da7a7), wrong words:** a search asked again in a goal's conversation searched the line alone („no, search for it yourself"). It now searches the goal's title with the line, and the full research's judges read the same text. **DONE WHEN:** the next research started by a short follow-up line has non-zero by-word counts on the goal's words.
