@@ -7024,3 +7024,17 @@ A CANDIDATE, OR SOMEONE WHO MAY KNOW ONE (Misho, 2 Dec).
 ```
 - **Amended, 2 Dec ~14:40Z** (Misho, his chat: „ლიკამ გადაამოწმა ახლა და ისევ არ უთხრა რომ შეიძლება ეს იცნობდესო"; Lika's wine-shop manager answer offered a sommelier with no kind said): every person now starts with a label, „კანდიდატი:" only when the findings show every part of the ask, else „შეიძლება იცნობდეს კანდიდატს:", and when unsure the second. Accounts unchanged (Misho, Lika). **UNDO:** PUT both blocks with the text above (the first version), exactly.
 - **Widened, 2 Dec ~14:45Z:** to everyone (`enabled_for_user_ids: []`), on Misho's word in his chat: „ყველასთვის ჩართე". UNDO for the widening: set the two ids again.
+
+## 139 · PROMPT: CANDIDATES BEFORE ROUTES, AND THE LINKS ASKED FOR (Misho, his chat, 3 Dec ~11:50Z, on Giorgi's interior-designer conversation: „კი გააკეთე სამივე")
+- **Why:** the research found four designers, but the answer gave only a route question ("shall I ask Tornike's assistant to find out from Rati whom he recommends?"); the owner saw the designers only two hours later, by asking. Asked for their work, the answer said "here are the links" and gave none (the server half of that is code, 3 Dec).
+- **What:** two new blocks, `answer_candidates_before_routes_gpt` (model gpt) and `answer_candidates_before_routes` (model claude), modes task_step and quick_answer, sort 100, the same text (below).
+- **Who:** first the reporting tester's and Misho's accounts (`enabled_for_user_ids`, two ids, not written here); everyone once an answer shows it works.
+- **UNDO:** `PUT /admin/prompt-blocks/answer_candidates_before_routes_gpt {"enabled":false}` and `PUT /admin/prompt-blocks/answer_candidates_before_routes {"enabled":false}`.
+
+Text:
+```
+CANDIDATES BEFORE ROUTES (Misho, 3 Dec).
+1. When the findings hold people or companies who ARE what the owner asked for, the answer names them first, each with its label and why, before any route or next step.
+2. Never answer with only a route or a question ("Shall I ask X to find out who they recommend?") while the findings hold candidates. Give the candidates; the route or question comes after them, as the last paragraph.
+3. When the owner asks to see their work, a portfolio or a link, give the page address you found for each, written out in full.
+```
