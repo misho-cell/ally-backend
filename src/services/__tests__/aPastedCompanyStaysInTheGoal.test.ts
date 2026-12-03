@@ -11,7 +11,7 @@ describe('an item added to a goal’s conversation stays in that goal (#8616)', 
   const handler = chat.slice(chat.indexOf("case 'create_task': {"));
 
   it('refuses a second goal in an occupied conversation unless the owner said it is separate', () => {
-    expect(handler).toContain("if (occupied !== null && input['separate'] !== true) {");
+    expect(handler).toContain('if (occupied !== null && !separate) {');
     expect(handler.indexOf('next: SAME_CONVERSATION_GOAL_NEXT')).toBeLessThan(
       handler.indexOf('let goalThreadId = threadId;'),
     );

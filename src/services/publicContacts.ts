@@ -72,6 +72,21 @@ export function withoutPublicContacts(value: unknown, field: string | null = nul
   );
 }
 
+/**
+ * Giorgi, 3 Dec (thread 86627): „can you show me their work?", then „so where
+ * is the link?". Both answers said „here are the links" and carried none: the
+ * run searched nothing new, so no web step was marked `public_contacts`, and
+ * every sentence holding a link was cut. A link the owner asks for in their own
+ * words is asked for: a link, a site, a portfolio, or the work itself.
+ */
+const ASKED_FOR_LINKS_RE =
+  /ბმულ|ლინკ|საიტ|ვებ-?გვერდ|პორტფოლიო|ნამუშევ|\blinks?\b|\bwebsites?\b|\bsites?\b|\burls?\b|portfolio|their work|ссылк|сайт|портфолио/iu;
+
+/** Pure: whether the owner's own line asks for links (a site, a portfolio, the work). */
+export function ownerAskedForLinks(line: string): boolean {
+  return ASKED_FOR_LINKS_RE.test(line);
+}
+
 /** Whether a web step was asked for public contact details. */
 export function askedForPublicContacts(input: Readonly<Record<string, unknown>>): boolean {
   return input[PUBLIC_CONTACTS_PARAM] === true;
