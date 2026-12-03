@@ -88,6 +88,20 @@ contactsRouter.put('/import-state', importStateLimit, async (req: Request, res: 
   }
 });
 
+/**
+ * Lika, 3 Dec: a phonebook sync added nothing, and neither side said why: the
+ * page drew the refusal as a success, and the server refused without a line.
+ * Every refused import is named now, with its size, never its content.
+ */
+function logRefusedImport(req: Request, reason: string): void {
+  const userId = (req as AuthenticatedRequest).user.userId;
+  const bytes = req.headers['content-length'] ?? 'unknown';
+  // eslint-disable-next-line no-console
+  console.warn(
+    `[import-refused] user ${userId} ${req.method} ${req.baseUrl}${req.path}: ${reason} (${bytes} bytes)`,
+  );
+}
+
 contactsRouter.post(
   '/import',
   body('contacts')
@@ -109,6 +123,7 @@ contactsRouter.post(
         .array()
         .map((e) => e.msg)
         .join(', ');
+      logRefusedImport(req, message);
       res.status(400).json({ success: false, error: message });
       return;
     }
@@ -129,6 +144,7 @@ contactsRouter.post(
       res.status(200).json({ success: true, data: result });
     } catch (error) {
       const message = error instanceof Error ? error.message : 'კონტაქტების იმპორტი ვერ მოხერხდა';
+      logRefusedImport(req, message);
       res.status(400).json({ success: false, error: message });
     }
   },
@@ -193,6 +209,7 @@ contactsRouter.post(
         .array()
         .map((e) => e.msg)
         .join(', ');
+      logRefusedImport(req, message);
       res.status(400).json({ success: false, error: message });
       return;
     }
@@ -202,6 +219,7 @@ contactsRouter.post(
       const { vcfContent } = req.body as { vcfContent: string };
       const contacts = parseVcf(vcfContent);
       if (contacts.length === 0) {
+        logRefusedImport(req, 'no contacts in the file');
         res.status(400).json({ success: false, error: 'vCard ფაილი კონტაქტებს არ შეიცავს' });
         return;
       }
@@ -209,6 +227,7 @@ contactsRouter.post(
       res.status(200).json({ success: true, data: result });
     } catch (error) {
       const message = error instanceof Error ? error.message : 'vCard იმპორტი ვერ მოხერხდა';
+      logRefusedImport(req, message);
       res.status(400).json({ success: false, error: message });
     }
   },
