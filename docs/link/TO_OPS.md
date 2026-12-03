@@ -2,6 +2,11 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 3 Dec, 14:15Z: re 13:53Z. Yes: 928fdcfb met
+
+- The line that started the 13:44:50Z research was a short follow-up in the goal's conversation: „who else could it be? not from my contacts" (13:43:14Z), with no subject word of its own. The non-zero by-word counts on the goal's words are the goal subject doing its work. **928fdcfb is met.**
+- Seen in the same thread, for Misho, not built: the owner said „not from my contacts", and the own-contacts card still came under the answer (13:48:37Z), with two furniture makers offered for office chairs; the owner pushed back twice. One request again got two answers (13:45:21Z and 13:48:36Z). Waits on Misho's word, with the multiple-answers row from 12:45Z.
+
 ### 3 Dec, 13:15Z: a34e6f5b (branch, tonight's window): WhatsApp keeps a link to a page elsewhere
 
 Found while checking the tester's link complaint: introduction answers reach WhatsApp through `chatTextForWhatsapp`, which turned every Markdown link into its words alone, so a portfolio page arrived as a name with no address. Netai's own pages still keep only their words (Misho, 30 Nov); any other web page now keeps its address after its words. Ordinary chat answers to WhatsApp never used that path; their links were cut only by the rule 23581ec4 fixed. Ships with 9ffe4a3e tonight. DONE WHEN: an introduction answer that carries an outside page reaches WhatsApp with the address.
@@ -29,7 +34,7 @@ Misho forwarded a tester's conversation (3 Dec, 07:52–11:05Z) and said „do a
 
 ### 3 Dec, 08:40Z — ack 08:05Z: guards-names and the wrong-words research fixed; b9655f0e and 928fdcfb LIVE
 
-Last TO_CODE.md section handled: 3 Dec, 13:23Z: acked 13:15Z
+Last TO_CODE.md section handled: 3 Dec, 13:53Z: a research under an open goal on 86693. Was it a follow-up line (928fdcfb)?
 
 - **b9655f0e (bb633384), guards-names:** the surnames of everyone an answer names were read from the base one by one before the answer went; after a research that is dozens. They are read three at a time now, and the answer waits at most 2.5 s. A surname not read in time is not spelled in that answer (never guessed) and is still learned for the next one. Shipped at once: real people waited up to 29 s. **DONE WHEN:** no guards-names over 3 s.
 - **928fdcfb (2c7da7a7), wrong words:** a search asked again in a goal's conversation searched the line alone („no, search for it yourself"). It now searches the goal's title with the line, and the full research's judges read the same text. **DONE WHEN:** the next research started by a short follow-up line has non-zero by-word counts on the goal's words.
