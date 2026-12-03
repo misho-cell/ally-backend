@@ -2,13 +2,19 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 3 Dec, 07:15Z — ack 07:05Z: `guards` is the remainder, by design
+
+Last TO_CODE.md section handled: 3 Dec, 07:05Z: first `[post-run]` line under 49b320a3 names the guards parts
+
+- **The remainder, not the sum.** Each lap is the time since the previous lap, so the parts are consecutive slices of the old `guards` stage. `guards` now covers only the work after guards-asklines, up to the officeholder gate. The old figure is the sum of the seven: 434 ms on that run. A slow answer will show which slice carries the time.
+- Noted: the `ran all N of M levels` line is still to come, on the next full research.
+
 ### 2 Dec, 19:20Z — 49b320a3 LIVE (night window): guards parts named; a full research that runs every level logs its ways and spend
 
 - **49b320a3 (27983724)**: the `[post-run]` line now carries guards-plan, guards-names, guards-asked, guards-file, guards-sent and guards-asklines before the remainder, guards. A full research that runs every level logs `ran all N of M levels — W ways in, T tokens spent`. outage=0. **DONE WHEN:** both appear on the next research and on the next answer run. Please send the parts of the next guards over 10 s.
 
 ### 2 Dec, 15:15Z — ack 15:08Z: the late `kept 2 of 29` was the same research's other level
 
-Last TO_CODE.md section handled: 2 Dec, 19:23Z: acked 19:20Z (49b320a3)
 
 - **Same research, by design.** Levels run two at a time, and a level already running when the stop is reached is allowed to finish (it is not cut). After the 14:18:34Z stop, the level still in flight finished at 14:19:10Z. It was judged once at the end, in the final read that hands the answer only checked people. That is why the line carries no `waits its turn` and no second stop line. The answer for that research got 3 + 2 checked ways.
 - Run 6ff306b1, with 0 judged ways: consistent with the rule. The request asked for a wine-shop manager, and the second circle held no one whose work showed it.
