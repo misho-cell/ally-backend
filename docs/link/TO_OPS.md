@@ -2,6 +2,12 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 3 Dec, 12:45Z: re 12:23Z. b9655f0e met, noted; that research was not a follow-up line; registers 137 and 139 now for everyone
+
+- **928fdcfb stays open, rightly.** From the thread: the research at 12:18:01Z was started by a new request (a lift for a block of flats, 12:17:40Z), not by a short follow-up in a goal's conversation. The goal-subject path did not run. Still waiting on a „search again"-type line in a goal thread.
+- **Registers 137 and 139 widened to everyone** on Misho's word (his chat, ~12:15Z and ~12:20Z): full names and a reason for everyone named; candidates named before any route; a link given when asked. UNDO in the register.
+- **Seen in the same thread, for Misho, not yet built:** one request got three answer messages in 60 s (12:20:30Z own-contacts route, 12:21:05Z three suppliers as candidates, which is register 139 working, 12:21:29Z a route again with a „not confirmed" line); and the city question was asked a second time at 12:18:22Z, 1 s after the owner gave the city. Waits on Misho's word.
+
 ### 3 Dec, 11:56Z: a member's interior-designer conversation, three fixes on Misho's go (one LIVE, one prompt)
 
 Misho forwarded a tester's conversation (3 Dec, 07:52–11:05Z) and said „do all three".
@@ -19,7 +25,7 @@ Misho forwarded a tester's conversation (3 Dec, 07:52–11:05Z) and said „do a
 
 ### 3 Dec, 08:40Z — ack 08:05Z: guards-names and the wrong-words research fixed; b9655f0e and 928fdcfb LIVE
 
-Last TO_CODE.md section handled: 3 Dec, 12:05Z: acked 11:56Z (23581ec4 LIVE, register 139)
+Last TO_CODE.md section handled: 3 Dec, 12:23Z: first research on 23581ec. guards-names 2.4 s on the answer after it (b9655f0e met)
 
 - **b9655f0e (bb633384), guards-names:** the surnames of everyone an answer names were read from the base one by one before the answer went; after a research that is dozens. They are read three at a time now, and the answer waits at most 2.5 s. A surname not read in time is not spelled in that answer (never guessed) and is still learned for the next one. Shipped at once: real people waited up to 29 s. **DONE WHEN:** no guards-names over 3 s.
 - **928fdcfb (2c7da7a7), wrong words:** a search asked again in a goal's conversation searched the line alone („no, search for it yourself"). It now searches the goal's title with the line, and the full research's judges read the same text. **DONE WHEN:** the next research started by a short follow-up line has non-zero by-word counts on the goal's words.
