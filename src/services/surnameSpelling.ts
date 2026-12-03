@@ -96,18 +96,53 @@ async function countsOf(candidates: readonly string[]): Promise<Map<string, numb
 }
 
 /** Learns the Georgian spelling of each word not learned yet. A failed read learns nothing. */
-export async function learnSurnameSpellings(words: readonly string[]): Promise<void> {
-  const todo = [...new Set(words.map((w) => w.toLowerCase()))].filter((w) => !learned.has(w));
-  for (const word of todo) {
-    try {
-      const spelling = bestSpelling(await countsOf(surnameCandidates(word)));
-      if (learned.size >= MAX_LEARNED) learned.clear();
-      learned.set(word, spelling);
-    } catch (err) {
-      // eslint-disable-next-line no-console
-      console.warn('[surname-spelling] not read:', (err as Error).message);
-    }
+/**
+ * Ops, 3 Dec: after a full research an answer names dozens of people, and
+ * their surnames were read one by one before the answer could go: 10 to 29 s
+ * of the post-run guards. They are read a few at a time now, and the answer
+ * waits at most LEARN_BUDGET_MS; a surname not read by then stays unspelled in
+ * this answer (it is never guessed) and is still learned for the next.
+ */
+const LEARN_AT_ONCE = 3;
+export const LEARN_BUDGET_MS = 2_500;
+
+async function learnOne(word: string): Promise<void> {
+  try {
+    const spelling = bestSpelling(await countsOf(surnameCandidates(word)));
+    if (learned.size >= MAX_LEARNED) learned.clear();
+    learned.set(word, spelling);
+  } catch (err) {
+    // eslint-disable-next-line no-console
+    console.warn('[surname-spelling] not read:', (err as Error).message);
   }
+}
+
+async function learnAll(todo: readonly string[]): Promise<void> {
+  let next = 0;
+  const worker = async (): Promise<void> => {
+    while (next < todo.length) {
+      const word = todo[next];
+      next += 1;
+      await learnOne(word);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(LEARN_AT_ONCE, todo.length) }, worker));
+}
+
+/** Learns the words' spellings, waiting at most `budgetMs`; the rest go on learning behind. Never throws. */
+export async function learnSurnameSpellings(
+  words: readonly string[],
+  budgetMs: number = LEARN_BUDGET_MS,
+): Promise<void> {
+  const todo = [...new Set(words.map((w) => w.toLowerCase()))].filter((w) => !learned.has(w));
+  if (todo.length === 0) return;
+  let timer: NodeJS.Timeout | undefined;
+  const budget = new Promise<void>((resolve) => {
+    timer = setTimeout(resolve, budgetMs);
+    timer.unref();
+  });
+  await Promise.race([learnAll(todo), budget]);
+  if (timer !== undefined) clearTimeout(timer);
 }
 
 /** What was learned for this word: its Georgian spelling, or null when none is known. */
