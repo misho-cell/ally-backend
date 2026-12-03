@@ -22,8 +22,17 @@ describe('an answer in WhatsApp', () => {
     );
   });
 
-  it('keeps only the words of any other link, and bold the WhatsApp way', () => {
+  it('keeps only the words of a link to Netai, and bold the WhatsApp way', () => {
     expect(chatTextForWhatsapp('**ნახე** [აქ](https://www.netai.guru/chat/1)')).toBe('*ნახე* აქ');
+  });
+
+  it('keeps the address of a page elsewhere after its words (Giorgi, 3 Dec)', () => {
+    expect(
+      chatTextForWhatsapp('ნია მგელაძე: [სახლი ტაბახმელაში](https://www.homeis.ge/tabakhmela/)'),
+    ).toBe('ნია მგელაძე: სახლი ტაბახმელაში: https://www.homeis.ge/tabakhmela/');
+    expect(chatTextForWhatsapp('[https://designme.ge/](https://designme.ge/)')).toBe(
+      'https://designme.ge/',
+    );
   });
 
   it('is what WhatsApp is sent in place of the notice', () => {
