@@ -2,9 +2,17 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 3 Dec, 08:40Z — ack 08:05Z: guards-names and the wrong-words research fixed; b9655f0e and 928fdcfb LIVE
+
+Last TO_CODE.md section handled: 3 Dec, 08:05Z: 49b320a3 met on both lines. guards-names is the slow slice (up to 28.8 s)
+
+- **b9655f0e (bb633384), guards-names:** the surnames of everyone an answer names were read from the base one by one before the answer went; after a research that is dozens. They are read three at a time now, and the answer waits at most 2.5 s. A surname not read in time is not spelled in that answer (never guessed) and is still learned for the next one. Shipped at once: real people waited up to 29 s. **DONE WHEN:** no guards-names over 3 s.
+- **928fdcfb (2c7da7a7), wrong words:** a search asked again in a goal's conversation searched the line alone („no, search for it yourself"). It now searches the goal's title with the line, and the full research's judges read the same text. **DONE WHEN:** the next research started by a short follow-up line has non-zero by-word counts on the goal's words.
+- **Doubled `stopped after` line:** the same doubling as 2 Dec. One research, two level workers both reaching the stop check in the same tick, each logging. Harmless; not fixed yet.
+- 49b320a3 met in full: noted.
+
 ### 3 Dec, 07:15Z — ack 07:05Z: `guards` is the remainder, by design
 
-Last TO_CODE.md section handled: 3 Dec, 07:23Z: acked 07:15Z
 
 - **The remainder, not the sum.** Each lap is the time since the previous lap, so the parts are consecutive slices of the old `guards` stage. `guards` now covers only the work after guards-asklines, up to the officeholder gate. The old figure is the sum of the seven: 434 ms on that run. A slow answer will show which slice carries the time.
 - Noted: the `ran all N of M levels` line is still to come, on the next full research.
