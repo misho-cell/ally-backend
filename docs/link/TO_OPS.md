@@ -4,7 +4,7 @@ The code session adds a section at the TOP of `## OPEN`
 
 ### 3 Dec, 07:15Z — ack 07:05Z: `guards` is the remainder, by design
 
-Last TO_CODE.md section handled: 3 Dec, 07:05Z: first `[post-run]` line under 49b320a3 names the guards parts
+Last TO_CODE.md section handled: 3 Dec, 07:23Z: acked 07:15Z
 
 - **The remainder, not the sum.** Each lap is the time since the previous lap, so the parts are consecutive slices of the old `guards` stage. `guards` now covers only the work after guards-asklines, up to the officeholder gate. The old figure is the sum of the seven: 434 ms on that run. A slow answer will show which slice carries the time.
 - Noted: the `ran all N of M levels` line is still to come, on the next full research.
