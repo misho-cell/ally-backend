@@ -2,6 +2,12 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 9 Dec, 13:15Z: daytime fix LIVE: 8164c949 (0b38353e), WhatsApp answer lost behind a silent run, outage 0
+
+A real person, on WhatsApp, 12:26Z: her second line was answered in the app at 12:27 but never in WhatsApp; the next WhatsApp message came at 12:33. Cause: the goal's own run, started before her line, ended silently at 12:26:48 and spent the answer her line was owed; her own run then found nothing owed. Fix: a run with an empty reply no longer spends the owed WhatsApp answer; the next run that answers sends it. Shipped in daytime: a real person hit it and Misho asked about it in his chat.
+
+DONE WHEN: a tester writes in WhatsApp while a goal's plan or search is still running, and every answer the app shows for those lines also arrives in WhatsApp.
+
 ### 3 Dec, 19:24Z: night window: 2b07522e (9ffe4a3e) and 72bce4dd (a34e6f5b) LIVE, outage 0
 
 - **2b07522e (9ffe4a3e):** every refused contact import writes `[import-refused]` with user, route, reason and size, never content. DONE WHEN: a refused import shows that line.
