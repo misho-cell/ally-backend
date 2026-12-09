@@ -237,6 +237,11 @@ export async function deliverOwedWhatsappReply(
   const key = owedKey(userId, threadId);
   const owed = owedReplies.get(key);
   if (owed === undefined) return;
+  // 9 Dec: a goal's own run, started before the person's WhatsApp line, ended
+  // silently and spent the answer that line was owed; the person's own run,
+  // which did answer, then found nothing owed. A run that says nothing leaves
+  // the owed answer to the next run that does.
+  if (reply.trim() === '' && owed.until >= now) return;
   owedReplies.delete(key);
   if (owed.until < now || reply.trim() === '') return;
   try {

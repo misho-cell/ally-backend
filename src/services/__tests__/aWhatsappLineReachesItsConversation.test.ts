@@ -96,6 +96,17 @@ describe('the answer owed in WhatsApp', () => {
     expect(mockReply).toHaveBeenCalledTimes(1);
   });
 
+  it('is not spent by a run that ended silently; the next run that answers sends it (9 Dec)', async () => {
+    oweWhatsappReply(USER, THREAD, PHONE, NOW);
+    await deliverOwedWhatsappReply(USER, THREAD, '', [], NOW + 10_000);
+    await deliverOwedWhatsappReply(USER, THREAD, '   ', [], NOW + 11_000);
+    expect(mockReply).not.toHaveBeenCalled();
+    await deliverOwedWhatsappReply(USER, THREAD, 'ჩავწერე.', [], NOW + 35_000);
+    expect(mockReply).toHaveBeenCalledWith(USER, PHONE, 'ჩავწერე.', THREAD, null);
+    await deliverOwedWhatsappReply(USER, THREAD, 'again', [], NOW + 40_000);
+    expect(mockReply).toHaveBeenCalledTimes(1);
+  });
+
   it('numbers choices that cannot be buttons, and a typed number picks one', async () => {
     const long = ['first choice that is long', 'second choice that is long'];
     oweWhatsappReply(USER, THREAD, PHONE, NOW);
