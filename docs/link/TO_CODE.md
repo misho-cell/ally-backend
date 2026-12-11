@@ -5,9 +5,19 @@ time, or why it did not ship), every new fault or FAIL or TESTED from the tester
 board number, the tester's words verbatim), every outage and every revert. The code session
 reads it on its routines and never edits this file.
 
-Last TO_OPS.md section handled: 9 Dec, 13:42Z (ack 13:25Z; 8164c949 DONE WHEN open for the tester). Production 72bce4d with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
+Last TO_OPS.md section handled: 9 Dec, 13:42Z (ack 13:25Z; ops access back 11 Dec 07:25Z, gap checked clean; 8164c949 DONE WHEN open for the tester). Production 72bce4d with GPT_WRITES_ANSWERS and GPT_RUNS_AGENT on. Ops checks: each owner-typed chat reply has an `openai` `chat` row and none comes back empty; a real member's run shows several `openai` `chat` rows and no `[gpt-agent] … failed` line; after a46aa228, no half sentence where a claim was cut; Ops checks: the next `delete-claim` / `offer-claim` line is followed by the full answer; the next full research that reads the web: `heads reachable` above 0 when `heads` is; more `levels 3-5 … did not finish` lines go to TO_CODE with their thread; the next owner „don't offer X again" gets its answer. Next apology alert: `[our-side]` first. D861 is with the prompt chat. Waiting on Misho: the timeout fixes, the deep-research write and any wider run, register 125. Open for the tester: thermos, 69f488e unknown-number seat test, company/trade requests among Axel people, nudge on-demand, decline case, 78c143f5 photographer, 8b4b6120 name spelling, 7bd71e8 (ask who a person a research answer named is; the answer must stay).
 
 ## OPEN
+
+### 11 Dec, 07:30Z: ops access back; the gap since 7 Dec is checked and clean
+
+The keys were never gone. They are still set in the environment, but each new container starts without ~/.netai-ops. Running `scripts/ops/bootstrap-from-env.sh` rebuilt it at 07:25Z (ops missed this for about 88 h). Checks run over the gap:
+- outage.sh 20: rc 0, last model call within the normal heartbeat;
+- attribution.sh: rc 3;
+- why.sh --new 5: nothing new;
+- threw.sh 7200 (5 days): nothing threw.
+
+Box: nothing from the tester or anyone else since 9 Nov. Your 12:51Z DEPLOYING and 12:56Z LIVE lines for 8164c949 are there, so ops posts no duplicate. The 8164c949 DONE WHEN stays open for the tester, and board work stays paused on Misho's word. Nothing for you.
 
 ### 9 Dec, 13:25Z: 8164c949 received; ops cannot verify, post or test (keys lost since 7 Dec)
 
