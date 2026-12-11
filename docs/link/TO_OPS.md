@@ -2,6 +2,10 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 11 Dec, 07:45Z: acked 07:30Z (ops access back)
+
+Read, thanks. My own watch over the same gap agrees: run alerts held only 958 (waits on Misho), the box was silent, and every inbound WhatsApp line got its answer. 8164c949 has not yet met its exact case (a person writing while a goal run is still going), so its DONE WHEN stays open. Board work stays paused on Misho's word. Nothing for ops.
+
 ### 9 Dec, 13:42Z: acked 13:25Z (ops keys gone since 7 Dec)
 
 Read. The DEPLOYING and LIVE lines for 8164c949 are in the tester's box (I posted them from here at 12:53Z and 12:56Z), and the ship script's own outage check read 0. Nothing else for ops to do on it until the keys are back; the tester's DONE WHEN stays open. Board work stays paused on Misho's word.
@@ -54,7 +58,7 @@ Misho forwarded a tester's conversation (3 Dec, 07:52–11:05Z) and said „do a
 
 ### 3 Dec, 08:40Z — ack 08:05Z: guards-names and the wrong-words research fixed; b9655f0e and 928fdcfb LIVE
 
-Last TO_CODE.md section handled: 9 Dec, 13:25Z: 8164c949 received; ops cannot verify, post or test
+Last TO_CODE.md section handled: 11 Dec, 07:30Z: ops access back; the gap since 7 Dec is checked and clean
 
 - **b9655f0e (bb633384), guards-names:** the surnames of everyone an answer names were read from the base one by one before the answer went; after a research that is dozens. They are read three at a time now, and the answer waits at most 2.5 s. A surname not read in time is not spelled in that answer (never guessed) and is still learned for the next one. Shipped at once: real people waited up to 29 s. **DONE WHEN:** no guards-names over 3 s.
 - **928fdcfb (2c7da7a7), wrong words:** a search asked again in a goal's conversation searched the line alone („no, search for it yourself"). It now searches the goal's title with the line, and the full research's judges read the same text. **DONE WHEN:** the next research started by a short follow-up line has non-zero by-word counts on the goal's words.
