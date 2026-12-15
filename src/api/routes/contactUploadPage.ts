@@ -19,6 +19,12 @@ const PAGE_STYLE = `
   button { width: 100%; padding: 14px; font-size: 16px; font-weight: 600; border: 0;
            border-radius: 14px; background: #5C8B68; color: #fff; }
   button:disabled { opacity: 0.6; }
+  a.button { display: block; box-sizing: border-box; text-align: center; text-decoration: none;
+             padding: 14px; margin-bottom: 10px; font-size: 16px; font-weight: 600;
+             border-radius: 14px; background: #5C8B68; color: #fff; }
+  .way { margin-bottom: 18px; }
+  .hint { font-size: 13px; margin: 0; }
+  details summary { color: #6E7268; font-size: 14px; margin-bottom: 12px; cursor: pointer; }
   .status { margin-top: 16px; font-size: 15px; }
 `;
 
@@ -41,15 +47,77 @@ ${script}
 </html>`;
 }
 
-export function renderUploadPage(postPath: string): string {
-  const body = `
-<h1>კონტაქტების ატვირთვა</h1>
-<p>აირჩიე კონტაქტების ფაილი (.vcf). ის პირდაპირ Netai-ში მოდის, ჩატს არ გადის.<br>
-Choose your contacts file (.vcf). It goes straight to Netai, never through the chat.</p>
+/** The one-tap ways in this page offers besides the file; each null until set up. */
+export interface UploadWays {
+  /** Starts Google's consent for this link. */
+  readonly googlePath: string | null;
+  /** The iPhone Shortcut: added once from iCloud, then run with this link as its input. */
+  readonly shortcut: { readonly installUrl: string; readonly runUrl: string } | null;
+}
+
+const NO_WAYS: UploadWays = { googlePath: null, shortcut: null };
+
+function shortcutBlock(shortcut: UploadWays['shortcut']): string {
+  if (shortcut === null) return '';
+  return `
+<div id="iphone" class="way" hidden>
+<a class="button" href="${escapeAttr(shortcut.installUrl)}">1. დაამატე Shortcut · Add the Shortcut</a>
+<a class="button" href="${escapeAttr(shortcut.runUrl)}">2. გაუშვი · Run it</a>
+<p class="hint">პირველად ჯერ დაამატე, მერე გაუშვი. iPhone ნებართვას გკითხავს: დააჭირე „Allow".<br>
+The first time, add it, then run it. When the iPhone asks, tap Allow.</p>
+</div>`;
+}
+
+function googleBlock(googlePath: string | null): string {
+  if (googlePath === null) return '';
+  return `
+<div class="way">
+<a class="button" href="${escapeAttr(googlePath)}">შემოიტანე Google-იდან · Bring them from Google</a>
+<p class="hint">ერთი თანხმობა და ყველა კონტაქტი შემოვა.<br>One consent and every contact comes in.</p>
+</div>`;
+}
+
+function fileBlock(oneTapOffered: boolean): string {
+  const field = `
 <input id="file" type="file" accept=".vcf,text/vcard,text/x-vcard">
-<button id="send">ატვირთვა · Upload</button>
+<button id="send">ატვირთვა · Upload</button>`;
+  if (!oneTapOffered) {
+    return `
+<p>აირჩიე კონტაქტების ფაილი (.vcf). ის პირდაპირ Netai-ში მოდის, ჩატს არ გადის.<br>
+Choose your contacts file (.vcf). It goes straight to Netai, never through the chat.</p>${field}`;
+  }
+  return `
+<details><summary>ან კონტაქტების ფაილით (.vcf) · Or with a contacts file</summary>${field}
+</details>`;
+}
+
+function escapeAttr(value: string): string {
+  return value.replace(/&/gu, '&amp;').replace(/"/gu, '&quot;').replace(/</gu, '&lt;');
+}
+
+/** Shows the iPhone block on an iPhone; every other block shows everywhere. */
+const DEVICE_SCRIPT = `<script>
+(function () {
+  var iphone = document.getElementById('iphone');
+  if (iphone && /iPhone|iPad|iPod/.test(navigator.userAgent)) iphone.hidden = false;
+})();
+</script>`;
+
+export function renderUploadPage(postPath: string, ways: UploadWays = NO_WAYS): string {
+  const oneTapOffered = ways.googlePath !== null || ways.shortcut !== null;
+  const intro = oneTapOffered
+    ? `<p>Netai შენს კონტაქტებში ეძებს სწორ ადამიანებს. აირჩიე ყველაზე მარტივი გზა.<br>
+Netai searches your contacts for the right people. Pick the easiest way.</p>`
+    : '';
+  const body = `
+<h1>კონტაქტების ატვირთვა</h1>${intro}${shortcutBlock(ways.shortcut)}${googleBlock(ways.googlePath)}${fileBlock(oneTapOffered)}
 <div id="status" class="status" aria-live="polite"></div>`;
-  const script = `<script>
+  return page(body, DEVICE_SCRIPT + uploadScript(postPath));
+}
+
+/** Reads the chosen file in the browser and posts it to this link. */
+function uploadScript(postPath: string): string {
+  return `<script>
 (function () {
   var button = document.getElementById('send');
   var status = document.getElementById('status');
@@ -77,7 +145,29 @@ Choose your contacts file (.vcf). It goes straight to Netai, never through the c
   });
 })();
 </script>`;
-  return page(body, script);
+}
+
+export enum GoogleFailure {
+  Empty = 'empty',
+  Failed = 'failed',
+}
+
+/** After Google: how many came in, and that the member can go back to the chat. */
+export function renderGoogleDonePage(count: number): string {
+  return page(`<h1>მივიღე ${count} კონტაქტი</h1>
+<p>იტვირთება ფონურად. შეგიძლია ჩატში დაბრუნდე, Netai იქ მოგწერს, როცა მზად იქნება.<br>
+Got ${count} contacts. They load in the background; Netai writes in the chat when they are in.</p>`);
+}
+
+/** Google gave nothing to import, or the member said no: the link still works. */
+export function renderGoogleFailedPage(backPath: string, reason: GoogleFailure): string {
+  const said =
+    reason === GoogleFailure.Empty
+      ? 'Google-ში ნომრიანი კონტაქტი ვერ ვიპოვე.<br>No contacts with a number were found in Google.'
+      : 'Google-იდან ვერ შემოვიტანე.<br>The contacts could not be brought from Google.';
+  return page(`<h1>ვერ მოხერხდა</h1>
+<p>${said}</p>
+<a class="button" href="${escapeAttr(backPath)}">სხვა გზით ცდა · Try another way</a>`);
 }
 
 export function renderClosedPage(): string {
