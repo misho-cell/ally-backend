@@ -3,6 +3,7 @@ import jwt from 'jsonwebtoken';
 import { query } from '../db/postgres/client';
 import { getOrCreateDefaultThread } from './threads.service';
 import { ConsentSource, hasWhatsappConsent, setWhatsappConsent } from './whatsappConsent.service';
+import { askForContactsOnce } from './whatsappContactsAsk.service';
 import {
   WHATSAPP_DEVICE,
   WhatsAppDirection,
@@ -278,6 +279,8 @@ export async function handleInboundMessage(message: InboundMessage): Promise<voi
     return;
   }
   await routeInboundLine(userId, message);
+  // Misho, 15 Dec: a member with no contacts yet is asked for them, once.
+  await askForContactsOnce(userId, message.from);
 }
 
 /** A member's line, after consent: answered held line, question, or its conversation. */

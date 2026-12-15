@@ -15,6 +15,8 @@ export const LINK_MINUTES = 30;
 const TOKEN_BYTES = 24;
 const QUERY_TIMEOUT_MS = 5_000;
 export const UPLOAD_PATH = '/contacts-upload';
+/** Misho, 15 Dec: the link Netai sends in WhatsApp waits a day, not half an hour. */
+export const WHATSAPP_LINK_MINUTES = 24 * 60;
 /** The import takes at most 500 new contacts a call; a 5,000-contact file needs ten. */
 const MAX_IMPORT_ROUNDS = 12;
 
@@ -34,13 +36,16 @@ function hashOf(token: string): string {
   return crypto.createHash('sha256').update(token).digest('hex');
 }
 
-export async function createUploadLink(userId: string): Promise<UploadLink> {
+export async function createUploadLink(
+  userId: string,
+  minutes: number = LINK_MINUTES,
+): Promise<UploadLink> {
   const token = crypto.randomBytes(TOKEN_BYTES).toString('base64url');
   const result = await query<{ expires_at: string }>(
     `INSERT INTO contact_upload_links (token_hash, user_id, expires_at)
      VALUES ($1, $2, NOW() + make_interval(mins => $3))
      RETURNING expires_at`,
-    [hashOf(token), Number(userId), LINK_MINUTES],
+    [hashOf(token), Number(userId), minutes],
     QUERY_TIMEOUT_MS,
   );
   return {
@@ -148,17 +153,27 @@ export function startImportInBackground(userId: string, vcf: string): UploadStar
  * check). If it fails, the link is given back for another try.
  */
 export async function startUploadThroughLink(token: string, vcf: string): Promise<UploadStarted> {
+  return startContactsThroughLink(token, parseVcf(vcf));
+}
+
+/**
+ * Contacts already read — from a file, or from Google (Misho, 15 Dec) — taken
+ * in through the link: the link is spent, the contacts load in the background.
+ */
+export async function startContactsThroughLink(
+  token: string,
+  contacts: ImportContact[],
+): Promise<UploadStarted> {
   const userId = await claimLink(token);
   if (userId === null) throw new UploadLinkClosedError('link used or expired');
-  const contacts = parseVcf(vcf);
   if (contacts.length === 0) {
     await releaseLink(token);
-    throw new EmptyVcfError('no contacts in the file');
+    throw new EmptyVcfError('no contacts to import');
   }
   void importAll(userId, contacts)
     .then(async (outcome) => {
       // eslint-disable-next-line no-console
-      console.log(`[contact-upload] ${outcome.inFile} in the file, ${outcome.imported} new`);
+      console.log(`[contact-upload] ${outcome.inFile} read, ${outcome.imported} new`);
       if (outcome.imported === 0) return;
       await tellContactsReceived(Number(userId)).catch((err: unknown) => {
         // eslint-disable-next-line no-console
