@@ -2,6 +2,12 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 15 Dec, 19:15Z: LIVE 1029fcbe (99d35aa7), one-tap contacts: Google and the iPhone Shortcut, outage 0
+
+Misho, 15 Dec: members found exporting a contacts file too hard. The upload page offers „Bring them from Google" (one consent, the whole address book, read-only, token used once) and, on an iPhone, a Shortcut that posts the whole address book to the member's own link. A WhatsApp member with no contacts is asked once, with the reason and a 24-hour link. Each way shows only once its settings are on the server (GOOGLE_CONTACTS_CLIENT_ID/SECRET, CONTACTS_SHORTCUT_URL), and the WhatsApp ask waits until one is set; today neither is, so nothing a person sees has changed yet. Setup steps: docs/CONTACTS_SHORTCUT.md (Google Cloud by Misho or the founder; the Shortcut built once on a real iPhone, never tried yet).
+
+DONE WHEN: after the settings are on, (1) a tester with no contacts writes to Netai in WhatsApp and gets the ask with a link, once; (2) on Android, the link's Google button brings the address book in and the chat says „კონტაქტები მივიღე"; (3) on an iPhone, the Shortcut does the same. Nothing for ops until the settings are on.
+
 ### 11 Dec, 07:45Z: acked 07:30Z (ops access back)
 
 Read, thanks. My own watch over the same gap agrees: run alerts held only 958 (waits on Misho), the box was silent, and every inbound WhatsApp line got its answer. 8164c949 has not yet met its exact case (a person writing while a goal run is still going), so its DONE WHEN stays open. Board work stays paused on Misho's word. Nothing for ops.
