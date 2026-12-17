@@ -3,6 +3,7 @@ import {
   NOTIFY_TEMPLATE,
   NOTIFY_TEMPLATE_V2,
   TEMPLATE_LANGUAGE,
+  WELCOME_CONTACTS_TEMPLATE,
   WELCOME_TEMPLATE,
 } from './whatsappChannel.service';
 
@@ -18,6 +19,7 @@ import {
 const NOTIFY_EXAMPLE = 'ნინომ გიპასუხა: კი, გაგაცნობ. https://www.netai.guru/chat/1';
 /** Misho, 30 Nov: no link to the site, the answer where the person writes. */
 const NOTIFY_V2_EXAMPLE = 'ნინომ გიპასუხა: კი, გაგაცნობ ლევანს.';
+const CONTACTS_LINK_EXAMPLE = 'https://api.netai.guru/contacts-upload/example';
 
 interface TemplateSpec {
   readonly name: string;
@@ -53,6 +55,17 @@ export const NETAI_TEMPLATES: readonly TemplateSpec[] = [
       'WhatsApp შეტყობინებების მიღება ჩართულია. Netai-ის ჩატში ახალი პასუხის მიღებისას ' +
       'WhatsApp-ზე შეგატყობინებთ. შეტყობინებების გამორთვა შეგიძლია Netai-ის პროფილიდან.',
     example: [],
+  },
+  {
+    name: WELCOME_CONTACTS_TEMPLATE,
+    category: 'UTILITY',
+    // Lika's wording, approved 17 Dec (Misho relayed it).
+    body:
+      'WhatsApp-ში შეტყობინებების მიღება ჩართულია.\n' +
+      'შენთვის საჭირო ადამიანების პოვნაში რომ დაგეხმარო, დაამატე შენი კონტაქტები ამ ბმულზე {{1}}\n' +
+      'შემდეგ აქვე მომწერე, რა გჭირდება.\n' +
+      'შეტყობინებების გამორთვა შეგიძლია Netai-ის პროფილიდან.',
+    example: [CONTACTS_LINK_EXAMPLE],
   },
 ];
 

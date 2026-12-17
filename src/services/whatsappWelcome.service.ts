@@ -2,6 +2,7 @@ import { query } from '../db/postgres/client';
 import {
   WhatsAppDirection,
   WhatsAppKind,
+  WELCOME_CONTACTS_TEMPLATE,
   paidTemplateMayGo,
   phoneOf,
   recordWhatsappMessage,
@@ -9,6 +10,7 @@ import {
   welcomeTemplate,
   whatsappChannelOn,
 } from './whatsappChannel.service';
+import { contactsLinkForWelcome, recordContactsAsked } from './whatsappContactsAsk.service';
 
 /**
  * Misho, 25 Oct (via the frontend): when a person turns WhatsApp on, Netai
@@ -55,6 +57,29 @@ async function markWelcomed(userId: number): Promise<void> {
   );
 }
 
+/**
+ * Misho, 17 Dec: a member with no contacts gets the welcome that asks for them,
+ * with their own link. Until Meta approves that template, or if it fails, the
+ * plain welcome goes, so turning WhatsApp on always opens the conversation.
+ */
+async function sendWelcome(userId: number, phone: string): Promise<string> {
+  const link = await contactsLinkForWelcome(userId).catch((): null => null);
+  if (link !== null) {
+    try {
+      const wamid = await sendTemplate(phone, WELCOME_CONTACTS_TEMPLATE, [link]);
+      await recordContactsAsked(userId);
+      return wamid;
+    } catch (err) {
+      // eslint-disable-next-line no-console
+      console.warn(
+        `[whatsapp] contacts welcome to ${userId} not sent, plain welcome instead:`,
+        (err as Error).message,
+      );
+    }
+  }
+  return sendTemplate(phone, welcomeTemplate(), []);
+}
+
 /** Sends the welcome to a person who has just turned WhatsApp on. Never throws. */
 export async function welcomeInWhatsapp(userId: number): Promise<WelcomeStatus> {
   if (!(await whatsappChannelOn())) return WelcomeStatus.ChannelOff;
@@ -63,7 +88,7 @@ export async function welcomeInWhatsapp(userId: number): Promise<WelcomeStatus> 
     const phone = await phoneOf(userId);
     if (phone === null) return WelcomeStatus.NoPhone;
     if (!(await paidTemplateMayGo(userId))) return WelcomeStatus.Capped;
-    const wamid = await sendTemplate(phone, welcomeTemplate(), []);
+    const wamid = await sendWelcome(userId, phone);
     await markWelcomed(userId);
     await recordWhatsappMessage(
       userId,

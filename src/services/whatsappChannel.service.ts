@@ -34,6 +34,12 @@ export const NOTIFY_TEMPLATE = 'netai_notify';
  */
 export const NOTIFY_TEMPLATE_V2 = 'netai_notify_v2';
 export const WELCOME_TEMPLATE = 'netai_welcome';
+/**
+ * Misho, 17 Dec: a member with no contacts yet is asked for them in the welcome
+ * itself, with their own link; Lika's wording. Until Meta approves it the plain
+ * welcome goes instead (whatsappWelcome.service).
+ */
+export const WELCOME_CONTACTS_TEMPLATE = 'netai_welcome_contacts';
 export const WHATSAPP_CHANNEL_FLAG = 'whatsapp_channel';
 const FLAG_TTL_MS = 30_000;
 /** The device a line typed in WhatsApp is posted from, so its answer is not mirrored back as a notice. */
