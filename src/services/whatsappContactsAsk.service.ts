@@ -55,6 +55,21 @@ function oneTapWayIsReady(): boolean {
   return googleContactsClient() !== null || contactsShortcut() !== null;
 }
 
+/**
+ * Misho, 17 Dec: the ask also rides in the welcome, when the member turns
+ * WhatsApp on. The member's own link when they should be asked, else null.
+ */
+export async function contactsLinkForWelcome(userId: number): Promise<string | null> {
+  if (!oneTapWayIsReady() || !(await shouldAsk(userId))) return null;
+  const link = await createUploadLink(String(userId), WHATSAPP_LINK_MINUTES);
+  return link.url;
+}
+
+/** Records that the welcome carried the ask, so the first line they write does not repeat it. */
+export async function recordContactsAsked(userId: number): Promise<void> {
+  await recordProductEvent(userId, CONTACTS_ASKED_EVENT);
+}
+
 /** Asks once for the member's contacts, inside the window they just opened. Never throws. */
 export async function askForContactsOnce(userId: number, phone: string): Promise<boolean> {
   try {

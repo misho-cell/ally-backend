@@ -69,17 +69,19 @@ describe("Netai's WhatsApp templates", () => {
         answer({
           data: [
             { name: 'netai_notify', status: 'APPROVED' },
+            { name: 'netai_notify_v2', status: 'APPROVED' },
             { name: 'netai_welcome', status: 'APPROVED' },
           ],
         }),
       )
-      .mockResolvedValueOnce(answer({ id: 't3' }))
+      .mockResolvedValueOnce(answer({ id: 't4' }))
       .mockResolvedValueOnce(
         answer({
           data: [
             { name: 'netai_notify', status: 'APPROVED' },
-            { name: 'netai_notify_v2', status: 'PENDING' },
+            { name: 'netai_notify_v2', status: 'APPROVED' },
             { name: 'netai_welcome', status: 'APPROVED' },
+            { name: 'netai_welcome_contacts', status: 'PENDING' },
           ],
         }),
       );
@@ -87,10 +89,19 @@ describe("Netai's WhatsApp templates", () => {
     const posted = fetchMock.mock.calls.filter((c) => c[1]?.method === 'POST');
     expect(posted).toHaveLength(1);
     const sent = JSON.parse(String(posted[0][1].body));
-    expect(sent.name).toBe('netai_notify_v2');
-    // Misho, 30 Nov: no link to the site in the new notice, nor in its example.
-    expect(JSON.stringify(sent)).not.toContain('netai.guru');
-    expect(state.templates.map((t) => t.status)).toEqual(['APPROVED', 'PENDING', 'APPROVED']);
+    expect(sent.name).toBe('netai_welcome_contacts');
+    expect(sent.category).toBe('UTILITY');
+    expect(state.templates.map((t) => t.status)).toEqual([
+      'APPROVED',
+      'APPROVED',
+      'APPROVED',
+      'PENDING',
+    ]);
+  });
+
+  it('keep the notice free of links to the site (Misho, 30 Nov)', () => {
+    const notice = NETAI_TEMPLATES.find((t) => t.name === 'netai_notify_v2');
+    expect(JSON.stringify(notice)).not.toContain('netai.guru');
   });
 
   it('are behind the admin login, the switch an admin flag', () => {
