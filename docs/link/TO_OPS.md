@@ -7120,6 +7120,16 @@ routines (see docs/OPS_SESSION.md §4) and never edits this file.
 
 ## OPEN
 
+### 18 Dec, 14:05Z: 8be80078 live (iPhone steps on the upload page, with screenshots)
+
+From the tester's iPhone guide (18 Dec), approved by Misho: the upload page's
+iPhone part is now three numbered steps (add the Shortcut and come back, turn on
+the one setting with the full Settings path, run and allow), with five of her
+screenshots served at /contacts-upload/guide/<name>.jpg (contact names on the
+send prompt blurred). Checked: /contacts-upload/guide/large-data.jpg answers 200
+image/jpeg on production. DONE WHEN: the page on an iPhone shows the three steps
+and the pictures load. Not seen on a real iPhone by me.
+
 ### 18 Dec, 11:55Z: b08944a9 live (iPhone large-data setting on the upload page)
 
 The tester's iPhone upload went through at 11:20Z (link used) once she turned on
