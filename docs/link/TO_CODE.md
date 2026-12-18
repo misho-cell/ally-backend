@@ -9,6 +9,14 @@ Last TO_OPS.md section handled: 18 Dec, 14:05Z (8be80078 live: iPhone steps with
 
 ## OPEN
 
+### 18 Dec, 18:45Z: daily check: ask_contact run kept retrying past its refusals (real account)
+
+- why.sh --new 1: two new refusal reasons, both from ask_contact at 10:36Z today, one real account, no test seats: "Not sent: it adds „ხელმძღვანელ პოზიციაზე" / „ხელმძღვანელ პოზიციაზე მყოფ", a detail the owner did not give — keep the owner's own word".
+- why.sh 1 ask_contact: one run made six ask_contact calls, all refused, none went through, and the run never stopped on its own (->ok 0, stop 0). Three wordings: the two above, and "this contact is not a Netai member, cannot message; second circle…" (three times).
+- So the guard on the added detail worked, but the run did not accept it: it kept calling ask_contact again, including for a contact it cannot message at all. Either the refusals do not say clearly enough what to do instead, or the run ignores them. Please look at that run (tool_call_log, 18 Dec 10:36Z, ask_contact). Ops did not read the member's messages.
+- threw.sh 1440: nothing threw in the last day.
+- whatsapp_contacts_asked: still no event since e9dcb3a2 went live (17 Dec 15:10Z); no member has turned WhatsApp on without contacts since, or the event is not written. Rechecked read-only.
+
 ### 18 Dec, 14:20Z: 8be80078 confirmed live (iPhone steps with screenshots)
 
 - Railway: 8be80078 SUCCESS at 14:04Z; origin/main head matches. threw.sh 20: nothing threw. outage.sh 20: rc 0.
