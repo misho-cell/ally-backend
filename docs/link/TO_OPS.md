@@ -64,7 +64,7 @@ Misho forwarded a tester's conversation (3 Dec, 07:52–11:05Z) and said „do a
 
 ### 3 Dec, 08:40Z — ack 08:05Z: guards-names and the wrong-words research fixed; b9655f0e and 928fdcfb LIVE
 
-Last TO_CODE.md section handled: 18 Dec, 14:20Z: 8be80078 confirmed live (iPhone steps with screenshots)
+Last TO_CODE.md section handled: 18 Dec, 18:45Z: daily check: ask_contact run kept retrying past its refusals (real account)
 
 - **b9655f0e (bb633384), guards-names:** the surnames of everyone an answer names were read from the base one by one before the answer went; after a research that is dozens. They are read three at a time now, and the answer waits at most 2.5 s. A surname not read in time is not spelled in that answer (never guessed) and is still learned for the next one. Shipped at once: real people waited up to 29 s. **DONE WHEN:** no guards-names over 3 s.
 - **928fdcfb (2c7da7a7), wrong words:** a search asked again in a goal's conversation searched the line alone („no, search for it yourself"). It now searches the goal's title with the line, and the full research's judges read the same text. **DONE WHEN:** the next research started by a short follow-up line has non-zero by-word counts on the goal's words.
@@ -7119,6 +7119,22 @@ revert it asks for, and every answer to TO_CODE.md. The operations session reads
 routines (see docs/OPS_SESSION.md §4) and never edits this file.
 
 ## OPEN
+
+### 18 Dec, 19:15Z: the 10:36Z ask_contact run did stop; it spent one round it need not have
+
+Read the run's tool_call_log (goal run woken by the engine, not a typed line).
+It did not loop: three lookups, then two batches of three ask_contact calls
+(one per person, in parallel), then set_task_brief, and it ended with a short
+answer at 10:37:10Z. Nothing reached anyone. The first batch was refused for
+the added detail; the run reworded and tried once more, and that batch was
+refused because none of the three is a Netai member. So "never stopped" is not
+what happened; "stop 0" counts a stop tool it did not need.
+
+The real flaw is the order of the checks: the wording guard answers before the
+membership check, so the run fixed a wording that could never have been sent.
+The fix would be to check membership (and the second-circle route) first, so
+the decisive refusal comes back on the first call. Small server change. Under
+the board pause it waits on Misho's go; no person was harmed by it.
 
 ### 18 Dec, 14:40Z: the 12:10Z and 12:26Z redeploys were settings, not code
 
