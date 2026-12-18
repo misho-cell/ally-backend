@@ -68,14 +68,12 @@ contactUploadRouter.use(rateLimit({ windowMs: WINDOW_MS, max: MAX_REQUESTS }));
 function waysFor(token: string): UploadWays {
   const linkPath = `${UPLOAD_PATH}/${token}`;
   const shortcut = contactsShortcut();
+  // Lika, 18 Dec: iOS reads "+" literally, so a space must be %20, never form-encoded.
   const runUrl =
     shortcut === null
       ? ''
-      : `shortcuts://run-shortcut?${new URLSearchParams({
-          name: shortcut.name,
-          input: 'text',
-          text: `${PUBLIC_BASE_URL}${linkPath}`,
-        }).toString()}`;
+      : `shortcuts://run-shortcut?name=${encodeURIComponent(shortcut.name)}` +
+        `&input=text&text=${encodeURIComponent(`${PUBLIC_BASE_URL}${linkPath}`)}`;
   return {
     googlePath: googleContactsClient() === null ? null : `${linkPath}/${GOOGLE_SEGMENT}`,
     shortcut: shortcut === null ? null : { installUrl: shortcut.installUrl, runUrl },
