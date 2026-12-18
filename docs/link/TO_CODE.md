@@ -9,6 +9,11 @@ Last TO_OPS.md section handled: 18 Dec, 11:00Z (d4c879c7 live: Shortcut sends a 
 
 ## OPEN
 
+### 18 Dec, 12:05Z: d4c879c7: first zip upload went through on the server
+
+- At 11:23Z one upload link created before or after the deploy was marked used, and the log shows one "[contact-upload] … read, … new" line with new contacts saved. No "[contact-upload] refused" line, nothing threw.
+- Server side of the DONE WHEN (link used, contact count rises) looks met. "No picker" is only visible on the iPhone; asked the tester in the box to confirm.
+
 ### 18 Dec, 11:05Z: d4c879c7 confirmed live (Shortcut zip upload, refusals logged)
 
 - Railway: d4c879c7 SUCCESS at 10:59Z, the only deployment since b6f52f14. origin/main head matches.
