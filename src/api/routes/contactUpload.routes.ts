@@ -11,6 +11,7 @@ import {
   startUploadThroughLink,
 } from '../../services/contactUploadLinks.service';
 import { NotAnArchiveError, vcfFromArchive } from '../../services/contactsArchive.service';
+import { GUIDE_IMAGES } from './contactGuideImages';
 import {
   accessTokenFor,
   googleConsentUrl,
@@ -95,6 +96,18 @@ function waysFor(token: string): UploadWays {
 async function linkIsOpen(token: string): Promise<boolean> {
   return TOKEN_RE.test(token) && (await isUploadLinkOpen(token));
 }
+
+/** Lika's screenshots for the iPhone steps (18 Dec); public, the same for everyone. */
+const GUIDE_CACHE = 'public, max-age=86400';
+contactUploadRouter.get('/guide/:name.jpg', (req: Request, res: Response): void => {
+  const name = String(req.params.name);
+  const image = Object.hasOwn(GUIDE_IMAGES, name) ? GUIDE_IMAGES[name] : undefined;
+  if (image === undefined) {
+    res.status(404).json({ success: false, error: 'Not found' });
+    return;
+  }
+  res.set('Cache-Control', GUIDE_CACHE).type('image/jpeg').send(Buffer.from(image, 'base64'));
+});
 
 /** Google answers here with the one-time code; `state` must match this browser's link. */
 contactUploadRouter.get(GOOGLE_CALLBACK, async (req: Request, res: Response): Promise<void> => {
