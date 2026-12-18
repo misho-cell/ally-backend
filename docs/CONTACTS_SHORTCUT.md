@@ -37,6 +37,10 @@ A Shortcut cannot be made on a server; it is built once on an iPhone and
 shared as an iCloud link. **None of this has been tried on a real iPhone
 yet** — the steps below are the plan, to be walked through and corrected.
 
+Before the first run, on the iPhone itself: **Settings → Apps → Shortcuts →
+Advanced → Allow Sharing Large Amounts of Data** on. Lika, 18 Dec: without it
+iOS blocked sending the whole address book at once; with it, it went through.
+
 Build, in the Shortcuts app, a shortcut named **Netai contacts**:
 
 1. Shortcut details → **Receive** Text input; if there is no input,
