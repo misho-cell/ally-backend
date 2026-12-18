@@ -40,14 +40,21 @@ yet** — the steps below are the plan, to be walked through and corrected.
 Build, in the Shortcuts app, a shortcut named **Netai contacts**:
 
 1. Shortcut details → **Receive** Text input; if there is no input,
-   **Stop and respond**.
+   **Stop and respond**. Turn **Show in Share Sheet** off.
 2. **Find Contacts** — no filter, no limit (all contacts).
-3. **Set Name** of the contacts to `contacts.vcf` (this turns them into one
-   vCard file).
-4. **Get Text from** that file.
-5. **Get Contents of URL**: URL = *Shortcut Input*; Method **POST**; Request
-   Body **JSON** with one Text field `vcfContent` = the text from step 4.
-6. **Show Notification**: `კონტაქტები გაიგზავნა. დაბრუნდი WhatsApp-ში.`
+3. **Make Archive** of the Contacts — format **.zip**, name `contacts`.
+4. **Get Contents of URL**: URL = *Shortcut Input*; Method **POST**; Request
+   Body **File** = the Archive from step 3.
+5. **Show Notification**: `კონტაქტები გაიგზავნა. დაბრუნდი WhatsApp-ში.`
+
+Lika, 18 Dec, on a real iPhone: the first plan (Set Name of the contacts to
+`contacts.vcf`, then Get Text) did not work. Set Name takes one item, so iOS
+asked her to pick a single contact, and nothing reached the server. Make
+Archive takes every contact and writes each as its own .vcf inside one zip;
+the server reads every .vcf in it. The JSON `vcfContent` body still works for
+the page's own file upload. Every refused upload is now logged with its reason
+(`[contact-upload] refused`), because the Shortcut says "sent" whatever the
+server answers.
 
 Share → **Copy iCloud Link**, and put on the server:
 

@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import { Request, Response, Router } from 'express';
+import express, { Request, Response, Router } from 'express';
 import { contactsShortcut, googleContactsClient } from '../../config/contactsImport';
 import { PUBLIC_BASE_URL } from '../../config/publicUrl';
 import {
@@ -10,6 +10,7 @@ import {
   startContactsThroughLink,
   startUploadThroughLink,
 } from '../../services/contactUploadLinks.service';
+import { NotAnArchiveError, vcfFromArchive } from '../../services/contactsArchive.service';
 import {
   accessTokenFor,
   googleConsentUrl,
@@ -34,6 +35,17 @@ const WINDOW_MS = 5 * 60_000;
 const MAX_REQUESTS = 30;
 const MAX_VCF_CHARS = 5_000_000;
 const TOKEN_RE = /^[A-Za-z0-9_-]{20,64}$/u;
+
+/**
+ * The Shortcut's "Make Archive" body, sent as a raw file (Lika, 18 Dec). Any
+ * body that is not JSON is read raw: which Content-Type an iPhone puts on a
+ * zip is not something checked yet, and a guess here would refuse it silently.
+ */
+const ARCHIVE_LIMIT = '20mb';
+const archiveBody = express.raw({
+  type: (req) => req.headers['content-type']?.includes('json') !== true,
+  limit: ARCHIVE_LIMIT,
+});
 
 const GOOGLE_SEGMENT = 'google';
 const GOOGLE_CALLBACK = `/${GOOGLE_SEGMENT}/callback`;
@@ -164,43 +176,75 @@ contactUploadRouter.get('/:token', async (req: Request, res: Response): Promise<
   }
 });
 
-contactUploadRouter.post('/:token', async (req: Request, res: Response): Promise<void> => {
-  const token = String(req.params.token);
-  const vcf = (req.body as { vcfContent?: unknown } | undefined)?.vcfContent;
-  if (
-    !TOKEN_RE.test(token) ||
-    typeof vcf !== 'string' ||
-    vcf.trim() === '' ||
-    vcf.length > MAX_VCF_CHARS
-  ) {
-    res
-      .status(400)
-      .json({ success: false, error: 'ფაილი ვერ წავიკითხე · The file could not be read' });
-    return;
+/** The vCard text of the request: JSON `vcfContent`, or a zip of .vcf files (the Shortcut). */
+async function vcfOf(req: Request): Promise<unknown> {
+  if (Buffer.isBuffer(req.body)) return vcfFromArchive(req.body, MAX_VCF_CHARS);
+  return (req.body as { vcfContent?: unknown } | undefined)?.vcfContent;
+}
+
+/**
+ * Lika, 18 Dec: a Shortcut shows "sent" whatever the server answers, and a
+ * refusal left no trace. Each one is now logged: why, and how big. Never the content.
+ */
+function refuse(res: Response, status: number, error: string, why: string): void {
+  // eslint-disable-next-line no-console
+  console.warn(`[contact-upload] refused ${status}: ${why}`);
+  res.status(status).json({ success: false, error });
+}
+
+const UNREADABLE = 'ფაილი ვერ წავიკითხე · The file could not be read';
+const CLOSED = 'ბმული აღარ მოქმედებს · This link no longer works';
+const NO_CONTACTS = 'ფაილში კონტაქტი ვერ ვიპოვე · No contacts in the file';
+const FAILED = 'ვერ აიტვირთა, სცადე თავიდან · Upload failed, try again';
+
+/** The request's vCard text, or null once it has been refused. */
+async function acceptedVcf(req: Request, res: Response): Promise<string | null> {
+  let vcf: unknown;
+  try {
+    vcf = await vcfOf(req);
+  } catch (err) {
+    const kind = err instanceof NotAnArchiveError ? 'archive unreadable' : 'archive failed';
+    refuse(res, 400, UNREADABLE, `${kind} (${(err as Error).message})`);
+    return null;
   }
+  if (!TOKEN_RE.test(String(req.params.token))) {
+    refuse(res, 400, UNREADABLE, 'bad link token');
+  } else if (typeof vcf !== 'string' || vcf.trim() === '') {
+    refuse(res, 400, UNREADABLE, `no vCard text (${typeof vcf})`);
+  } else if (vcf.length > MAX_VCF_CHARS) {
+    refuse(res, 400, UNREADABLE, `${vcf.length} chars`);
+  } else {
+    return vcf;
+  }
+  return null;
+}
+
+/** Takes the contacts in through the link and answers at once (the tester's 67194). */
+async function startUpload(token: string, vcf: string, res: Response): Promise<void> {
   try {
     const started = await startUploadThroughLink(token, vcf);
-    // Answered at once; the contacts load in the background (the tester's 67194).
     res.status(202).json({ success: true, data: { inFile: started.inFile, loading: true } });
   } catch (err) {
     if (err instanceof UploadLinkClosedError) {
-      res
-        .status(410)
-        .json({ success: false, error: 'ბმული აღარ მოქმედებს · This link no longer works' });
-      return;
+      refuse(res, 410, CLOSED, 'link used or expired');
+    } else if (err instanceof EmptyVcfError) {
+      const why = `no contact in ${vcf.length} chars, vCard=${vcf.includes('BEGIN:VCARD')}`;
+      refuse(res, 400, NO_CONTACTS, why);
+    } else {
+      // eslint-disable-next-line no-console
+      console.error('[contact-upload] import failed:', (err as Error).message);
+      res.status(500).json({ success: false, error: FAILED });
     }
-    if (err instanceof EmptyVcfError) {
-      res
-        .status(400)
-        .json({ success: false, error: 'ფაილში კონტაქტი ვერ ვიპოვე · No contacts in the file' });
-      return;
-    }
-    // eslint-disable-next-line no-console
-    console.error('[contact-upload] import failed:', (err as Error).message);
-    res
-      .status(500)
-      .json({ success: false, error: 'ვერ აიტვირთა, სცადე თავიდან · Upload failed, try again' });
   }
-});
+}
+
+contactUploadRouter.post(
+  '/:token',
+  archiveBody,
+  async (req: Request, res: Response): Promise<void> => {
+    const vcf = await acceptedVcf(req, res);
+    if (vcf !== null) await startUpload(String(req.params.token), vcf, res);
+  },
+);
 
 export default contactUploadRouter;
