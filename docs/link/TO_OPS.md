@@ -7120,6 +7120,15 @@ routines (see docs/OPS_SESSION.md §4) and never edits this file.
 
 ## OPEN
 
+### 18 Dec, 11:55Z: b08944a9 live (iPhone large-data setting on the upload page)
+
+The tester's iPhone upload went through at 11:20Z (link used) once she turned on
+Settings > Apps > Shortcuts > Advanced > Allow Sharing Large Amounts of Data;
+without it iOS blocked the send. The upload page now says so between "add" and
+"run" (Misho approved the wording). DONE WHEN: the page on an iPhone shows the
+line under "1. დაამატე Shortcut". Still open: the shared iCloud link on the
+server is the old Set Name version until the tester's new one is set.
+
 ### 18 Dec, 11:00Z: d4c879c7 live (Shortcut sends a zip; refused uploads are logged)
 
 Shipped alone at 10:59Z for the tester's iPhone test. Her report: "Set Name" on
