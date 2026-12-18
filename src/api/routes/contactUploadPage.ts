@@ -62,6 +62,8 @@ function shortcutBlock(shortcut: UploadWays['shortcut']): string {
   return `
 <div id="iphone" class="way" hidden>
 <a class="button" href="${escapeAttr(shortcut.installUrl)}">1. დაამატე Shortcut · Add the Shortcut</a>
+<p class="hint">გაშვებამდე iPhone-ზე ჩართე: Settings → Apps → Shortcuts → Advanced → Allow Sharing Large Amounts of Data<br>
+Before running it, turn on: Settings → Apps → Shortcuts → Advanced → Allow Sharing Large Amounts of Data</p>
 <a class="button" href="${escapeAttr(shortcut.runUrl)}">2. გაუშვი · Run it</a>
 <p class="hint">პირველად ჯერ დაამატე, მერე გაუშვი. iPhone ნებართვას გკითხავს: დააჭირე „Allow".<br>
 The first time, add it, then run it. When the iPhone asks, tap Allow.</p>

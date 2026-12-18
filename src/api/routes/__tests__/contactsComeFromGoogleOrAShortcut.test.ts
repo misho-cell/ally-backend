@@ -76,6 +76,8 @@ describe('the one-tap ways in', () => {
     );
     expect(html).not.toContain('name=Netai+contacts');
     expect(html).toContain('type="file"');
+    // Lika, 18 Dec: iOS blocks the whole address book until this is on.
+    expect(html).toContain('Allow Sharing Large Amounts of Data');
   });
 
   it('sends the member to Google with the link kept in a cookie, not in the URL', async () => {
