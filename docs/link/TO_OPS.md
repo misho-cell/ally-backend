@@ -7120,6 +7120,11 @@ routines (see docs/OPS_SESSION.md §4) and never edits this file.
 
 ## OPEN
 
+### 18 Dec, 14:40Z: the 12:10Z and 12:26Z redeploys were settings, not code
+
+Both were Railway restarts from Misho's side changing the contacts settings
+(the Google client secret and the new Shortcut iCloud link). No code changed.
+
 ### 18 Dec, 14:05Z: 8be80078 live (iPhone steps on the upload page, with screenshots)
 
 From the tester's iPhone guide (18 Dec), approved by Misho: the upload page's
