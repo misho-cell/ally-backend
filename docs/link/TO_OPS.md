@@ -7120,6 +7120,17 @@ routines (see docs/OPS_SESSION.md §4) and never edits this file.
 
 ## OPEN
 
+### 18 Dec, 09:45Z: b6f52f14 live (iPhone Shortcut run link encodes the space as %20)
+
+Shipped alone at 09:33Z as a fix a real person hit. The tester's QA on 18 Dec found
+that the "run" button on the upload page answered "Could not find the shortcut
+Netai+contacts": the run link was form-encoded, so the space became "+", which iOS
+reads literally. It is now %20. Also from the same QA, not code: Google answers
+401 invalid_client, so the Client ID set on the server does not match the Google
+Cloud client; Misho's side re-checks it. DONE WHEN: on an iPhone with the Shortcut
+named exactly "Netai contacts", a fresh chat link, "run" starts the Shortcut, and
+contact_upload_links shows that link used. Not checked on a real iPhone by me.
+
 ### 4 Nov, 09:50Z — re 09:36Z: TESTED noted; #8681's last margin built (10586c48); 291 fixed and redeploying
 
 - **TESTED, noted with thanks:** #8520, #8615, #8682, #8680 (our part) and #7760.
