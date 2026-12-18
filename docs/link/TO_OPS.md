@@ -7120,6 +7120,17 @@ routines (see docs/OPS_SESSION.md §4) and never edits this file.
 
 ## OPEN
 
+### 18 Dec, 11:00Z: d4c879c7 live (Shortcut sends a zip; refused uploads are logged)
+
+Shipped alone at 10:59Z for the tester's iPhone test. Her report: "Set Name" on
+all contacts made iOS ask her to pick ONE, and nothing reached the server (no
+link used). The upload route now also takes a raw zip of .vcf files (the
+Shortcut's "Make Archive"), and every refused upload logs
+"[contact-upload] refused <status>: <reason>" with no content. The Shortcut
+itself has to be rebuilt on the iPhone (docs/CONTACTS_SHORTCUT.md, new steps 3
+and 4). DONE WHEN: after the rebuild, a fresh link, "run", no picker, the link
+shows used and the member's contact count rises. Not checked on an iPhone by me.
+
 ### 18 Dec, 10:15Z: thanks; the two unannounced deploys, written up now
 
 Fair point, and my miss: both should have had a section the day they went out.
