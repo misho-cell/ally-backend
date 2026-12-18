@@ -16,6 +16,7 @@ jest.mock('../../middleware/rateLimit.middleware', () => ({
 }));
 
 import express from 'express';
+import JSZip from 'jszip';
 import { Server } from 'http';
 import { AddressInfo } from 'net';
 import contactUploadRouter from '../contactUpload.routes';
@@ -78,5 +79,54 @@ describe('the contacts upload page', () => {
     mockUpload.mockRejectedValue(new UploadLinkClosedError('used'));
     expect((await post({ vcfContent: 'BEGIN:VCARD' })).status).toBe(410);
     expect((await post({})).status).toBe(400);
+  });
+});
+
+const postZip = (body: Buffer): Promise<Response> =>
+  fetch(`${base}/${TOKEN}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/zip' },
+    body: new Uint8Array(body),
+  });
+
+const CARD_A = 'BEGIN:VCARD\nVERSION:3.0\nFN:A\nTEL:+995555000001\nEND:VCARD';
+const CARD_B = 'BEGIN:VCARD\nVERSION:3.0\nFN:B\nTEL:+995555000002\nEND:VCARD';
+
+/** Lika, 18 Dec: the Shortcut sends every contact as a .vcf inside one zip. */
+describe('the Shortcut’s zip of contacts', () => {
+  it('reads every .vcf in the zip as one vCard text', async () => {
+    const zip = new JSZip();
+    zip.file('A.vcf', CARD_A);
+    zip.file('B.vcf', CARD_B);
+    zip.file('notes.txt', 'ignored');
+    mockUpload.mockResolvedValue({ inFile: 2 });
+
+    const res = await postZip(await zip.generateAsync({ type: 'nodebuffer' }));
+
+    expect(res.status).toBe(202);
+    expect(mockUpload).toHaveBeenCalledWith(TOKEN, `${CARD_A}\n${CARD_B}`);
+  });
+
+  it('refuses a body that is not a zip, and says why in the log', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+
+    const res = await postZip(Buffer.from('not a zip'));
+
+    expect(res.status).toBe(400);
+    expect(mockUpload).not.toHaveBeenCalled();
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('archive unreadable'));
+    warn.mockRestore();
+  });
+
+  it('refuses a zip with no .vcf in it', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const zip = new JSZip();
+    zip.file('notes.txt', 'nothing');
+
+    const res = await postZip(await zip.generateAsync({ type: 'nodebuffer' }));
+
+    expect(res.status).toBe(400);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('no vCard text'));
+    warn.mockRestore();
   });
 });
