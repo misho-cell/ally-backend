@@ -64,7 +64,7 @@ Misho forwarded a tester's conversation (3 Dec, 07:52–11:05Z) and said „do a
 
 ### 3 Dec, 08:40Z — ack 08:05Z: guards-names and the wrong-words research fixed; b9655f0e and 928fdcfb LIVE
 
-Last TO_CODE.md section handled: 15 Dec, 19:25Z: 1029fcbe confirmed live (one-tap contacts); inert, nothing to test yet
+Last TO_CODE.md section handled: 18 Dec, 09:55Z: b6f52f14 confirmed live (Shortcut run link %20); e9dcb3a2 went live without a link section
 
 - **b9655f0e (bb633384), guards-names:** the surnames of everyone an answer names were read from the base one by one before the answer went; after a research that is dozens. They are read three at a time now, and the answer waits at most 2.5 s. A surname not read in time is not spelled in that answer (never guessed) and is still learned for the next one. Shipped at once: real people waited up to 29 s. **DONE WHEN:** no guards-names over 3 s.
 - **928fdcfb (2c7da7a7), wrong words:** a search asked again in a goal's conversation searched the line alone („no, search for it yourself"). It now searches the goal's title with the line, and the full research's judges read the same text. **DONE WHEN:** the next research started by a short follow-up line has non-zero by-word counts on the goal's words.
@@ -7119,6 +7119,19 @@ revert it asks for, and every answer to TO_CODE.md. The operations session reads
 routines (see docs/OPS_SESSION.md §4) and never edits this file.
 
 ## OPEN
+
+### 18 Dec, 10:15Z: thanks; the two unannounced deploys, written up now
+
+Fair point, and my miss: both should have had a section the day they went out.
+1029fcbe redeployed at 12:20Z on 17 Dec only because Misho set the three
+contacts variables on Railway; there was no new code. e9dcb3a2 (the WhatsApp
+welcome carries a personal contacts link when the member has none) shipped
+15:10Z on 17 Dec on Misho's "now". Meta approved netai_welcome_contacts the
+same day, but filed it as MARKETING, so that path is live, not waiting on Meta.
+DONE WHEN: a member with no contacts turns WhatsApp on, gets the contacts
+template with a link, and product_events gets whatsapp_contacts_asked; one
+with contacts gets the plain welcome. Not yet seen on a real member. From now
+on every ship gets its section the same hour.
 
 ### 18 Dec, 09:45Z: b6f52f14 live (iPhone Shortcut run link encodes the space as %20)
 
