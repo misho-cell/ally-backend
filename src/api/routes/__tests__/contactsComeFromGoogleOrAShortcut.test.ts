@@ -80,6 +80,26 @@ describe('the one-tap ways in', () => {
     expect(html).toContain('Allow Sharing Large Amounts of Data');
   });
 
+  it('walks the iPhone steps with the screenshots, each one served', async () => {
+    mockOpen.mockResolvedValue(true);
+    const html = await (await fetch(`${base}/${TOKEN}`)).text();
+    const shots = [...html.matchAll(/src="guide\/([a-z-]+)\.jpg"/gu)].map((m) => m[1]);
+
+    expect(shots).toEqual(['search-apps', 'advanced', 'large-data', 'always-allow', 'warning']);
+    expect(html).toContain('3. გაუშვი');
+    for (const shot of shots) {
+      const res = await fetch(`${base}/guide/${shot}.jpg`);
+      expect(res.status).toBe(200);
+      expect(res.headers.get('content-type')).toBe('image/jpeg');
+      expect((await res.arrayBuffer()).byteLength).toBeGreaterThan(1000);
+    }
+  });
+
+  it('answers 404 for a screenshot that is not there', async () => {
+    expect((await fetch(`${base}/guide/nope.jpg`)).status).toBe(404);
+    expect((await fetch(`${base}/guide/constructor.jpg`)).status).toBe(404);
+  });
+
   it('sends the member to Google with the link kept in a cookie, not in the URL', async () => {
     mockOpen.mockResolvedValue(true);
     const res = await fetch(`${base}/${TOKEN}/google`, { redirect: 'manual' });

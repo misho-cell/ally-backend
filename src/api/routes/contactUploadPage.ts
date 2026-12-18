@@ -23,7 +23,10 @@ const PAGE_STYLE = `
              padding: 14px; margin-bottom: 10px; font-size: 16px; font-weight: 600;
              border-radius: 14px; background: #5C8B68; color: #fff; }
   .way { margin-bottom: 18px; }
-  .hint { font-size: 13px; margin: 0; }
+  .hint { font-size: 13px; margin: 0 0 10px; }
+  .step { color: #22302A; font-size: 15px; font-weight: 600; margin: 8px 0 6px; }
+  .shot { display: block; width: 100%; max-width: 260px; margin: 0 auto 14px; border-radius: 14px;
+          border: 1px solid #E8E5DA; }
   details summary { color: #6E7268; font-size: 14px; margin-bottom: 12px; cursor: pointer; }
   .status { margin-top: 16px; font-size: 15px; }
 `;
@@ -57,16 +60,36 @@ export interface UploadWays {
 
 const NO_WAYS: UploadWays = { googlePath: null, shortcut: null };
 
+/** Lika, 18 Dec: one of her screenshots, served beside the page (contactGuideImages.ts). */
+function guideImage(name: string, alt: string): string {
+  return `<img class="shot" src="guide/${name}.jpg" alt="${alt}" loading="lazy">`;
+}
+
+/** Lika's guide, 18 Dec: where people got lost on a real iPhone, step by step. */
+const STEP_ADDED = `<p class="hint">დამატების შემდეგ დაბრუნდი ამ გვერდზე. ახალი ბმული არ გჭირდება.<br>
+After adding it, come back to this page. You do not need a new link.</p>`;
+
+const STEP_SETTING = `<p class="step">2. ჩართე ერთი პარამეტრი iPhone-ზე · Turn on one setting</p>
+<p class="hint">გახსენი Settings → Apps → ქვემოთ, Search Apps-ში ჩაწერე Shortcuts → Advanced → ჩართე მხოლოდ „Allow Sharing Large Amounts of Data". სხვა ჩამრთველებს ნუ შეეხები. მერე დაბრუნდი ამ გვერდზე.<br>
+Open Settings → Apps → type Shortcuts in Search Apps at the bottom → Advanced → turn on only Allow Sharing Large Amounts of Data. Leave the other switches alone, then come back here.</p>
+${guideImage('search-apps', 'Search Apps')}${guideImage('advanced', 'Advanced')}${guideImage('large-data', 'Allow Sharing Large Amounts of Data')}`;
+
+const STEP_RUN_HINT = `<p class="hint">iPhone იკითხავს, გაუგზავნოს თუ არა კონტაქტები api.netai.guru-ს: დააჭირე „Always Allow" ან „Allow Once".<br>
+The iPhone asks whether to send the contacts to api.netai.guru: tap Always Allow or Allow Once.</p>
+${guideImage('always-allow', 'Always Allow')}
+<p class="hint">თუ გამოჩნდა „not allowed" და Show-ს დააჭირე, Shortcut-ის რედაქტორში არაფერი შეცვალო: ჩართე პარამეტრი მე-2 ნაბიჯიდან და დაბრუნდი აქ.<br>
+If it says not allowed and you tapped Show, change nothing in the Shortcut editor: turn on the setting from step 2 and come back here.</p>
+${guideImage('warning', 'not allowed')}`;
+
 function shortcutBlock(shortcut: UploadWays['shortcut']): string {
   if (shortcut === null) return '';
   return `
 <div id="iphone" class="way" hidden>
 <a class="button" href="${escapeAttr(shortcut.installUrl)}">1. დაამატე Shortcut · Add the Shortcut</a>
-<p class="hint">გაშვებამდე iPhone-ზე ჩართე: Settings → Apps → Shortcuts → Advanced → Allow Sharing Large Amounts of Data<br>
-Before running it, turn on: Settings → Apps → Shortcuts → Advanced → Allow Sharing Large Amounts of Data</p>
-<a class="button" href="${escapeAttr(shortcut.runUrl)}">2. გაუშვი · Run it</a>
-<p class="hint">პირველად ჯერ დაამატე, მერე გაუშვი. iPhone ნებართვას გკითხავს: დააჭირე „Allow".<br>
-The first time, add it, then run it. When the iPhone asks, tap Allow.</p>
+${STEP_ADDED}
+${STEP_SETTING}
+<a class="button" href="${escapeAttr(shortcut.runUrl)}">3. გაუშვი · Run it</a>
+${STEP_RUN_HINT}
 </div>`;
 }
 
