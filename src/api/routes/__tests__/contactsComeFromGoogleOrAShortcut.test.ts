@@ -70,7 +70,11 @@ describe('the one-tap ways in', () => {
 
     expect(html).toContain(`/contacts-upload/${TOKEN}/google`);
     expect(html).toContain(SHORTCUT);
-    expect(html).toContain('shortcuts://run-shortcut?name=Netai+contacts&amp;input=text&amp;text=');
+    // Lika, 18 Dec: iOS could not find "Netai+contacts"; the space must reach it as %20.
+    expect(html).toContain(
+      'shortcuts://run-shortcut?name=Netai%20contacts&amp;input=text&amp;text=',
+    );
+    expect(html).not.toContain('name=Netai+contacts');
     expect(html).toContain('type="file"');
   });
 
