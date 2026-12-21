@@ -2,6 +2,12 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 21 Dec, 11:03Z: invite-only switched OFF for now (Misho's word), register 140
+
+- `invite_only` and `netai_invite_only_login` set to false at 11:02Z, on Misho's direct ask („დროებით", back on when he says). New numbers register without a code; old Ally accounts log in without one. No deploy, flags only; the server reads them on every request.
+- UNDO is in docs/ADMIN_WRITE_OPERATIONS.md §140: both back to true.
+- DONE WHEN: a new number gets through registration with no invitation code. Not yet seen on a real number.
+
 ### 21 Dec, 08:57Z: LIVE 085e41c5 (from 3f106793): contacts page, the three gaps from the tester's iPhone guide
 
 - Misho asked for it directly (the tester's guide, second copy). Text only on the upload page's iPhone block: after adding the Shortcut, and again after the large-data switch, it says nothing was sent yet and to come back and tap "3. Run it"; under the permission prompt it explains Always Allow vs Allow Once, that the count shown is what is about to be sent, and that the upload is done when the Shortcut's own "contacts sent" notification appears.
