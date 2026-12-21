@@ -2,6 +2,14 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 21 Dec, 14:10Z: netai.guru is now the designer's one-page site (Misho's word); backend 16700be
+
+- Backend LIVE 16700be (from b063efc9): GET /billing/offer also lists the active priced token packs (id, tokens, price), public, for the new home page's price cards.
+- Frontend main 91a0c9b, live at ~14:05Z: / and /login are the designer's site (GE, ?lang=en). Sign-up/sign-in, the account menu (name, tokens, invite code, contacts count, logout), the contacts upload (.vcf/.csv) and buying (packs and Pro via Stripe) go through the same /auth, /profile, /billing, /contacts routes as before. The web chat, profile pages, updates and path maps are DELETED on Misho's choice; their addresses redirect to / (query kept, so Stripe's return toast still shows). Admin console and legal pages unchanged.
+- Tested with a mocked server: existing login, new sign-up, a new number on the login tab, account menu, upload, logout. NOT seen on a real phone.
+- Open: the WhatsApp buttons need the business number set as NEXT_PUBLIC_WHATSAPP_NUMBER on the frontend host (asked Misho).
+- DONE WHEN: on a phone, register a new number from netai.guru, see the account menu, upload a .vcf, open a pack's checkout.
+
 ### 21 Dec, 11:03Z: invite-only switched OFF for now (Misho's word), register 140
 
 - `invite_only` and `netai_invite_only_login` set to false at 11:02Z, on Misho's direct ask („დროებით", back on when he says). New numbers register without a code; old Ally accounts log in without one. No deploy, flags only; the server reads them on every request.
