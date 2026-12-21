@@ -95,6 +95,23 @@ describe('the one-tap ways in', () => {
     }
   });
 
+  // Lika's guide, 21 Dec: people stopped after adding the Shortcut or after the switch,
+  // and read the count in the permission prompt as the upload being done.
+  it('says that neither adding nor the switch sends anything, and what "done" looks like', async () => {
+    mockOpen.mockResolvedValue(true);
+    const html = await (await fetch(`${base}/${TOKEN}`)).text();
+    const setting = html.indexOf('Allow Sharing Large Amounts of Data');
+    const run = html.indexOf('3. გაუშვი');
+
+    expect(html).toContain('კონტაქტები ჯერ არ გაგზავნილა');
+    expect(html.indexOf('ამ ჩამრთველით კონტაქტები ჯერ არ იგზავნება')).toBeGreaterThan(setting);
+    expect(html.indexOf('ამ ჩამრთველით კონტაქტები ჯერ არ იგზავნება')).toBeLessThan(run);
+    expect(html).toContain('„Allow Once" მხოლოდ ამჯერად');
+    expect(html).toContain(
+      'ატვირთვა მაშინ დასრულდება, როცა ზემოთ გამოჩნდება „კონტაქტები გაიგზავნა"',
+    );
+  });
+
   it('answers 404 for a screenshot that is not there', async () => {
     expect((await fetch(`${base}/guide/nope.jpg`)).status).toBe(404);
     expect((await fetch(`${base}/guide/constructor.jpg`)).status).toBe(404);
