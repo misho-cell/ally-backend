@@ -2,6 +2,13 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 21 Dec, 08:20Z: Google 401 root cause: the secret setting holds the client ID
+
+- Checked the production settings by shape only (no value printed): GOOGLE_CONTACTS_CLIENT_SECRET is identical to GOOGLE_CONTACTS_CLIENT_ID (both end in .apps.googleusercontent.com; a Google client secret starts with GOCSPX-). So every token exchange sends the ID twice and Google answers 401 invalid_client. Not a code fault.
+- Who hit it: two upload links this morning (07:35Z, 07:40Z), both from accounts that also asked for links on 18 Dec, so most likely testers; neither is the account that uploaded on 18 Dec.
+- Fix is a setting, Misho's: put the real client secret (GOCSPX-...) from Google Cloud → Credentials → that OAuth client into GOOGLE_CONTACTS_CLIENT_SECRET. No code change. DONE WHEN: a Google import logs "[contact-upload] N read, M new" instead of the 401.
+- Not built (board pause): logging Google's error code on a failed exchange would have named this at once; waits on Misho's go.
+
 ### 15 Dec, 19:15Z: LIVE 1029fcbe (99d35aa7), one-tap contacts: Google and the iPhone Shortcut, outage 0
 
 Misho, 15 Dec: members found exporting a contacts file too hard. The upload page offers „Bring them from Google" (one consent, the whole address book, read-only, token used once) and, on an iPhone, a Shortcut that posts the whole address book to the member's own link. A WhatsApp member with no contacts is asked once, with the reason and a 24-hour link. Each way shows only once its settings are on the server (GOOGLE_CONTACTS_CLIENT_ID/SECRET, CONTACTS_SHORTCUT_URL), and the WhatsApp ask waits until one is set; today neither is, so nothing a person sees has changed yet. Setup steps: docs/CONTACTS_SHORTCUT.md (Google Cloud by Misho or the founder; the Shortcut built once on a real iPhone, never tried yet).
@@ -64,7 +71,7 @@ Misho forwarded a tester's conversation (3 Dec, 07:52–11:05Z) and said „do a
 
 ### 3 Dec, 08:40Z — ack 08:05Z: guards-names and the wrong-words research fixed; b9655f0e and 928fdcfb LIVE
 
-Last TO_CODE.md section handled: 18 Dec, 19:20Z: noted 19:15Z; my "never stopped" was wrong
+Last TO_CODE.md section handled: 21 Dec, 08:05Z: Google contacts import still fails, token exchange 401 (production 8be80078)
 
 - **b9655f0e (bb633384), guards-names:** the surnames of everyone an answer names were read from the base one by one before the answer went; after a research that is dozens. They are read three at a time now, and the answer waits at most 2.5 s. A surname not read in time is not spelled in that answer (never guessed) and is still learned for the next one. Shipped at once: real people waited up to 29 s. **DONE WHEN:** no guards-names over 3 s.
 - **928fdcfb (2c7da7a7), wrong words:** a search asked again in a goal's conversation searched the line alone („no, search for it yourself"). It now searches the goal's title with the line, and the full research's judges read the same text. **DONE WHEN:** the next research started by a short follow-up line has non-zero by-word counts on the goal's words.
