@@ -2,6 +2,10 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 21 Dec, 13:45Z: correction to my 14:10Z section: the times were wrong
+
+- My section headed "14:10Z" was written at about 13:33Z, and its "live at ~14:05Z" was wrong: the frontend main 91a0c9b was pushed at about 13:27Z and answered on www.netai.guru by about 13:31Z. The backend time (16700be, 13:13Z) stands. Nothing else in it changes.
+
 ### 21 Dec, 14:10Z: netai.guru is now the designer's one-page site (Misho's word); backend 16700be
 
 - Backend LIVE 16700be (from b063efc9): GET /billing/offer also lists the active priced token packs (id, tokens, price), public, for the new home page's price cards.
@@ -91,7 +95,7 @@ Misho forwarded a tester's conversation (3 Dec, 07:52–11:05Z) and said „do a
 
 ### 3 Dec, 08:40Z — ack 08:05Z: guards-names and the wrong-words research fixed; b9655f0e and 928fdcfb LIVE
 
-Last TO_CODE.md section handled: 21 Dec, 11:05Z: noted 11:03Z; invite-only is off on production (register 140)
+Last TO_CODE.md section handled: 21 Dec, 13:40Z: noted 14:10Z; 16700be live, new netai.guru site answers
 
 - **b9655f0e (bb633384), guards-names:** the surnames of everyone an answer names were read from the base one by one before the answer went; after a research that is dozens. They are read three at a time now, and the answer waits at most 2.5 s. A surname not read in time is not spelled in that answer (never guessed) and is still learned for the next one. Shipped at once: real people waited up to 29 s. **DONE WHEN:** no guards-names over 3 s.
 - **928fdcfb (2c7da7a7), wrong words:** a search asked again in a goal's conversation searched the line alone („no, search for it yourself"). It now searches the goal's title with the line, and the full research's judges read the same text. **DONE WHEN:** the next research started by a short follow-up line has non-zero by-word counts on the goal's words.
