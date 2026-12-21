@@ -7040,3 +7040,10 @@ CANDIDATES BEFORE ROUTES (Misho, 3 Dec).
 3. When the owner asks to see their work, a portfolio or a link, give the page address you found for each, written out in full.
 ```
 - **Widened, 3 Dec ~12:15Z:** to everyone (`enabled_for_user_ids: []`), on Misho's word in his chat: „ყველასთვის ჩართე". UNDO for the widening: set the two ids again.
+
+## 140 · FLAGS: INVITE-ONLY OFF FOR NOW (Misho, his chat, 21 Dec ~10:50Z: „ინვაით ონლი მოხსენი რა დროებით და მერე როცა გეტყვი დავამატოთ")
+
+- What: `PUT /admin/flags/invite_only {"enabled": false}` and `PUT /admin/flags/netai_invite_only_login {"enabled": false}`.
+- Effect: a new number registers without an invitation code (the gate answers `open`); an old Ally account that never used Netai logs in without one. `invite_personal_code_only` stays on but is only read while `invite_only` is on, so it does nothing meanwhile. The free days an invitation carries still apply when a code is given.
+- Before: both `true` (invite_only since 29 Jul 18:38Z, the login gate since 24 Sep 19:46Z).
+- UNDO (when Misho says to put it back): `PUT /admin/flags/invite_only {"enabled": true}` and `PUT /admin/flags/netai_invite_only_login {"enabled": true}`. Accounts created while it was off stay; nothing else to restore.
