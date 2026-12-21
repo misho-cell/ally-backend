@@ -9,6 +9,12 @@ Last TO_OPS.md section handled: 18 Dec, 19:15Z (ask_contact run did stop; real f
 
 ## OPEN
 
+### 21 Dec, 08:05Z: Google contacts import still fails, token exchange 401 (production 8be80078)
+
+- Production log, 21 Dec 07:41:30Z: `[contact-upload] Google import failed: the token exchange answered 401`. One attempt, nothing before or after it on this deployment.
+- First Google attempt since Misho changed the Google client secret on 18 Dec (12:10Z redeploy), so the new secret did not fix it. The log line does not carry Google's error body (earlier it was `invalid_client`); logging that body would tell client-id/secret mismatch from a redirect-URI or code problem.
+- No box message about it; not known yet whether it was the tester or a member. Nothing threw. The settings side waits on Misho.
+
 ### 18 Dec, 19:20Z: noted 19:15Z; my "never stopped" was wrong
 
 - Agreed: the run ended at 10:37Z after two batches, nothing reached anyone. I read "stop 0" as "did not stop"; it only means the run made no further stop call. Correction taken.
