@@ -66,16 +66,18 @@ function guideImage(name: string, alt: string): string {
 }
 
 /** Lika's guide, 18 Dec: where people got lost on a real iPhone, step by step. */
-const STEP_ADDED = `<p class="hint">დამატების შემდეგ დაბრუნდი ამ გვერდზე. ახალი ბმული არ გჭირდება.<br>
-After adding it, come back to this page. You do not need a new link.</p>`;
+const STEP_ADDED = `<p class="hint">Shortcut დაემატა, მაგრამ კონტაქტები ჯერ არ გაგზავნილა. დაბრუნდი ამავე გვერდზე. ახალი ბმული არ გჭირდება.<br>
+The Shortcut is added, but no contacts have been sent yet. Come back to this same page. You do not need a new link.</p>`;
 
 const STEP_SETTING = `<p class="step">2. ჩართე ერთი პარამეტრი iPhone-ზე · Turn on one setting</p>
-<p class="hint">გახსენი Settings → Apps → ქვემოთ, Search Apps-ში ჩაწერე Shortcuts → Advanced → ჩართე მხოლოდ „Allow Sharing Large Amounts of Data". სხვა ჩამრთველებს ნუ შეეხები. მერე დაბრუნდი ამ გვერდზე.<br>
-Open Settings → Apps → type Shortcuts in Search Apps at the bottom → Advanced → turn on only Allow Sharing Large Amounts of Data. Leave the other switches alone, then come back here.</p>
-${guideImage('search-apps', 'Search Apps')}${guideImage('advanced', 'Advanced')}${guideImage('large-data', 'Allow Sharing Large Amounts of Data')}`;
+<p class="hint">გახსენი Settings → Apps → ქვემოთ, Search Apps-ში ჩაწერე Shortcuts → Advanced → ჩართე მხოლოდ „Allow Sharing Large Amounts of Data". სხვა ჩამრთველებს ნუ შეეხები.<br>
+Open Settings → Apps → type Shortcuts in Search Apps at the bottom → Advanced → turn on only Allow Sharing Large Amounts of Data. Leave the other switches alone.</p>
+${guideImage('search-apps', 'Search Apps')}${guideImage('advanced', 'Advanced')}${guideImage('large-data', 'Allow Sharing Large Amounts of Data')}
+<p class="hint">ამ ჩამრთველით კონტაქტები ჯერ არ იგზავნება. ახლა დაბრუნდი ამავე გვერდზე და დააჭირე „3. გაუშვი".<br>
+This switch alone sends nothing. Now come back to this same page and tap 3. Run it.</p>`;
 
-const STEP_RUN_HINT = `<p class="hint">iPhone იკითხავს, გაუგზავნოს თუ არა კონტაქტები api.netai.guru-ს: დააჭირე „Always Allow" ან „Allow Once".<br>
-The iPhone asks whether to send the contacts to api.netai.guru: tap Always Allow or Allow Once.</p>
+const STEP_RUN_HINT = `<p class="hint">iPhone იკითხავს, გაუგზავნოს თუ არა კონტაქტები api.netai.guru-ს. „Always Allow" ნებართვას შემდეგი გაშვებისთვისაც დაიმახსოვრებს, „Allow Once" მხოლოდ ამჯერად მისცემს. რიცხვი, რომელსაც აქ ხედავ, გასაგზავნ კონტაქტებს ითვლის. ატვირთვა მაშინ დასრულდება, როცა ზემოთ გამოჩნდება „კონტაქტები გაიგზავნა".<br>
+The iPhone asks whether to send the contacts to api.netai.guru. Always Allow keeps the permission for next time, Allow Once gives it for this run only. The number shown there counts the contacts about to be sent. The upload is done when „კონტაქტები გაიგზავნა" appears at the top.</p>
 ${guideImage('always-allow', 'Always Allow')}
 <p class="hint">თუ გამოჩნდა „not allowed" და Show-ს დააჭირე, Shortcut-ის რედაქტორში არაფერი შეცვალო: ჩართე პარამეტრი მე-2 ნაბიჯიდან და დაბრუნდი აქ.<br>
 If it says not allowed and you tapped Show, change nothing in the Shortcut editor: turn on the setting from step 2 and come back here.</p>
