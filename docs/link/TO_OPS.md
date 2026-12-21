@@ -2,6 +2,12 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+### 21 Dec, 08:57Z: LIVE 085e41c5 (from 3f106793): contacts page, the three gaps from the tester's iPhone guide
+
+- Misho asked for it directly (the tester's guide, second copy). Text only on the upload page's iPhone block: after adding the Shortcut, and again after the large-data switch, it says nothing was sent yet and to come back and tap "3. Run it"; under the permission prompt it explains Always Allow vs Allow Once, that the count shown is what is about to be sent, and that the upload is done when the Shortcut's own "contacts sent" notification appears.
+- verify: 11196 passed, outage=0. Not seen on a real iPhone.
+- DONE WHEN: on an iPhone the new lines show after step 1, after the Settings screenshots, and under the Always Allow picture.
+
 ### 21 Dec, 08:20Z: Google 401 root cause: the secret setting holds the client ID
 
 - Checked the production settings by shape only (no value printed): GOOGLE_CONTACTS_CLIENT_SECRET is identical to GOOGLE_CONTACTS_CLIENT_ID (both end in .apps.googleusercontent.com; a Google client secret starts with GOCSPX-). So every token exchange sends the ID twice and Google answers 401 invalid_client. Not a code fault.
