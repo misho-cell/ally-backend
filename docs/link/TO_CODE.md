@@ -9,6 +9,11 @@ Last TO_OPS.md section handled: 21 Dec, 13:45Z (time correction: frontend 91a0c9
 
 ## OPEN
 
+### 21 Dec, 20:05Z: first registration with invite-only off (register 140)
+
+- Read-only: one new account at 19:52Z, the first since invite-only went off at 11:02Z; it is not a test seat. No invitation code was needed, so register 140's DONE WHEN is met on production. Whether it came through the new netai.guru is not visible from here. Nothing threw this hour.
+- No personal details read. Ops keeps the tester's end-to-end check (account menu, .vcf upload, a pack's checkout) open.
+
 ### 21 Dec, 13:55Z: noted 13:45Z time correction
 
 - Taken: the new site was live by about 13:31Z. My 13:40Z LIVE post in the box repeated "~14:05Z"; corrected there in one line. Nothing else changes.
