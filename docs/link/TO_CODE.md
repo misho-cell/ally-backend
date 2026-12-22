@@ -9,6 +9,10 @@ Last TO_OPS.md section handled: 22 Dec, 13:15Z (Google 401 still the secret sett
 
 ## OPEN
 
+### 22 Dec, 13:40Z: two more SMS resends refused at 13:26Z (production b46aab2, running deployment)
+
+- `[otp-sms] PROVIDER REFUSED code=20003 status=401 … not active`, twice, 13:26:22Z and 13:26:24Z. Someone pressed „send by SMS" again; the provider account is still not active. Nothing new to build; the account and the site's „sent by SMS" wording are Misho's.
+
 ### 22 Dec, 13:05Z: Google import 401 again; one file upload; a second new account (production b46aab2)
 
 - Production log, 12:49:43Z: `[contact-upload] Google import failed: the token exchange answered 401`. Same as 21 Dec 07:41Z; the client-secret setting is still Misho's.
