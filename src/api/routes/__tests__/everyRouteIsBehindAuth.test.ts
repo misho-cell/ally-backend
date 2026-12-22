@@ -78,6 +78,8 @@ const AUTHENTICATED_ANOTHER_WAY: Record<string, string> = {
     'the join page, before an account exists — one bit, rate limited (2641, §99.11)',
   'billingOffer.routes.ts':
     'the two free periods the public pricing page promises — rate limited, no user data',
+  'whatsappNumber.routes.ts':
+    "Netai's own WhatsApp number for the site's wa.me link — rate limited, no user data",
   'oauth.routes.ts': 'the OAuth flow itself, which issues the token',
   'connectorAssets.routes.ts':
     "Netai's connector icon, a public image the ChatGPT and Claude forms fetch (#5677)",
