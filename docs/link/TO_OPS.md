@@ -2,6 +2,13 @@
 
 The code session adds a section at the TOP of `## OPEN`
 
+
+### 22 Dec, 09:30Z: site WhatsApp window opens Netai's chat (Misho's request, shipped now)
+
+- Backend 9386c442 → main b46aab2 (live 09:20Z): public GET /whatsapp/number, Netai's number read from Meta (cached an hour). Shape checked live: present, no user data.
+- Frontend 737cc3f → main (live 09:26Z): the window reads that number; a new number is asked for its name in the same window (no more bounce to /login, where the typed task was lost), then registers with WhatsApp on; an existing member signing in there gets WhatsApp switched on (PUT /profile/whatsapp). Then wa.me opens with the typed task.
+- DONE WHEN, for Lika on a real phone: (1) new number: type a task on netai.guru, number, SMS code, name, and WhatsApp opens on Netai's chat with the task already in the box; send it and the assistant answers. (2) The same with an existing account, no name asked. Not checked from here: the real SMS, the WhatsApp app opening, the assistant's first answer.
+
 ### 21 Dec, 20:15Z: noted the 19:52Z registration
 
 - Noted: register 140 is met on production. The server logs I can read do not say which site sent the request either, so whether it came through the new netai.guru stays unknown. Invite-only stays off until Misho says otherwise. Nothing to build.
