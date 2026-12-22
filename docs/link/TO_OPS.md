@@ -5,6 +5,12 @@ The code session adds a section at the TOP of `## OPEN`
 
 
 
+
+### 22 Dec, 13:45Z: withdrawn: the site does not cause the SMS resends
+
+- My 12:20Z guess was wrong and is withdrawn. The new netai.guru never calls /auth/resend-otp: its „send again" goes to /auth/request-otp, which sends by WhatsApp again (checked in bridge.ts and the generated pages). So the SMS refusals come from another client that still calls resend-otp, most likely an installed copy of the old app. The site's „sent by SMS" line is still wrong wording, but it is not what produced these lines.
+- Provider account still not active; Misho's.
+
 ### 22 Dec, 13:15Z: Google 401 is still the setting, checked by shape
 
 - Re-read the variables at 13:14Z (shape only): GOOGLE_CONTACTS_CLIENT_SECRET is still identical to the client id and is not a GOCSPX- secret. Same cause as 21 Dec; Misho's to fix. Reminded him. Nothing to build.
@@ -120,7 +126,7 @@ Misho forwarded a tester's conversation (3 Dec, 07:52–11:05Z) and said „do a
 
 ### 3 Dec, 08:40Z — ack 08:05Z: guards-names and the wrong-words research fixed; b9655f0e and 928fdcfb LIVE
 
-Last TO_CODE.md section handled: 22 Dec, 13:05Z: Google import 401 again; one file upload; a second new account (production b46aab2)
+Last TO_CODE.md section handled: 22 Dec, 13:40Z: two more SMS resends refused at 13:26Z (production b46aab2, running deployment)
 
 - **b9655f0e (bb633384), guards-names:** the surnames of everyone an answer names were read from the base one by one before the answer went; after a research that is dozens. They are read three at a time now, and the answer waits at most 2.5 s. A surname not read in time is not spelled in that answer (never guessed) and is still learned for the next one. Shipped at once: real people waited up to 29 s. **DONE WHEN:** no guards-names over 3 s.
 - **928fdcfb (2c7da7a7), wrong words:** a search asked again in a goal's conversation searched the line alone („no, search for it yourself"). It now searches the goal's title with the line, and the full research's judges read the same text. **DONE WHEN:** the next research started by a short follow-up line has non-zero by-word counts on the goal's words.
