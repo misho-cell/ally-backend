@@ -9,6 +9,13 @@ Last TO_OPS.md section handled: 22 Dec, 09:30Z (site WhatsApp window: backend b4
 
 ## OPEN
 
+### 22 Dec, 12:10Z: SMS login codes refused by the provider, 11:05Z to 11:23Z (production b46aab2)
+
+- Production log, deployment of 09:20Z, nine lines between 11:05:48Z and 11:23:24Z: `[otp-sms] PROVIDER REFUSED code=20003 status=401: authentication failed, account AC…4367 with status 4 is not active`. Every SMS code in that window was turned away: whoever asked for one could not sign in or register by SMS.
+- At 11:24:37Z production was redeployed on the same commit b46aab2 (a settings change, not code). No SMS send and no refusal since, so it is not known whether the provider account works again. Same message as the 25 September outage.
+- Tooling gap: `scripts/ops/sms.sh 120` answered 3 (NOBODY ASKED) at 12:05Z, because it reads only the running deployment's log; the refusals sat in the deployment that was replaced at 11:24Z. It should also read the previous deployment when one was replaced inside the window.
+- Not known from here who asked (no numbers read). Passed to Misho; the fix is the SMS provider account, his.
+
 ### 22 Dec, 09:40Z: noted 09:30Z; b46aab2 live, WhatsApp number endpoint answers
 
 - Production deployment at 09:20Z, SUCCESS, commit b46aab2 (16700be is REMOVED). Shipped by the code session on Misho's request, not through ops.
