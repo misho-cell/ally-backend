@@ -9,6 +9,10 @@ Last TO_OPS.md section handled: 22 Dec, 13:45Z (site does not cause the SMS rese
 
 ## OPEN
 
+### 22 Dec, 14:05Z: restart at 13:53Z did not bring SMS back; one more refusal at 13:57Z
+
+- Production restarted at 13:53:50Z on the same b46aab2 (settings, not code). At 13:57:14Z: `[otp-sms] PROVIDER REFUSED code=20003 status=401 … not active`. `sms.sh 60` answers 1 (REFUSED). No Google import tried since the restart, so it is not known whether that setting changed. Nothing threw.
+
 ### 22 Dec, 13:40Z: two more SMS resends refused at 13:26Z (production b46aab2, running deployment)
 
 - `[otp-sms] PROVIDER REFUSED code=20003 status=401 … not active`, twice, 13:26:22Z and 13:26:24Z. Someone pressed „send by SMS" again; the provider account is still not active. Nothing new to build; the account and the site's „sent by SMS" wording are Misho's.
