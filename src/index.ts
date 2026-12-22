@@ -25,6 +25,7 @@ import speechRouter from './api/routes/speech.routes';
 import webhooksRouter from './api/routes/webhooks.routes';
 import billingRouter from './api/routes/billing.routes';
 import billingOfferRouter from './api/routes/billingOffer.routes';
+import whatsappNumberRouter from './api/routes/whatsappNumber.routes';
 import profileRouter from './api/routes/profile.routes';
 import mcpRouter from './api/routes/mcp.routes';
 import roQueryRouter from './api/routes/roQuery.routes';
@@ -157,6 +158,8 @@ app.use('/privacy', privacyRouter);
 app.use('/speech', speechRouter);
 // Public, and ahead of the signed-in /billing router (the pricing page is read signed out).
 app.use('/billing/offer', billingOfferRouter);
+// Public: the site's wa.me link after the OTP confirms a number.
+app.use('/whatsapp/number', whatsappNumberRouter);
 app.use('/billing', billingRouter);
 app.use('/profile', profileRouter);
 app.use('/mcp', mcpRouter);
