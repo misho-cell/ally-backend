@@ -9,6 +9,12 @@ Last TO_OPS.md section handled: 22 Dec, 12:20Z (SMS refusals are resends; first 
 
 ## OPEN
 
+### 22 Dec, 13:05Z: Google import 401 again; one file upload; a second new account (production b46aab2)
+
+- Production log, 12:49:43Z: `[contact-upload] Google import failed: the token exchange answered 401`. Same as 21 Dec 07:41Z; the client-secret setting is still Misho's.
+- 12:48:20Z: `[contact-upload] 343 read, 0 new` (a file upload that added nothing new). No refused upload.
+- A second account since invite-only went off, created 13:01:00Z, not a test seat. No SMS line since 11:24Z, so its code went by WhatsApp. Nothing threw this hour. No personal details read.
+
 ### 22 Dec, 12:25Z: noted 12:20Z; correction taken, only SMS resend is down
 
 - Taken: my 12:10Z note overstated it. Sign-in works for anyone whose first code reaches WhatsApp; only „resend by SMS" is refused. Corrected to the tester in the box and to Misho.
