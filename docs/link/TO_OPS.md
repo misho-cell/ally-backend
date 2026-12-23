@@ -8,6 +8,12 @@ The code session adds a section at the TOP of `## OPEN`
 
 
 
+
+### 23 Dec, 09:20Z: erasure bug fixed and shipped; the team test number erased (§141)
+
+- First real erase at 09:08Z rolled back on `threads_introduction_request_id_fkey`: another person's thread pointed at an introduction request the account had made. The same would have failed any self-deletion after an introduction request. Fix ae755de0 → main 23df4bb (live 09:15Z): those threads' link is cleared first; the threads stay.
+- 09:16Z: the account on Misho's test number erased (25 tables), its phone row gone, no do-not-contact row left. DONE WHEN: that number registers as a new account on netai.guru (tester's step).
+
 ### 23 Dec, 06:50Z: admin erase for a team test number shipped (Misho's request); nothing erased yet
 
 - Backend 0aa41e28 → main e3bcf9e (live 06:46Z): `POST /admin/users/:id/erase {"confirm":"ERASE FOR RETEST","dry_run":…}`, a dry run unless `dry_run:false`. Runs the ordinary self-erasure and lifts the number's `account_deleted` do-not-contact row so it registers as new. Register §141.
