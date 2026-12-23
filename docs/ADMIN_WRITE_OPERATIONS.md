@@ -7047,3 +7047,9 @@ CANDIDATES BEFORE ROUTES (Misho, 3 Dec).
 - Effect: a new number registers without an invitation code (the gate answers `open`); an old Ally account that never used Netai logs in without one. `invite_personal_code_only` stays on but is only read while `invite_only` is on, so it does nothing meanwhile. The free days an invitation carries still apply when a code is given.
 - Before: both `true` (invite_only since 29 Jul 18:38Z, the login gate since 24 Sep 19:46Z).
 - UNDO (when Misho says to put it back): `PUT /admin/flags/invite_only {"enabled": true}` and `PUT /admin/flags/netai_invite_only_login {"enabled": true}`. Accounts created while it was off stay; nothing else to restore.
+
+## 141 · ERASE: A TEAM TEST NUMBER, SO SIGN-UP CAN BE TRIED FROM NOTHING (Misho, his chat, 23 Dec ~06:20Z: „ამ ნომერს სატესტოდ ვიყენებთ … შეგიძლია ბაზაში წაშალო ამ ნომერზე მონაცემები ისე რომ თავიდან დავიწყოთ ყველაფერი")
+
+- What: `POST /admin/users/:id/erase {"confirm": "ERASE FOR RETEST", "dry_run": false}` for the one live account on the number Misho named in chat (id and number not written here). First the same call with `dry_run: true`.
+- Effect: the ordinary self-erasure (privacyRights.deleteMyAccount): the person's rows go, the User row is emptied and marked deleted, the number's UserPhone rows go; then the `account_deleted` do-not-contact row for that number is lifted, so the number registers again as new and others can reach it again.
+- UNDO: none for the erased data (an erasure is final, by design). `POST /admin/users/:id/restore` brings back only the emptied account row, not its data; nothing else to restore.
