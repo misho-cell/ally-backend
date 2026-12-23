@@ -46,7 +46,7 @@ describe('the WhatsApp contacts ask', () => {
     mockLanguage.mockResolvedValue('ka');
   });
 
-  it('says why and carries a day-long link, in the member’s language', async () => {
+  it('says why and carries the member’s link, in their language', async () => {
     mockQuery.mockResolvedValueOnce({ rows: [{ ask: true }] });
 
     await expect(askForContactsOnce(42, '995555000000')).resolves.toBe(true);
@@ -55,7 +55,7 @@ describe('the WhatsApp contacts ask', () => {
     expect(mockLink).toHaveBeenCalledWith('42', 1440);
     const [, phone, text] = mockReply.mock.calls[0] as [number, string, string];
     expect(phone).toBe('995555000000');
-    expect(text).toContain('სწორი ადამიანების მოსაძებნად');
+    expect(text).toContain('შენი კონტაქტები მჭირდება');
     expect(text).toContain(URL_);
   });
 
@@ -93,6 +93,13 @@ describe('the WhatsApp contacts ask', () => {
     for (const language of ['ka', 'en', 'ru', 'es'] as const) {
       expect(contactsAskLine(language, URL_)).toContain(URL_);
     }
+  });
+
+  it('says it in Lika’s words, the link last', () => {
+    const line = contactsAskLine('ka', URL_);
+    expect(line).toContain('შენი კონტაქტები მჭირდება');
+    expect(line).toContain('აქვე მკითხე და დაგეხმარები');
+    expect(line.endsWith(URL_)).toBe(true);
   });
 
   it('is asked after the member’s own line is on its way', () => {

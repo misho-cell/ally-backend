@@ -29,6 +29,12 @@ const PAGE_STYLE = `
           border: 1px solid #E8E5DA; }
   details summary { color: #6E7268; font-size: 14px; margin-bottom: 12px; cursor: pointer; }
   .status { margin-top: 16px; font-size: 15px; }
+  .notice { position: fixed; inset: 0; background: rgba(34, 48, 42, 0.45); display: flex;
+            align-items: flex-start; justify-content: center; padding-top: 48px; }
+  .notice[hidden] { display: none; }
+  .notice div { background: #fff; border-radius: 20px; padding: 22px; max-width: 360px;
+                width: calc(88% - 44px); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18); }
+  .notice p { color: #22302A; font-size: 16px; }
 `;
 
 function page(body: string, script = ''): string {
@@ -87,13 +93,25 @@ function shortcutBlock(shortcut: UploadWays['shortcut']): string {
   if (shortcut === null) return '';
   return `
 <div id="iphone" class="way" hidden>
-<a class="button" href="${escapeAttr(shortcut.installUrl)}">1. დაამატე Shortcut · Add the Shortcut</a>
+<a id="add-shortcut" class="button" href="${escapeAttr(shortcut.installUrl)}">1. დაამატე Shortcut · Add the Shortcut</a>
 ${STEP_ADDED}
 ${STEP_SETTING}
 <a class="button" href="${escapeAttr(shortcut.runUrl)}">3. გაუშვი · Run it</a>
 ${STEP_RUN_HINT}
-</div>`;
+</div>
+${SHORTCUT_ADDED_NOTICE}`;
 }
+
+/**
+ * Lika, 23 Dec: right after the Shortcut is added, a notice says what comes
+ * next. iOS tells a page nothing when a Shortcut is added, so it shows when
+ * the member comes back from the Shortcuts app after tapping step 1.
+ */
+const SHORTCUT_ADDED_NOTICE = `<div id="added-notice" class="notice" role="dialog" aria-modal="true" hidden><div>
+<p>Shortcut დაემატა. დაბრუნდი იმავე ბმულზე და დააჭირე Run-ს (გაუშვი).<br>
+The Shortcut is added. Come back to this same link and tap Run (გაუშვი).</p>
+<button id="added-ok" type="button">კარგი · OK</button>
+</div></div>`;
 
 function googleBlock(googlePath: string | null): string {
   if (googlePath === null) return '';
@@ -130,6 +148,32 @@ const DEVICE_SCRIPT = `<script>
 })();
 </script>`;
 
+/** Shows the added-Shortcut notice once, when the member returns after tapping step 1. */
+const ADDED_NOTICE_SCRIPT = `<script>
+(function () {
+  var add = document.getElementById('add-shortcut');
+  var notice = document.getElementById('added-notice');
+  if (!add || !notice) return;
+  var KEY = 'netai-shortcut-adding';
+  function remember(value) {
+    try { if (value) sessionStorage.setItem(KEY, '1'); else sessionStorage.removeItem(KEY); }
+    catch (e) { notice.dataset.adding = value ? '1' : ''; }
+  }
+  function adding() {
+    try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return notice.dataset.adding === '1'; }
+  }
+  function showIfBack() {
+    if (document.visibilityState !== 'visible' || !adding()) return;
+    remember(false);
+    notice.hidden = false;
+  }
+  add.addEventListener('click', function () { remember(true); });
+  document.addEventListener('visibilitychange', showIfBack);
+  window.addEventListener('pageshow', showIfBack);
+  document.getElementById('added-ok').addEventListener('click', function () { notice.hidden = true; });
+})();
+</script>`;
+
 export function renderUploadPage(postPath: string, ways: UploadWays = NO_WAYS): string {
   const oneTapOffered = ways.googlePath !== null || ways.shortcut !== null;
   const intro = oneTapOffered
@@ -139,7 +183,7 @@ Netai searches your contacts for the right people. Pick the easiest way.</p>`
   const body = `
 <h1>კონტაქტების ატვირთვა</h1>${intro}${shortcutBlock(ways.shortcut)}${googleBlock(ways.googlePath)}${fileBlock(oneTapOffered)}
 <div id="status" class="status" aria-live="polite"></div>`;
-  return page(body, DEVICE_SCRIPT + uploadScript(postPath));
+  return page(body, DEVICE_SCRIPT + ADDED_NOTICE_SCRIPT + uploadScript(postPath));
 }
 
 /** Reads the chosen file in the browser and posts it to this link. */
