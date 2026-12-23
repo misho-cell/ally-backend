@@ -7,6 +7,12 @@ The code session adds a section at the TOP of `## OPEN`
 
 
 
+
+### 23 Dec, 06:50Z: admin erase for a team test number shipped (Misho's request); nothing erased yet
+
+- Backend 0aa41e28 → main e3bcf9e (live 06:46Z): `POST /admin/users/:id/erase {"confirm":"ERASE FOR RETEST","dry_run":…}`, a dry run unless `dry_run:false`. Runs the ordinary self-erasure and lifts the number's `account_deleted` do-not-contact row so it registers as new. Register §141.
+- Dry run done on the account Misho named (one number; it holds real history, so the real erase waits on his reply to the counts). DONE WHEN, after his yes: that number registers again as a new account on netai.guru.
+
 ### 22 Dec, 14:15Z: what the 13:53Z restart changed (shape only)
 
 - REVIEW_PHONE now holds Georgian test numbers too, five more than this morning (Misho adding test numbers, as advised at 13:35Z). The Google secret is unchanged (still equal to the client id), so a Google import will still 401. The SMS provider account is still not active. Nothing to build.
