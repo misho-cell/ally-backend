@@ -134,6 +134,7 @@ import {
 import { NextFunction, Router, Request, Response } from 'express';
 import { body, header, param, query as queryParam, validationResult } from 'express-validator';
 import { deleteTestSeat } from '../../services/testSeatDelete.service';
+import { eraseAccountForRetest } from '../../services/adminErase.service';
 import {
   buildWarRoomCards,
   CARD_STATUSES,
@@ -3363,6 +3364,54 @@ adminRouter.delete(
     } catch (error) {
       // eslint-disable-next-line no-console
       console.error('[seat-delete]', (error as Error).message);
+      res.status(500).json({ success: false, error: 'სერვერის შეცდომა' });
+    }
+  },
+);
+
+/**
+ * Misho, 23 Dec: a team member's own number erased so sign-up can be tried
+ * again from nothing (adminErase.service). Misho's word for that account and
+ * a line in ADMIN_WRITE_OPERATIONS come first; the body must say so.
+ *
+ *   POST /admin/users/:id/erase { confirm: "ERASE FOR RETEST", dry_run?: boolean }
+ *   200 { dryRun, erasure, numbersFreed }   400 bad input   404 no live account
+ */
+const ERASE_CONFIRMATION = 'ERASE FOR RETEST';
+
+adminRouter.post(
+  '/users/:id/erase',
+  param('id').isInt({ min: 1 }),
+  body('confirm').equals(ERASE_CONFIRMATION),
+  body('dry_run').optional().isBoolean({ strict: true }),
+  async (req: Request, res: Response) => {
+    if (!validationResult(req).isEmpty()) {
+      res.status(400).json({
+        success: false,
+        error: `an account id and confirm: "${ERASE_CONFIRMATION}" are expected`,
+      });
+      return;
+    }
+    const userId = Number(req.params.id);
+    const dryRun = (req.body as { dry_run?: boolean }).dry_run !== false;
+    try {
+      const outcome = await eraseAccountForRetest(userId, dryRun);
+      // eslint-disable-next-line no-console
+      console.log(
+        `[admin-erase] admin ${(req as AuthenticatedRequest).user.userId} account ${userId} ` +
+          `dry_run=${dryRun}: ${outcome.ok ? `${outcome.numbersFreed} number(s)` : outcome.refusal}`,
+      );
+      if (!outcome.ok) {
+        res.status(404).json({ success: false, error: outcome.refusal });
+        return;
+      }
+      const { erasure, numbersFreed } = outcome;
+      res
+        .status(200)
+        .json({ success: true, data: { dryRun: outcome.dryRun, erasure, numbersFreed } });
+    } catch (error) {
+      // eslint-disable-next-line no-console
+      console.error('[admin-erase]', (error as Error).message);
       res.status(500).json({ success: false, error: 'სერვერის შეცდომა' });
     }
   },

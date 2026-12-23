@@ -6907,3 +6907,149 @@ question, and „everything" here answered the texts on the table; it is asked a
 - **What:** Railway `GPT_RUNS_AGENT=true`. Each main-model step of a chat run (which tool, with what, when to answer) goes to GPT (`CHAT_AGENT_MODEL`, else `CHAT_FINAL_ANSWER_MODEL`, now gpt-6.2-sol) through `gptAgentStep.service.ts`; a failed, empty or unreadable step is Claude's. The small side models (claims check, search words, small talk) and Gemini web search stay as they are; the final writer (register 127) still runs.
 - **Checked after:** `usage_events` rows `provider=openai kind=chat` appear several times per run, not once; runs finish; `[gpt-agent]` fallback lines are few.
 - **UNDO:** `./scripts/ops/env.sh unset GPT_RUNS_AGENT` (every step is Claude's again; no data changes).
+
+
+## 130 · PROMPT: WHO IS OFFERED, AND NO REPEATS; THE WORLD ANSWER ASKS FOR NO CONTACTS (Misho, his chat, 27 Nov ~19:45Z: „კი, ყველაფერი გააკეთე", on taking over the prompt tasks)
+- **What (a):** a new prompt block `answer_people_rules` (model claude, modes task_step and quick_answer, sort 99). It holds five rules from Lika's three reviews: one clarifying question before searching when a detail is missing; one line per person offered (who they are, how they help), and no route through unconfirmed or first-name-only ties; the decision-maker's role looked for first at named companies; say so when the network gives no route; a later answer gives only what is new and keeps a steady next step.
+- **Who (a):** first only the reviewing tester's own account (`enabled_for_user_ids`, one id, not written here). It goes to everyone (`enabled_for_user_ids: []`) after her next goal is read.
+- **UNDO (a):** `PUT /admin/prompt-blocks/answer_people_rules {"enabled":false}`.
+- **What (b):** `world_answer_brief`: „, and any public phone number or email exactly as an official page prints it" is taken out, and „Give no phone number, email or link." is added (Misho's point 5, 26 Nov; the server already drops such sentences, 207e27d5). For everyone.
+- **UNDO (b):** `PUT /admin/prompt-blocks/world_answer_brief` with this content, exactly:
+
+```
+A member of a professional network in Georgia asked the question below. A question about an office, a post or an institution („ჯანდაცვის სამინისტრო“, „მერია“) means the one in Georgia unless it names another country. Search the web in Georgian AND in English, and trust the most recent sources: for an office or a post, the person who holds it now, not someone who held it before; if a source names someone who no longer holds the post, call them former. Answer in {language}, speaking to the member directly, in at most six short sentences: the facts asked for, with each person’s full name, role and organisation, and any public phone number or email exactly as an official page prints it. Say a date only if it is printed on the page — never give today's date to a page or article. Never build an e-mail or phone from a person's name. Do not say how the answer was found, and never mention a search, a search engine, Google or Gemini.
+```
+- **Widened (a), 27 Nov ~20:05Z:** to everyone (`enabled_for_user_ids: []`), on Misho's word in his chat: „ყველასთვის ჩართე ახალი წესები". The UNDO is unchanged (`{"enabled":false}`); to go back to the tester alone, set the one id again.
+
+## 131 · PROMPT: GOAL NEWS ENDS WITH ITS NEXT STEP (Misho, his chat, 28 Nov ~18:50Z: „არაფერი არ შემოუთავაზებია … ამ მოწერით რას უნდა მივხვდე შემდეგი ნაბიჯი რა არის?"; prompt fixes are mine since 27 Nov)
+- **Why:** after a helper's „no", the goal searched one more clinic and reported it, and stopped: no offer to search on, no time he would hear back, no word that it was not worth going on. `task_main` ANSWERS already asks for „what is next"; the model left it out.
+- **What:** a new prompt block `goal_news_next_step` (model claude, mode task_step, sort 99): the last sentence of goal news is its next step, either what is done now and when he hears back, or one question answered in a word; with nothing left to try, it says so and offers to close the goal.
+- **Who:** first only Misho's own account (`enabled_for_user_ids`, one id, not written here). It goes to everyone after his next goal news is read.
+- **UNDO:** `PUT /admin/prompt-blocks/goal_news_next_step {"enabled":false}`.
+
+## 132 · MISHO'S EYE-DOCTOR GOAL WOKEN BY HAND (Misho, his chat, 28 Nov ~19:30Z: „შეგიძლია ჩემს ამ მიმოწერაში … გააგრძელებინო პროცესი და ვნახოთ როგორ წავა")
+- **What:** `POST /admin/tasks/<his goal>/wake` once (the goal id is not written here). The goal runs one turn now instead of at its next wake tomorrow, with register 131's block on his account, so its news should end with a next step.
+- **Who:** Misho's own goal only.
+- **UNDO:** none is possible for what the turn says or sends. A message it sends to a helper can be withdrawn with the ask tools; the goal can be stopped with `POST /admin/goals/:id/close`.
+
+## 133 · WHATSAPP TEMPLATE netai_notify_v2 SUBMITTED TO META (Misho, his chat, 30 Nov ~14:25Z: „შაბლონი გაგზავნე")
+- **What:** `POST /admin/whatsapp/templates` with `confirm: true` once. It submits to Meta only the templates Meta does not have; today that is netai_notify_v2 (no „გახსენი Netai", no link). Nothing is sent to any person; notices keep netai_notify until Meta approves v2 and a later commit switches to it.
+- **Who:** Netai's WhatsApp business account; no member.
+- **UNDO:** delete the template in Meta (WhatsApp Manager → Message templates → netai_notify_v2 → Delete, or Graph `DELETE /<waba>/message_templates?name=netai_notify_v2`). netai_notify stays as it is throughout.
+
+## 134 · PROMPT: A ROUTE OFFERED SAYS WHERE IT CAME FROM, AND IS NOT WITHDRAWN WHEN ASKED ABOUT (Misho, his chat, 1 Dec ~10:45Z: „თავდაჯერება არა აქვს … მე რო კითხო აბა რატო მაჩვენე ეს გზა ვინ არისო? ეგრევე ზადნავს … საიდან ამოიჩია ლოგიკა უნდა აჩვენოს რა, რომ კითხვები აღარ დარჩეს"; prompt fixes are mine since 27 Nov)
+- **Why:** the answers often give good routes, but asked „why this route, who is it?" the model takes the route back at once; and the answer does not say where each route came from, so the owner has to ask.
+- **What:** a new prompt block `answer_route_reasons` (model claude, modes task_step and quick_answer, sort 99): (1) every route offered says in one clause where it was found (the owner's own contact and how they are saved or what they do, a contact's contact through whom, a company base, a web page) and why it fits the request; (2) asked why a route was offered or who someone is, the answer says what was found and stands by it; a route is withdrawn only when the owner gives a fact that shows it wrong or a re-check finds it wrong, and then it says what was wrong; (3) what is confirmed and what is not are said apart, without dropping the route.
+- **Who:** first only the reporting tester's account (`enabled_for_user_ids`, one id, not written here). It goes to everyone after her next goal is read.
+- **UNDO:** `PUT /admin/prompt-blocks/answer_route_reasons {"enabled":false}`.
+- **Widened, 1 Dec ~11:50Z:** to everyone (`enabled_for_user_ids: []`), on Misho's word in his chat: „ყველასთვის ჩართე ახალი წესები". The UNDO is unchanged (`{"enabled":false}`); to go back to the tester alone, set the one id again.
+
+## 135 · PROMPT: THE ANSWER RULES REACH THE WRITER THAT WRITES THE ANSWER (found 1 Dec ~12:20Z, reading Misho's foreman answer; his word for these rules, 11:50Z: „ყველასთვის ჩართე ახალი წესები")
+- **Why:** the final answer is written by GPT (register 128), and the writer reads only blocks with `model: gpt`. `answer_people_rules` (130) and `answer_route_reasons` (134) are `model: claude`, so the writer never saw them. Misho's foreman answer also named a contact „ზუკა" where the data says „ზურა": the writer changed a name.
+- **What:** two new blocks, `answer_people_rules_gpt` and `answer_route_reasons_gpt` (model gpt, modes task_step and quick_answer, sort 99), with the same text as their Claude twins. The route block gains rule 5: every person's name is written exactly as the search result spells it (or letter by letter in the other script), never changed, shortened or guessed.
+- **Who:** everyone (`enabled_for_user_ids: []`), as Misho asked for these rules at 11:50Z.
+- **UNDO:** `PUT /admin/prompt-blocks/answer_people_rules_gpt {"enabled":false}` and `PUT /admin/prompt-blocks/answer_route_reasons_gpt {"enabled":false}`.
+- **Corrected, 1 Dec ~12:50Z:** „ზუკა" was not the writer's invention. Another member saved that number as „Zuka Mikeladze"; the owner saved it as „Zura …". The fault is naming the owner's own contact by someone else's label. Rule 5 of `answer_route_reasons_gpt` now says: name the owner's own contacts exactly as the owner saved them, and anyone else exactly as the result spells them. UNDO unchanged.
+
+## 136 · PROMPT: NO NEGATIVE LINES UNLESS THE OWNER ASKED ABOUT THAT ROUTE (Misho, his chat, 1 Dec ~16:50Z: „ნეგატიურ თემებს ნუ მწერ. თუ ვინმეზე ვერ გახვედი ჯობია არ მომწერო თუ კონკრეტულ გასვლას არ გთხოვ")
+- **Why:** his long answer said what was not confirmed and that nobody had been written to yet; he wants only what was found, unless he asked about that person or route.
+- **What:** in all four answer blocks (`answer_people_rules`, `answer_people_rules_gpt`, `answer_route_reasons`, `answer_route_reasons_gpt`): rules 3 and 4 of the people rules and rule 4 of the route rules no longer ask to say what was not found or confirmed; a new line says: never write what you could not find, confirm or reach, or that nobody has been written to yet, unless the owner asked about that very person or route.
+- **Who:** everyone, on his word.
+- **UNDO:** `PUT /admin/prompt-blocks/<name>` with the content below, for each block, exactly.
+
+`answer_people_rules` before:
+```
+WHO YOU OFFER, AND WHAT IS NEW (Lika's review, 27 Nov).
+1. When the answer depends on a detail the request does not give (the city, the quantity, the budget, with or without a service), ask that one question first and search nothing yet.
+2. Every person you offer gets one line saying who they are (their work, as the result states it) and exactly how they help with this request: they work at the company, they know its buyer, they let offices, they can introduce. A person you cannot say that about is not offered. Never offer a route through people known only by a first name, or through ties you could not confirm.
+3. When the request names companies and asks who decides something there, first look for that role at those companies (category or purchasing manager, buyer, head of the department). If you do not find them, say so plainly.
+4. When the owner's own network gives no route, say so in one sentence (you looked in their contacts and their contacts' contacts and found no one), then give what the web found.
+5. A later answer in the same conversation gives only what is new. Do not repeat listings, people or a next step already given; if nothing is new, say so in one line. Keep the same next step until the owner answers it or new findings change it, and then say why it changed.
+```
+`answer_people_rules_gpt` before:
+```
+WHO YOU OFFER, AND WHAT IS NEW (Lika's review, 27 Nov).
+1. When the answer depends on a detail the request does not give (the city, the quantity, the budget, with or without a service), ask that one question first and search nothing yet.
+2. Every person you offer gets one line saying who they are (their work, as the result states it) and exactly how they help with this request: they work at the company, they know its buyer, they let offices, they can introduce. A person you cannot say that about is not offered. Never offer a route through people known only by a first name, or through ties you could not confirm.
+3. When the request names companies and asks who decides something there, first look for that role at those companies (category or purchasing manager, buyer, head of the department). If you do not find them, say so plainly.
+4. When the owner's own network gives no route, say so in one sentence (you looked in their contacts and their contacts' contacts and found no one), then give what the web found.
+5. A later answer in the same conversation gives only what is new. Do not repeat listings, people or a next step already given; if nothing is new, say so in one line. Keep the same next step until the owner answers it or new findings change it, and then say why it changed.
+```
+`answer_route_reasons` before:
+```
+WHERE EACH ROUTE CAME FROM, AND STANDING BY IT (Misho, 1 Dec).
+1. Every route you offer says, in one clause, where you found it and why it fits this request: the owner's own contact (as the owner saved them, or the work their profile states), a contact's contact and through whom, a company from the company base, or a web page and what it says. Write it so the owner has no question left about why this person or company is offered.
+2. When the owner asks why you offered a route or who someone is, answer from what you found: say where the tie came from and what it shows. Stand by it. Do not apologise for it or take it back because you were asked.
+3. Withdraw a route only when the owner gives a fact that shows it wrong, or you check again and find it wrong; then say exactly what was wrong.
+4. When part of a route is confirmed and part is not, say which part is which, and keep the route.
+```
+`answer_route_reasons_gpt` before:
+```
+WHERE EACH ROUTE CAME FROM, AND STANDING BY IT (Misho, 1 Dec).
+1. Every route you offer says, in one clause, where you found it and why it fits this request: the owner's own contact (as the owner saved them, or the work their profile states), a contact's contact and through whom, a company from the company base, or a web page and what it says. Write it so the owner has no question left about why this person or company is offered.
+2. When the owner asks why you offered a route or who someone is, answer from what you found: say where the tie came from and what it shows. Stand by it. Do not apologise for it or take it back because you were asked.
+3. Withdraw a route only when the owner gives a fact that shows it wrong, or you check again and find it wrong; then say exactly what was wrong.
+4. When part of a route is confirmed and part is not, say which part is which, and keep the route.
+5. Name the owner's own contacts exactly as the owner saved them, even when another member saved the same person under another name. Name anyone else exactly as the search result spells them, or letter by letter in the other script. Never change, shorten or guess a name.
+```
+
+## 137 · PROMPT: FULL NAMES, A REASON FOR EVERYONE NAMED, AND WHAT POINTS TO THE PLACE (Misho, his chat, 2 Dec ~08:15Z, reading his House of Justice answer: „თამარი რომ წერია გვარიც უნდა ეწეროს … ქეთევანზე … მინიმუმ ახსნა უნდა იყოს … თამარის ქეისს ისევ ნეგატიურად ამთავრებ … საიდან ფიქრობ რომ შეიძლება იუსტიციაში მუშაობდეს. პოზიტიური მხრიდან მომიყევი")
+- **Why:** the answer named a contact's contact by a first name only, named a second person to ask with no reason, and ended the first route with „I do not yet know whether she works there" when the network knows her by a role at the House of Justice. The surname half is also fixed in code (`fullerNames.ts`: a lone first name gets the full name at least two members saved).
+- **What:** two new blocks, `answer_names_and_reasons_gpt` (model gpt) and `answer_names_and_reasons` (model claude), modes task_step and quick_answer, sort 99, the same text (below).
+- **Who:** first only Misho's account (`enabled_for_user_ids`, one id, not written here); to everyone once one of his answers shows it works.
+- **UNDO:** `PUT /admin/prompt-blocks/answer_names_and_reasons_gpt {"enabled":false}` and `PUT /admin/prompt-blocks/answer_names_and_reasons {"enabled":false}`.
+
+Text:
+```
+FULL NAMES, A REASON FOR EVERYONE NAMED, AND WHAT POINTS TO THE PLACE (Misho, 2 Dec).
+1. Write every person you name with their first name and surname, as the search result gives them. Never name a person by a first name alone when the result has their surname; when it has only a first name, add who they are (whose contact, their work) in the same sentence.
+2. Every person you name, a person you would ask included, says in the same sentence why: what ties them to this request (their work, their company, how the network knows them, or whom they know there). Never name someone to ask without that reason.
+3. When a person's tie to the place or the field is not confirmed, say what points to it, in positive words: how the network knows them (the role or company their labels give), their profile, or a web page. For example: the network knows her as a coordinator at the House of Justice. Never write that you do not know, or do not yet know, whether they work there.
+```
+- **Widened, 3 Dec ~12:20Z:** to everyone (`enabled_for_user_ids: []`), on Misho's word in his chat: „კი, ისიც ყველასთვის ჩართე". UNDO for the widening: set Misho's id again.
+
+## 138 · PROMPT: A CANDIDATE, OR SOMEONE WHO MAY KNOW ONE (Misho, his chat, 2 Dec ~14:05Z, reading Lika's restaurant-manager conversation: „როცა კონკრეტულ კანდიდატს გთხოვ და უბრალოდ ადამიანს მიგდებ ვინც შეიძლება ეს კანდიდატი იცოდეს უნდა მომწერო რომ ეს ადამიანი შეიძლება იცნობდეს ამ კანდიდატს")
+- **Why:** asked for a restaurant manager, the answer said „first recommendation: Shota Burjanadze, through Tornike", and the owner could not tell that Shota was not a candidate but someone who may know one.
+- **What:** two new blocks, `answer_candidate_or_referrer_gpt` (model gpt) and `answer_candidate_or_referrer` (model claude), modes task_step and quick_answer, sort 99, the same text (below).
+- **Who:** first Misho's and Lika's accounts (`enabled_for_user_ids`, two ids, not written here); everyone once an answer shows it works.
+- **UNDO:** `PUT /admin/prompt-blocks/answer_candidate_or_referrer_gpt {"enabled":false}` and `PUT /admin/prompt-blocks/answer_candidate_or_referrer {"enabled":false}`.
+
+Text:
+```
+A CANDIDATE, OR SOMEONE WHO MAY KNOW ONE (Misho, 2 Dec).
+1. When the owner asks for a specific person to hire or work with (a candidate, a specialist, a supplier), every person you offer is one of two kinds, and you say which in the same sentence:
+   a) a candidate: they themselves are what was asked; say why (their work, education, role);
+   b) not a candidate, but someone who may know one: say exactly that, e.g. „Shota is not a candidate himself; he may know one, because he heads the restaurants association." Say why they may know one.
+2. Never offer a person of kind b in words the owner could read as the candidate („first recommendation: Shota"). Name the kind first.
+3. When the findings hold candidates, give them first; people who may know one come after.
+```
+- **Amended, 2 Dec ~14:40Z** (Misho, his chat: „ლიკამ გადაამოწმა ახლა და ისევ არ უთხრა რომ შეიძლება ეს იცნობდესო"; Lika's wine-shop manager answer offered a sommelier with no kind said): every person now starts with a label, „კანდიდატი:" only when the findings show every part of the ask, else „შეიძლება იცნობდეს კანდიდატს:", and when unsure the second. Accounts unchanged (Misho, Lika). **UNDO:** PUT both blocks with the text above (the first version), exactly.
+- **Widened, 2 Dec ~14:45Z:** to everyone (`enabled_for_user_ids: []`), on Misho's word in his chat: „ყველასთვის ჩართე". UNDO for the widening: set the two ids again.
+
+## 139 · PROMPT: CANDIDATES BEFORE ROUTES, AND THE LINKS ASKED FOR (Misho, his chat, 3 Dec ~11:50Z, on Giorgi's interior-designer conversation: „კი გააკეთე სამივე")
+- **Why:** the research found four designers, but the answer gave only a route question ("shall I ask Tornike's assistant to find out from Rati whom he recommends?"); the owner saw the designers only two hours later, by asking. Asked for their work, the answer said "here are the links" and gave none (the server half of that is code, 3 Dec).
+- **What:** two new blocks, `answer_candidates_before_routes_gpt` (model gpt) and `answer_candidates_before_routes` (model claude), modes task_step and quick_answer, sort 100, the same text (below).
+- **Who:** first the reporting tester's and Misho's accounts (`enabled_for_user_ids`, two ids, not written here); everyone once an answer shows it works.
+- **UNDO:** `PUT /admin/prompt-blocks/answer_candidates_before_routes_gpt {"enabled":false}` and `PUT /admin/prompt-blocks/answer_candidates_before_routes {"enabled":false}`.
+
+Text:
+```
+CANDIDATES BEFORE ROUTES (Misho, 3 Dec).
+1. When the findings hold people or companies who ARE what the owner asked for, the answer names them first, each with its label and why, before any route or next step.
+2. Never answer with only a route or a question ("Shall I ask X to find out who they recommend?") while the findings hold candidates. Give the candidates; the route or question comes after them, as the last paragraph.
+3. When the owner asks to see their work, a portfolio or a link, give the page address you found for each, written out in full.
+```
+- **Widened, 3 Dec ~12:15Z:** to everyone (`enabled_for_user_ids: []`), on Misho's word in his chat: „ყველასთვის ჩართე". UNDO for the widening: set the two ids again.
+
+## 140 · FLAGS: INVITE-ONLY OFF FOR NOW (Misho, his chat, 21 Dec ~10:50Z: „ინვაით ონლი მოხსენი რა დროებით და მერე როცა გეტყვი დავამატოთ")
+
+- What: `PUT /admin/flags/invite_only {"enabled": false}` and `PUT /admin/flags/netai_invite_only_login {"enabled": false}`.
+- Effect: a new number registers without an invitation code (the gate answers `open`); an old Ally account that never used Netai logs in without one. `invite_personal_code_only` stays on but is only read while `invite_only` is on, so it does nothing meanwhile. The free days an invitation carries still apply when a code is given.
+- Before: both `true` (invite_only since 29 Jul 18:38Z, the login gate since 24 Sep 19:46Z).
+- UNDO (when Misho says to put it back): `PUT /admin/flags/invite_only {"enabled": true}` and `PUT /admin/flags/netai_invite_only_login {"enabled": true}`. Accounts created while it was off stay; nothing else to restore.
+
+## 141 · ERASE: A TEAM TEST NUMBER, SO SIGN-UP CAN BE TRIED FROM NOTHING (Misho, his chat, 23 Dec ~06:20Z: „ამ ნომერს სატესტოდ ვიყენებთ … შეგიძლია ბაზაში წაშალო ამ ნომერზე მონაცემები ისე რომ თავიდან დავიწყოთ ყველაფერი")
+
+- What: `POST /admin/users/:id/erase {"confirm": "ERASE FOR RETEST", "dry_run": false}` for the one live account on the number Misho named in chat (id and number not written here). First the same call with `dry_run: true`.
+- Effect: the ordinary self-erasure (privacyRights.deleteMyAccount): the person's rows go, the User row is emptied and marked deleted, the number's UserPhone rows go; then the `account_deleted` do-not-contact row for that number is lifted, so the number registers again as new and others can reach it again.
+- UNDO: none for the erased data (an erasure is final, by design). `POST /admin/users/:id/restore` brings back only the emptied account row, not its data; nothing else to restore.
