@@ -482,6 +482,27 @@ export async function exportMyData(userId: string): Promise<Record<string, unkno
 }
 
 /**
+ * 23 Dec (Misho's test-number erase, 09:08Z): another person's thread can point
+ * at an introduction request this account made (threads.introduction_request_id,
+ * migration 007), and that link made the whole erasure fail on the foreign key.
+ * Their thread is theirs and stays; only its link to the request that is about
+ * to go is cleared (this account's own threads are deleted just after anyway).
+ * Returns how many threads were unlinked.
+ */
+export async function unlinkOthersThreads(
+  client: Pick<PoolClient, 'query'>,
+  userId: string,
+): Promise<number> {
+  const unlinked = await client.query(
+    `UPDATE threads SET introduction_request_id = NULL
+      WHERE introduction_request_id IN
+            (SELECT id FROM introduction_requests WHERE requester_user_id = $1)`,
+    [userId],
+  );
+  return unlinked.rowCount ?? 0;
+}
+
+/**
  * Erase the account. Everything Postgres-side happens in ONE transaction: a
  * half-deleted account is worse than none, because the person is told they are
  * gone and they are not. Neo4j and the opt-out write follow, and are logged
@@ -544,6 +565,10 @@ export async function deleteMyAccount(userId: string, dryRun = false): Promise<E
     // told "deleted" while nothing was deleted is the worst failure this file
     // can have. A mismatch is now recorded and reported, never silent.
     const columns = await existingColumns(client);
+    if (tables.has('threads') && tables.has('introduction_requests')) {
+      const unlinked = await unlinkOthersThreads(client, userId);
+      if (unlinked > 0) counts['threads (links to erased requests cleared)'] = unlinked;
+    }
     for (const { table, column } of OWNED_TABLES) {
       if (!tables.has(bareName(table))) continue;
       if (!columns.has(`${bareName(table)}.${bareName(column)}`)) {
