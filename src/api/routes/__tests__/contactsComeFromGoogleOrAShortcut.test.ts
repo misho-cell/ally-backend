@@ -112,6 +112,17 @@ describe('the one-tap ways in', () => {
     );
   });
 
+  // Lika, 23 Dec: right after adding, a notice says to come back and run it.
+  it('holds the added-Shortcut notice hidden until the member returns from step 1', async () => {
+    mockOpen.mockResolvedValue(true);
+    const html = await (await fetch(`${base}/${TOKEN}`)).text();
+
+    expect(html).toMatch(/id="added-notice"[^>]*hidden/u);
+    expect(html).toContain('Shortcut დაემატა. დაბრუნდი იმავე ბმულზე და დააჭირე Run-ს (გაუშვი).');
+    expect(html).toContain('id="add-shortcut"');
+    expect(html).toContain("addEventListener('visibilitychange', showIfBack)");
+  });
+
   it('answers 404 for a screenshot that is not there', async () => {
     expect((await fetch(`${base}/guide/nope.jpg`)).status).toBe(404);
     expect((await fetch(`${base}/guide/constructor.jpg`)).status).toBe(404);

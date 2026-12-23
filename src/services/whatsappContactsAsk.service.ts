@@ -18,19 +18,24 @@ export const CONTACTS_ASKED_EVENT = 'whatsapp_contacts_asked';
 const QUERY_TIMEOUT_MS = 4_000;
 const URL_MARK = '{url}';
 
+/** Lika, 23 Dec: her wording, with the reason, the link, and where to ask for help. */
 export const CONTACTS_ASK_LINE: Readonly<Record<RunLanguage, string>> = {
   ka:
-    'სწორი ადამიანების მოსაძებნად შენი კონტაქტები მჭირდება: მათში ვეძებ, ვინ გიცნობს და ვინ ' +
-    `დაგეხმარება. დაამატე აქედან: ${URL_MARK}\nბმული მხოლოდ შენია და 24 საათი მოქმედებს.`,
+    'იმისთვის, რომ შენი დავალებები უკეთ შევასრულო, საჭირო ადამიანები მოგიძებნო და მათთან ' +
+    'დაგაკავშირო, შენი კონტაქტები მჭირდება.\n\nდაამატე კონტაქტები ამ ბმულიდან. თუ რომელიმე ' +
+    `ნაბიჯი გაუგებარი იქნება, აქვე მკითხე და დაგეხმარები.\n\n${URL_MARK}`,
   en:
-    'To find the right people I need your contacts: I search them for who knows you and who ' +
-    `can help. Add them here: ${URL_MARK}\nThe link is yours alone and works for 24 hours.`,
+    'To do your tasks better, find the people you need and connect you with them, I need your ' +
+    'contacts.\n\nAdd your contacts from this link. If any step is unclear, ask me right here ' +
+    `and I will help.\n\n${URL_MARK}`,
   ru:
-    'Чтобы найти нужных людей, мне нужны твои контакты: я ищу в них, кто тебя знает и кто ' +
-    `может помочь. Добавь их здесь: ${URL_MARK}\nСсылка только твоя и действует 24 часа.`,
+    'Чтобы лучше выполнять твои задачи, находить нужных людей и связывать тебя с ними, мне нужны ' +
+    'твои контакты.\n\nДобавь контакты по этой ссылке. Если какой-то шаг будет непонятен, спроси ' +
+    `меня прямо здесь, и я помогу.\n\n${URL_MARK}`,
   es:
-    'Para encontrar a las personas adecuadas necesito tus contactos: busco en ellos quién te ' +
-    `conoce y quién puede ayudarte. Añádelos aquí: ${URL_MARK}\nEl enlace es solo tuyo y vale 24 horas.`,
+    'Para hacer mejor tus tareas, encontrar a las personas que necesitas y ponerte en contacto con ' +
+    'ellas, necesito tus contactos.\n\nAñade tus contactos desde este enlace. Si algún paso no ' +
+    `queda claro, pregúntame aquí mismo y te ayudo.\n\n${URL_MARK}`,
 };
 
 /** Pure: the ask in the member's language, with their link in it. */
