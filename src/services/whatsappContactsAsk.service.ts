@@ -2,6 +2,7 @@ import { contactsShortcut, googleContactsClient } from '../config/contactsImport
 import { query } from '../db/postgres/client';
 import { createUploadLink, WHATSAPP_LINK_MINUTES } from './contactUploadLinks.service';
 import { recordProductEvent } from './productEvents.service';
+import { REVERSE_TIE_SOURCE } from './reverseTieSource';
 import { RunLanguage } from './runLanguage';
 import { userLanguage } from './threads.service';
 import { replyInWhatsapp } from './whatsappChannel.service';
@@ -43,13 +44,19 @@ export function contactsAskLine(language: RunLanguage, url: string): string {
   return (CONTACTS_ASK_LINE[language] ?? CONTACTS_ASK_LINE.ka).replace(URL_MARK, url);
 }
 
-/** True when the member has no contacts in Netai and has never been asked in WhatsApp. */
+/**
+ * True when the member brought no contacts of their own and was never asked.
+ * Reverse ties (other people's phonebooks that hold this member, written at
+ * sign-up) are not the member's contacts: counting them asked nobody, since
+ * almost every new member arrives with some.
+ */
 async function shouldAsk(userId: number): Promise<boolean> {
   const result = await query<{ ask: boolean }>(
-    `SELECT NOT EXISTS (SELECT 1 FROM "UserAlias" WHERE "contactId" = $1)
+    `SELECT NOT EXISTS (SELECT 1 FROM "UserAlias"
+                         WHERE "contactId" = $1 AND source IS DISTINCT FROM $3)
         AND NOT EXISTS (SELECT 1 FROM product_events WHERE user_id = $1 AND event = $2)
         AS ask`,
-    [userId, CONTACTS_ASKED_EVENT],
+    [userId, CONTACTS_ASKED_EVENT, REVERSE_TIE_SOURCE],
     QUERY_TIMEOUT_MS,
   );
   return result.rows[0]?.ask === true;

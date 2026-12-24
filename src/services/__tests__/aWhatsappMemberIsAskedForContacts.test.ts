@@ -74,7 +74,16 @@ describe('the WhatsApp contacts ask', () => {
     expect(mockReply).not.toHaveBeenCalled();
     const [sql, params] = mockQuery.mock.calls[0] as [string, unknown[]];
     expect(sql).toContain('"UserAlias"');
-    expect(params).toEqual([42, CONTACTS_ASKED_EVENT]);
+    expect(params).toEqual([42, CONTACTS_ASKED_EVENT, 'reverse_tie']);
+  });
+
+  // 24 Dec: every new member arrives with reverse ties, so counting them asked no one.
+  it("does not count other people's phonebooks as the member's own contacts", async () => {
+    mockQuery.mockResolvedValueOnce({ rows: [{ ask: false }] });
+    await askForContactsOnce(42, '995555000000');
+    const [sql, params] = mockQuery.mock.calls[0] as [string, unknown[]];
+    expect(sql).toContain('source IS DISTINCT FROM $3');
+    expect(params[2]).toBe('reverse_tie');
   });
 
   it('waits while neither Google nor the Shortcut is set up', async () => {
