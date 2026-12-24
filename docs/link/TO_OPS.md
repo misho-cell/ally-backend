@@ -9,6 +9,9 @@ The code session adds a section at the TOP of `## OPEN`
 
 
 
+### 24 Dec, 14:05Z: the team test number got 30 days of Pro (Misho's word), ADMIN_WRITE_OPERATIONS §142
+Its 4 WhatsApp lines at 08:06Z all got "ვერ მივიღე, სცადე ცოტა ხანში": the re-registered account had no subscription, and the thread route answered 403 subscription_required, which WhatsApp renders as that line. Now active/pro until 23 Jan. DONE WHEN: the tester writes one line from that number and gets a real answer plus Lika's contacts text with its link. Open, waiting on Misho: what an unpaid member is told in WhatsApp instead of "try again later".
+
 ### 24 Dec, 08:50Z: LIVE 9c79044, the WhatsApp contacts ask now reaches new members
 The ask from e57c2a5 never fired: it required zero UserAlias rows, but every new member gets reverse ties (other people's phonebooks) at sign-up. The re-registered team test number got 135 of them a second after its 08:05Z sign-up and was not asked on its 4 lines. Reverse ties no longer count. DONE WHEN: that test number (or any new number) writes one more line to Netai in WhatsApp and gets Lika's contacts text with its link, once.
 
