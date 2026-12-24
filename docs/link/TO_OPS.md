@@ -9,6 +9,9 @@ The code session adds a section at the TOP of `## OPEN`
 
 
 
+### 24 Dec, 08:50Z: LIVE 9c79044, the WhatsApp contacts ask now reaches new members
+The ask from e57c2a5 never fired: it required zero UserAlias rows, but every new member gets reverse ties (other people's phonebooks) at sign-up. The re-registered team test number got 135 of them a second after its 08:05Z sign-up and was not asked on its 4 lines. Reverse ties no longer count. DONE WHEN: that test number (or any new number) writes one more line to Netai in WhatsApp and gets Lika's contacts text with its link, once.
+
 ### 23 Dec, 12:40Z: LIVE e57c2a5, Lika's two contacts tasks (Misho's request)
 1. WhatsApp: a member with no contacts gets the ask on their first line in Lika's words (why, the personal upload link, "ask me here if a step is unclear"). DONE WHEN: a fresh number (no contacts) writes to Netai in WhatsApp and gets that text with its link.
 2. Upload page, iPhone: after tapping "1. დაამატე Shortcut" and returning from the Shortcuts app, a notice shows Lika's text "Shortcut დაემატა. დაბრუნდი იმავე ბმულზე და დააჭირე Run-ს (გაუშვი)." with an OK button, once. DONE WHEN: seen on a real iPhone. Checked only in a phone-emulating browser, not on a real iPhone.
