@@ -7053,3 +7053,15 @@ CANDIDATES BEFORE ROUTES (Misho, 3 Dec).
 - What: `POST /admin/users/:id/erase {"confirm": "ERASE FOR RETEST", "dry_run": false}` for the one live account on the number Misho named in chat (id and number not written here). First the same call with `dry_run: true`.
 - Effect: the ordinary self-erasure (privacyRights.deleteMyAccount): the person's rows go, the User row is emptied and marked deleted, the number's UserPhone rows go; then the `account_deleted` do-not-contact row for that number is lifted, so the number registers again as new and others can reach it again.
 - UNDO: none for the erased data (an erasure is final, by design). `POST /admin/users/:id/restore` brings back only the emptied account row, not its data; nothing else to restore.
+
+## 142 · SUBSCRIPTION: 30-DAY PRO GRANT TO THE TEAM TEST NUMBER (Misho, his chat, 24 Dec ~14:00Z: „Give test access")
+
+The team test number erased under §141 re-registered on 24 Dec 08:05Z as a new
+account with subscription_status `inactive`. Every WhatsApp line it wrote got
+the thread route's 403 `subscription_required`, which WhatsApp renders as
+„ვერ მივიღე, სცადე ცოტა ხანში". Misho chose test access over the tester paying.
+
+- Route: `POST /admin/users/:id/subscription` `{ "action": "grant", "tier": "pro", "days": 30 }` (§1).
+- Account: the live account on the team test number (id not written here).
+- Tokens: none granted; the account already holds 2000.
+- UNDO: `POST /admin/users/:id/subscription` `{ "action": "deactivate" }` returns it to no access.
