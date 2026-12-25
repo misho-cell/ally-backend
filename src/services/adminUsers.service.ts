@@ -34,6 +34,8 @@ import { getUserAsks } from './adminUserAsks.service';
 import { cohortForUser } from './inviteCohorts.service';
 import { paymentHistory } from './payments.service';
 import { isStaffUser } from './staff';
+import { REVERSE_TIE_SOURCE } from './reverseTieSource';
+import { userEngagement } from './adminUserEngagement.service';
 
 const TREND_WINDOW_DAYS = 30;
 const RECENT_SEARCH_LIMIT = 10;
@@ -76,43 +78,109 @@ function toNeoNumber(value: unknown): number | null {
   return Number(value);
 }
 
-export async function listUsers(
-  rawQuery: string,
-  rawLimit: number,
-  subscribedOnly: boolean,
-): Promise<UserListItem[]> {
-  const q = rawQuery.trim().toLowerCase();
-  const like = `%${q}%`;
-  const limit = Math.min(Math.max(Math.floor(rawLimit) || DEFAULT_LIST_LIMIT, 1), MAX_LIST_LIMIT);
+/** A first-entry filter, in Tbilisi days; either side may be open. */
+export interface FirstEntryRange {
+  readonly from: string | null;
+  readonly to: string | null;
+}
 
-  const result = await query<{
-    id: number;
-    name: string | null;
-    city: string | null;
-    subscription_status: string;
-    created_at: string | null;
-    last_active: string | null;
-    contacts_count: string;
-    phones: string[];
-  }>(
-    `SELECT u.id, u.name, u.city, u.subscription_status,
+export interface ListUsersOptions {
+  readonly query: string;
+  readonly limit: number;
+  readonly subscribedOnly: boolean;
+  readonly firstEntry: FirstEntryRange | null;
+}
+
+export const ADMIN_DAY_ZONE = 'Asia/Tbilisi';
+
+interface ListRow {
+  id: number;
+  name: string | null;
+  city: string | null;
+  subscription_status: string;
+  created_at: string | null;
+  last_active: string | null;
+  first_entry: unknown;
+  contacts_count: string;
+  phones: string[];
+}
+
+// Lika, 23 Dec: contacts are the ones this person uploaded — a reverse tie is
+// somebody else's phonebook naming them, and counting it showed contacts on
+// accounts that never uploaded any ($6).
+const LIST_COLUMNS = `u.id, u.name, u.city, u.subscription_status,
             u."createdAt" AS created_at,
             (SELECT MAX(c.created_at) FROM conversations c
               WHERE c.user_id = u.id AND c.role = 'user' AND c.kind = 'message') AS last_active,
-            (SELECT COUNT(DISTINCT ua.phone) FROM "UserAlias" ua WHERE ua."contactId" = u.id) AS contacts_count,
-            ARRAY(SELECT phone FROM "UserPhone" up WHERE up."userId" = u.id ORDER BY phone) AS phones
-     FROM "User" u
-     WHERE u."deletedAt" IS NULL
+            (SELECT COUNT(DISTINCT ua.phone) FROM "UserAlias" ua
+              WHERE ua."contactId" = u.id AND ua.source IS DISTINCT FROM $6) AS contacts_count,
+            ARRAY(SELECT phone FROM "UserPhone" up WHERE up."userId" = u.id ORDER BY phone) AS phones`;
+const LIST_MATCH = `u."deletedAt" IS NULL
        AND ($1 = ''
             OR LOWER(u.name) LIKE $2
             OR EXISTS (SELECT 1 FROM "UserPhone" up WHERE up."userId" = u.id AND up.phone LIKE $2))
-       AND (NOT $4 OR u.subscription_status = ANY($5))
-     ORDER BY u."createdAt" DESC NULLS LAST
-     LIMIT $3`,
-    [q, like, limit, subscribedOnly, SUBSCRIBED_STATUSES],
-  );
+       AND (NOT $4 OR u.subscription_status = ANY($5))`;
+/** The earliest thing the person did in Netai themselves — see adminUserEngagement. */
+const FIRST_ENTRY_OF_ROW = `LEAST(
+         (SELECT MIN(c.created_at) AT TIME ZONE 'UTC' FROM conversations c
+           WHERE c.user_id = u.id AND c.role = 'user' AND c.kind = 'message'),
+         (SELECT MIN(s.started_at) FROM app_sessions s WHERE s.user_id = u.id),
+         (SELECT MIN(sa.created_at) FROM search_activity sa WHERE sa.user_id = u.id::text))`;
 
-  return result.rows.map((r) => ({
+const LIST_SQL = `SELECT ${LIST_COLUMNS}, ${FIRST_ENTRY_OF_ROW} AS first_entry
+     FROM "User" u
+     WHERE ${LIST_MATCH}
+     ORDER BY u."createdAt" DESC NULLS LAST
+     LIMIT $3`;
+
+// Filtering on first entry reads it for everybody, so it is gathered once per
+// source (one grouped scan each) rather than three lookups per account.
+const LIST_BY_FIRST_ENTRY_SQL = `WITH fe AS (
+       SELECT user_id, MIN(at) AS first_at FROM (
+         SELECT user_id, MIN(created_at) AT TIME ZONE 'UTC' AS at FROM conversations
+          WHERE role = 'user' AND kind = 'message' GROUP BY user_id
+         UNION ALL
+         SELECT user_id, MIN(started_at) FROM app_sessions GROUP BY user_id
+         UNION ALL
+         SELECT user_id::int, MIN(created_at) FROM search_activity
+          WHERE user_id ~ '^[0-9]+$' GROUP BY user_id) x
+       GROUP BY user_id)
+     SELECT ${LIST_COLUMNS}, fe.first_at AS first_entry
+     FROM fe JOIN "User" u ON u.id = fe.user_id
+     WHERE ${LIST_MATCH}
+       AND ($8::date IS NULL OR (fe.first_at AT TIME ZONE $7)::date >= $8::date)
+       AND ($9::date IS NULL OR (fe.first_at AT TIME ZONE $7)::date <= $9::date)
+     ORDER BY fe.first_at DESC
+     LIMIT $3`;
+
+export async function listUsers(options: ListUsersOptions): Promise<UserListItem[]> {
+  const q = options.query.trim().toLowerCase();
+  const limit = Math.min(
+    Math.max(Math.floor(options.limit) || DEFAULT_LIST_LIMIT, 1),
+    MAX_LIST_LIMIT,
+  );
+  const base = [
+    q,
+    `%${q}%`,
+    limit,
+    options.subscribedOnly,
+    SUBSCRIBED_STATUSES,
+    REVERSE_TIE_SOURCE,
+  ];
+  const range = options.firstEntry;
+  const result =
+    range === null
+      ? await query<ListRow>(LIST_SQL, base, PROFILE_QUERY_TIMEOUT_MS)
+      : await query<ListRow>(
+          LIST_BY_FIRST_ENTRY_SQL,
+          [...base, ADMIN_DAY_ZONE, range.from, range.to],
+          PROFILE_QUERY_TIMEOUT_MS,
+        );
+  return result.rows.map(toListItem);
+}
+
+function toListItem(r: ListRow): UserListItem {
+  return {
     id: Number(r.id),
     name: r.name,
     phones: r.phones ?? [],
@@ -120,8 +188,9 @@ export async function listUsers(
     subscriptionStatus: r.subscription_status,
     createdAt: r.created_at,
     lastActiveAt: r.last_active,
+    netaiFirstEntryAt: toIso(r.first_entry),
     contactsCount: toNumber(r.contacts_count),
-  }));
+  };
 }
 
 async function getAccount(userId: number): Promise<UserAccount | null> {
@@ -267,23 +336,29 @@ async function getNetwork(userId: number): Promise<UserNetwork> {
 }
 
 async function getActivity(userId: number): Promise<UserActivity> {
+  // Lika, 23 Dec: these counted every row Netai keeps on the account — its own
+  // lines, captions, engine events — so 204 accounts that never wrote a word
+  // showed threads and messages beside empty first/last fields (which were
+  // already the person's own). Threads and days are now the ones the person
+  // wrote in; messages are the conversation itself, both sides, and the
+  // engagement block splits them by who wrote.
   const [summary, byDay] = await Promise.all([
     query<{ threads: string; messages: string; first_at: string | null; last_at: string | null }>(
       `SELECT
-         (SELECT COUNT(*) FROM threads WHERE user_id = $1) AS threads,
-         COUNT(*)                                          AS messages,
+         COUNT(DISTINCT thread_id) FILTER (WHERE role = 'user')            AS threads,
+         COUNT(*)                                                          AS messages,
          -- Tester 75679: Netai's own messages are not the person's activity.
-         MIN(created_at) FILTER (WHERE role = 'user' AND kind = 'message') AS first_at,
-         MAX(created_at) FILTER (WHERE role = 'user' AND kind = 'message') AS last_at
+         MIN(created_at) FILTER (WHERE role = 'user')                      AS first_at,
+         MAX(created_at) FILTER (WHERE role = 'user')                      AS last_at
        FROM conversations
-       WHERE user_id = $1 AND (kind IS NULL OR kind <> 'step')`,
+       WHERE user_id = $1 AND kind = 'message'`,
       [userId],
       PROFILE_QUERY_TIMEOUT_MS,
     ),
     query<{ day: string; count: string }>(
       `SELECT TO_CHAR(DATE(created_at), 'YYYY-MM-DD') AS day, COUNT(*) AS count
        FROM conversations
-       WHERE user_id = $1 AND (kind IS NULL OR kind <> 'step')
+       WHERE user_id = $1 AND role = 'user' AND kind = 'message'
          AND created_at > NOW() - ($2 || ' days')::INTERVAL
        GROUP BY DATE(created_at)
        ORDER BY DATE(created_at)`,
@@ -502,8 +577,9 @@ async function getTimeline(userId: number): Promise<UserTimelineEvent[]> {
        (SELECT MIN(created_at) FROM search_activity WHERE user_id = $2)                 AS first_search,
        (SELECT MIN(created_at) FROM introduction_requests WHERE requester_user_id = $1) AS first_intro,
        (SELECT MIN(created_at) FROM ai_notification_log WHERE user_id = $2)             AS first_nudge,
+       -- Lika, 23 Dec: the person's own last line, not Netai's last write.
        (SELECT MAX(created_at) FROM conversations
-          WHERE user_id = $1 AND (kind IS NULL OR kind <> 'step'))                      AS last_active`,
+          WHERE user_id = $1 AND role = 'user' AND kind = 'message')                    AS last_active`,
     [userId, id],
     PROFILE_QUERY_TIMEOUT_MS,
   );
@@ -841,11 +917,13 @@ export async function getAdminUserDetail(userId: number): Promise<UserProfile | 
     diagnostics,
   );
   const usage = await runBlock('usage', () => getUsage(userId), null, diagnostics);
+  const engagement = await runBlock('engagement', () => userEngagement(userId), null, diagnostics);
 
   const profile: UserProfile = {
     account,
     ...(states !== null && { states }),
     ...(usage !== null && { usage }),
+    ...(engagement !== null && { engagement }),
     network,
     activity,
     searches,

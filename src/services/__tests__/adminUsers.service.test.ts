@@ -1,5 +1,10 @@
 jest.mock('../../db/postgres/client', () => ({ query: jest.fn(), __esModule: true }));
 jest.mock('../../db/neo4j/client', () => ({ getSession: jest.fn(), __esModule: true }));
+// Its own suite (adminUserEngagement.service.test.ts) holds the engagement block.
+jest.mock('../adminUserEngagement.service', () => ({
+  userEngagement: jest.fn().mockResolvedValue(null),
+  __esModule: true,
+}));
 jest.mock('../neo4j.keys', () => ({
   getCompositeKeyForUser: jest.fn().mockResolvedValue('key-1'),
   __esModule: true,
@@ -203,13 +208,19 @@ describe('listUsers', () => {
           subscription_status: 'active',
           created_at: '2026-01-01',
           last_active: '2026-06-30',
+          first_entry: new Date('2026-06-20T08:00:00Z'),
           contacts_count: '311',
           phones: ['+995555'],
         },
       ]) as never,
     );
 
-    const result = await listUsers('lika', 9999, true);
+    const result = await listUsers({
+      query: 'lika',
+      limit: 9999,
+      subscribedOnly: true,
+      firstEntry: null,
+    });
 
     expect(result).toEqual([
       {
@@ -220,6 +231,7 @@ describe('listUsers', () => {
         subscriptionStatus: 'active',
         createdAt: '2026-01-01',
         lastActiveAt: '2026-06-30',
+        netaiFirstEntryAt: '2026-06-20T08:00:00.000Z',
         contactsCount: 311,
       },
     ]);
@@ -230,15 +242,47 @@ describe('listUsers', () => {
       100,
       true,
       ['active', 'trialing'],
+      'reverse_tie',
     ]);
   });
 
   it('passes subscribedOnly=false when the toggle is off', async () => {
     mockQuery.mockResolvedValueOnce(rows([]) as never);
 
-    await listUsers('', 50, false);
+    await listUsers({ query: '', limit: 50, subscribedOnly: false, firstEntry: null });
 
-    expect(mockQuery.mock.calls[0][1]).toEqual(['', '%%', 50, false, ['active', 'trialing']]);
+    expect(mockQuery.mock.calls[0][1]).toEqual([
+      '',
+      '%%',
+      50,
+      false,
+      ['active', 'trialing'],
+      'reverse_tie',
+    ]);
+  });
+
+  it('counts only the contacts the person uploaded, never reverse ties', async () => {
+    mockQuery.mockResolvedValueOnce(rows([]) as never);
+
+    await listUsers({ query: '', limit: 50, subscribedOnly: false, firstEntry: null });
+
+    expect(String(mockQuery.mock.calls[0][0])).toContain('ua.source IS DISTINCT FROM $6');
+  });
+
+  it('filters by the Tbilisi day of first entry, either side open', async () => {
+    mockQuery.mockResolvedValueOnce(rows([]) as never);
+
+    await listUsers({
+      query: '',
+      limit: 50,
+      subscribedOnly: false,
+      firstEntry: { from: '2026-12-20', to: null },
+    });
+
+    const [sql, params] = mockQuery.mock.calls[0];
+    expect(String(sql)).toContain('WITH fe AS');
+    expect(String(sql)).toContain('ORDER BY fe.first_at DESC');
+    expect((params as unknown[]).slice(6)).toEqual(['Asia/Tbilisi', '2026-12-20', null]);
   });
 });
 

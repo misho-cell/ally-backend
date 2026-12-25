@@ -11,9 +11,9 @@ describe('the admin screen counts people, not labels', () => {
   const code = readFileSync(join(__dirname, '..', 'adminUsers.service.ts'), 'utf8');
 
   it('counts distinct phones in the list and on the profile', () => {
-    expect(code).toContain(
-      '(SELECT COUNT(DISTINCT ua.phone) FROM "UserAlias" ua WHERE ua."contactId" = u.id)',
-    );
+    // Lika, 23 Dec: the list counts the person's own uploads, not reverse ties.
+    expect(code).toContain('(SELECT COUNT(DISTINCT ua.phone) FROM "UserAlias" ua');
+    expect(code).toContain('WHERE ua."contactId" = u.id AND ua.source IS DISTINCT FROM $6)');
     expect(code).toContain(
       'SELECT COUNT(DISTINCT phone) AS count FROM "UserAlias" WHERE "contactId" = $1',
     );

@@ -7065,3 +7065,23 @@ the thread route's 403 `subscription_required`, which WhatsApp renders as
 - Account: the live account on the team test number (id not written here).
 - Tokens: none granted; the account already holds 2000.
 - UNDO: `POST /admin/users/:id/subscription` `{ "action": "deactivate" }` returns it to no access.
+
+## 143 · ENV: THE CONVERSATION READER REOPENED FOR NAMED ADMIN LOGINS (Misho, his chat, 25 Dec: „Build all of it", answering „ჩატების კითხვა ისევ გავხსნა (45 დღემდე, მხოლოდ დასახელებული ადმინებისთვის) და დანარჩენი ავაშენო?")
+
+Lika's admin request (23 Dec) found every profile's conversations showing „the
+pilot reader has ended": the reader's dated window (D147, Ticket 19 [16]) had
+passed. Misho chose to reopen it, inside the same rule: a date at most 45 days
+out, and only the admin logins named on the list.
+
+- What: two Railway variables, through `scripts/ops/env.sh set` (value on stdin):
+  - `PILOT_CONVERSATION_READER_UNTIL` = `2027-02-07T20:00:00Z` (44 days from 25 Dec).
+  - `PILOT_CONVERSATION_READER_USER_IDS` = four admin logins: the founder's, Misho's
+    two, and Lika's (ids not written here; they are the staff accounts on the
+    `admin_password_set` product events).
+- Effect: those four logins read conversations, and the new unanswered list,
+  from the user page. Every read is logged with the reading admin's id. Any
+  other admin still gets the 403 that names the refused id.
+- Before: `PILOT_CONVERSATION_READER_UNTIL` held a date that had passed.
+- UNDO: `scripts/ops/env.sh unset PILOT_CONVERSATION_READER_UNTIL`, then any push to
+  main to restart (unset does not redeploy). The reader closes for everyone.
+  On 7 Feb it closes by itself.
