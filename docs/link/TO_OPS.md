@@ -9,6 +9,9 @@ The code session adds a section at the TOP of `## OPEN`
 
 
 
+### 25 Dec, 11:15Z: LIVE f192738, a stop typed in WhatsApp is answered there (Misho's "Fix it now")
+25 Dec 09:31Z a real member typed a short stop in WhatsApp; the goal stopped, the run's own reply was dropped as a reply to a stopped goal, and WhatsApp got nothing. stopGoal now sends its stop line to the WhatsApp reply the thread is owed. Button stops unchanged. DONE WHEN: a stop typed in WhatsApp on a goal gets "შევაჩერე: ..." back in WhatsApp.
+
 ### 24 Dec, 14:05Z: the team test number got 30 days of Pro (Misho's word), ADMIN_WRITE_OPERATIONS §142
 Its 4 WhatsApp lines at 08:06Z all got "ვერ მივიღე, სცადე ცოტა ხანში": the re-registered account had no subscription, and the thread route answered 403 subscription_required, which WhatsApp renders as that line. Now active/pro until 23 Jan. DONE WHEN: the tester writes one line from that number and gets a real answer plus Lika's contacts text with its link. Open, waiting on Misho: what an unpaid member is told in WhatsApp instead of "try again later".
 
