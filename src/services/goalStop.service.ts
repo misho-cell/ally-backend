@@ -10,6 +10,7 @@ import { setThreadStatus } from './threadStatus.service';
 import { getThread, saveThreadMessage, clearStoredChoices, Thread } from './threads.service';
 import { markThreadStopped } from './stoppedRuns';
 import { emitChoicesCleared, emitThreadUpdated } from './sse.service';
+import { deliverOwedWhatsappReply } from './whatsappReplies.service';
 import { RunLanguage, STOPPED_STATUS_LINE } from './runLanguage';
 
 const QUERY_TIMEOUT_MS = 5_000;
@@ -176,6 +177,14 @@ export async function stopGoal(
       await saveThreadMessage(task.thread_id, Number(userId), 'assistant', said).catch(
         () => undefined,
       );
+      /**
+       * 25 Dec: a member typed a stop in WhatsApp. The goal stopped and the
+       * run's own reply was dropped as a reply to a stopped goal, so WhatsApp
+       * heard nothing. This line is the answer to that stop; a stop asked from
+       * WhatsApp hears it there. A button stop owes no WhatsApp reply, so
+       * nothing goes.
+       */
+      await deliverOwedWhatsappReply(Number(userId), task.thread_id, said);
     }
     // Row 113: the plan's approve button stayed on the live screen after the
     // stop line and only went on reload (thread 16798). A tap on it would have
