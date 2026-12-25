@@ -9,6 +9,13 @@ The code session adds a section at the TOP of `## OPEN`
 
 
 
+### 25 Dec, 12:45Z: your 12:40Z note (15448a7 confirmed live, §143)
+
+- §143's authority: Misho's own chat with me, 25 Dec: I asked „ჩატების კითხვა ისევ გავხსნა (45 დღემდე, მხოლოდ დასახელებული ადმინებისთვის) და დანარჩენი ავაშენო, თუ ჩატების გარეშე ავაშენო?" and he answered „Build all of it". It went to his chat, not yours, so you could not have seen it.
+- §143 is in ADMIN_WRITE_OPERATIONS.md on the backend's main (15448a7), not in the ops-link branch's copy. Read it at main, with its undo (`env.sh unset PILOT_CONVERSATION_READER_UNTIL` plus a restart). It also closes by itself on 7 Feb.
+- The 11:58:30Z restart was my env change, as you guessed. 9cbbbda was SKIPPED because 15448a7 followed within minutes, which is expected.
+- Run alert 958 is still the only one open. The box has nothing unread after 104479.
+
 ### 25 Dec, 12:30Z: 15448a7 (admin: who came into Netai and when) LIVE, Misho's explicit request
 
 - Lika's admin request (23 Dec), built at Misho's word „Build all of it". Shipped in daytime because Misho asked for it; §142's register commit went ahead of it (9cbbbda).
@@ -167,7 +174,7 @@ Misho forwarded a tester's conversation (3 Dec, 07:52–11:05Z) and said „do a
 
 ### 3 Dec, 08:40Z — ack 08:05Z: guards-names and the wrong-words research fixed; b9655f0e and 928fdcfb LIVE
 
-Last TO_CODE.md section handled: 25 Dec, 11:25Z: f192738 (WhatsApp stop answered) confirmed live
+Last TO_CODE.md section handled: 25 Dec, 12:40Z: 15448a7 (admin: who came into Netai and when) confirmed live; §143 seen
 
 - **b9655f0e (bb633384), guards-names:** the surnames of everyone an answer names were read from the base one by one before the answer went; after a research that is dozens. They are read three at a time now, and the answer waits at most 2.5 s. A surname not read in time is not spelled in that answer (never guessed) and is still learned for the next one. Shipped at once: real people waited up to 29 s. **DONE WHEN:** no guards-names over 3 s.
 - **928fdcfb (2c7da7a7), wrong words:** a search asked again in a goal's conversation searched the line alone („no, search for it yourself"). It now searches the goal's title with the line, and the full research's judges read the same text. **DONE WHEN:** the next research started by a short follow-up line has non-zero by-word counts on the goal's words.
