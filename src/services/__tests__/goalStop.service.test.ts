@@ -19,6 +19,10 @@ jest.mock('../sse.service', () => ({
   emitThreadUpdated: jest.fn(),
   __esModule: true,
 }));
+jest.mock('../whatsappReplies.service', () => ({
+  deliverOwedWhatsappReply: jest.fn(),
+  __esModule: true,
+}));
 jest.mock('../threads.service', () => ({
   getThread: jest.fn(),
   saveThreadMessage: jest.fn(),
@@ -35,6 +39,7 @@ import {
 import { setThreadStatus } from '../threadStatus.service';
 import { getThread, saveThreadMessage, clearStoredChoices, Thread } from '../threads.service';
 import { emitChoicesCleared } from '../sse.service';
+import { deliverOwedWhatsappReply } from '../whatsappReplies.service';
 import { noteRunStart, runWasStopped } from '../stoppedRuns';
 import {
   INTRO_WITHDRAWN_LINE,
@@ -108,6 +113,21 @@ describe('stopping a goal, from either route', () => {
       goal_id: 2872,
       said: stoppedLine('კარგი ვეტერინარი თბილისში', 0),
     });
+  });
+
+  // 25 Dec: a stop typed in WhatsApp stopped the goal and the member heard nothing.
+  it('hands the stop line to a WhatsApp reply the thread may be owed', async () => {
+    await stopGoal('501', task());
+    expect(deliverOwedWhatsappReply).toHaveBeenCalledWith(
+      501,
+      14719,
+      stoppedLine('კარგი ვეტერინარი თბილისში', 0),
+    );
+  });
+
+  it('owes WhatsApp nothing for a goal that was already closed', async () => {
+    await stopGoal('501', task({ status: 'closed' }));
+    expect(deliverOwedWhatsappReply).not.toHaveBeenCalled();
   });
 
   it('CANCELS THE ASKS even when the goal was already closed', async () => {
