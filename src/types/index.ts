@@ -1,5 +1,6 @@
 import type { AskBudgetState } from '../services/askBudget.service';
 import type { PaymentHistory } from '../services/payments.service';
+import type { UserEngagement } from '../services/adminUserEngagement.service';
 
 export interface User {
   id: string;
@@ -181,6 +182,8 @@ export interface UserListItem {
   subscriptionStatus: string;
   createdAt: string | null;
   lastActiveAt: string | null;
+  /** The earliest thing they did in Netai themselves; null = never came in. */
+  netaiFirstEntryAt: string | null;
   contactsCount: number;
 }
 
@@ -417,6 +420,8 @@ export interface UserProfile {
     readonly created_at: string;
     readonly active: boolean;
   }>;
+  /** Lika 23 Dec: Netai entry, sessions, conversations, registration, uploads. */
+  engagement?: UserEngagement;
 }
 
 export interface CostByKind {

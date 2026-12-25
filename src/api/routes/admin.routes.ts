@@ -178,7 +178,9 @@ import {
   AdminAccessRow,
   setAdminPassword,
   MIN_ADMIN_PASSWORD_CHARS,
+  FirstEntryRange,
 } from '../../services/adminUsers.service';
+import { unansweredMessages } from '../../services/adminUserEngagement.service';
 import { recordProductEvent } from '../../services/productEvents.service';
 import { getSession } from '../../db/neo4j/client';
 import pool from '../../db/postgres/client';
@@ -1571,12 +1573,43 @@ adminRouter.get(
   },
 );
 
+const DAY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+/** One side of the first-entry filter: absent, a real calendar day, or invalid. */
+function dayParam(raw: unknown): string | null | 'invalid' {
+  if (raw === undefined || raw === '') return null;
+  if (typeof raw !== 'string' || !DAY_PATTERN.test(raw)) return 'invalid';
+  const day = new Date(`${raw}T00:00:00Z`);
+  return !Number.isNaN(day.getTime()) && day.toISOString().startsWith(raw) ? raw : 'invalid';
+}
+
+/** Lika 23 Dec: the users list by the day they first came into Netai (Tbilisi days). */
+export function firstEntryRangeOf(
+  rawFrom: unknown,
+  rawTo: unknown,
+): FirstEntryRange | null | 'invalid' {
+  const from = dayParam(rawFrom);
+  const to = dayParam(rawTo);
+  if (from === 'invalid' || to === 'invalid') return 'invalid';
+  if (from === null && to === null) return null;
+  if (from !== null && to !== null && from > to) return 'invalid';
+  return { from, to };
+}
+
 adminRouter.get('/users', async (req: Request, res: Response<ApiResponse<UserListItem[]>>) => {
   try {
     const q = typeof req.query['q'] === 'string' ? req.query['q'] : '';
     const limit = Number(req.query['limit'] ?? 0);
     const subscribedOnly = req.query['subscribed'] === 'true';
-    const users = await listUsers(q, limit, subscribedOnly);
+    const firstEntry = firstEntryRangeOf(
+      req.query['first_entry_from'],
+      req.query['first_entry_to'],
+    );
+    if (firstEntry === 'invalid') {
+      res.status(400).json({ success: false, error: 'first_entry_from/to: YYYY-MM-DD' });
+      return;
+    }
+    const users = await listUsers({ query: q, limit, subscribedOnly, firstEntry });
     res.status(200).json({ success: true, data: users });
   } catch (error) {
     // eslint-disable-next-line no-console
@@ -4530,7 +4563,7 @@ export function pilotReaderAllowed(req: Request): { allowed: boolean; reason?: s
   if (!readers.has(adminId))
     return {
       allowed: false,
-      reason: `only the founder’s account may read (admin ${adminId} is not it)`,
+      reason: `this admin login is not on the conversation reader's list (admin ${adminId})`,
     };
   return { allowed: true };
 }
@@ -5896,6 +5929,35 @@ adminRouter.get('/pilot/threads', async (req: Request, res: Response) => {
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('[admin pilot threads]', error);
+    res.status(500).json({ success: false, error: 'სერვერის შეცდომა' });
+  }
+});
+
+/**
+ * Lika, 23 Dec: the person's lines Netai never answered, across all their
+ * conversations, newest first. Their own words, so the reader's gate.
+ */
+adminRouter.get('/pilot/unanswered', async (req: Request, res: Response) => {
+  try {
+    const gate = pilotReaderAllowed(req);
+    if (!gate.allowed) {
+      res.status(403).json({ success: false, error: gate.reason });
+      return;
+    }
+    const userId = Number(req.query.user_id);
+    if (!Number.isInteger(userId) || userId <= 0) {
+      res.status(400).json({ success: false, error: 'user_id აუცილებელია' });
+      return;
+    }
+    // eslint-disable-next-line no-console
+    console.log(
+      `[pilot-reader] unanswered of ${userId} read by admin ${(req as AuthenticatedRequest).user.userId}`,
+    );
+    const messages = await unansweredMessages(userId);
+    res.status(200).json({ success: true, data: { user_id: userId, messages } });
+  } catch (error) {
+    // eslint-disable-next-line no-console
+    console.error('[admin pilot unanswered]', error);
     res.status(500).json({ success: false, error: 'სერვერის შეცდომა' });
   }
 });

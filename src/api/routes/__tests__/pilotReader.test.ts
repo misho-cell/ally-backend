@@ -95,6 +95,7 @@ describe('the pilot conversation reader', () => {
  *   GET /pilot/people              the pilot's members by name
  *   GET /pilot/threads             their conversations
  *   GET /pilot/threads/:id/messages  one conversation, in full
+ *   GET /pilot/unanswered          their lines Netai never answered (Lika, 23 Dec)
  *
  * THE LIST IS BEHIND THE SAME DOOR AS THE READING, on purpose — the file's own
  * comment says a list that names the pilot's members is not a lesser
@@ -102,7 +103,7 @@ describe('the pilot conversation reader', () => {
  * than by text: the same sentence appears three times, and a test using
  * `indexOf` would only ever see the first one die.
  */
-describe('all three pilot routes actually ask the gate', () => {
+describe('all four pilot routes actually ask the gate', () => {
   const routes = readFileSync(join(__dirname, '..', 'admin.routes.ts'), 'utf8');
 
   const sites = (): number[] => {
@@ -115,11 +116,11 @@ describe('all three pilot routes actually ask the gate', () => {
     return found;
   };
 
-  it('has exactly three of them, one per route', () => {
-    expect(sites()).toHaveLength(3);
+  it('has exactly four of them, one per route', () => {
+    expect(sites()).toHaveLength(4);
   });
 
-  it.each([0, 1, 2])('site %i refuses with 403 and the gate’s own reason', (i) => {
+  it.each([0, 1, 2, 3])('site %i refuses with 403 and the gate’s own reason', (i) => {
     const at = sites()[i];
     const block = routes.slice(at, at + 260);
 
