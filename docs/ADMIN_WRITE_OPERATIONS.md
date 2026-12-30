@@ -7092,3 +7092,12 @@ out, and only the admin logins named on the list.
 - Effect: as §141. Since migration 307 the erasure also removes the WhatsApp consent and its history, so the number starts with no choice made, on the site and in the chat.
 - After: a fresh registration has no subscription (as after §141, see §142), so WhatsApp lines will be refused until access is granted again; that grant needs its own word and its own section.
 - UNDO: none for the erased data (an erasure is final, by design). `POST /admin/users/:id/restore` brings back only the emptied account row.
+
+## 145 · SUBSCRIPTION: 30-DAY PRO GRANT TO THE TEAM TEST NUMBER AGAIN, AFTER §144 (Misho, his chat, 30 Dec ~13:25Z: „Give test access")
+
+As §142: the number erased under §144 registers again without a subscription, and every WhatsApp line it writes would be refused. Misho chose test access again.
+
+- Route: `POST /admin/users/:id/subscription` `{ "action": "grant", "tier": "pro", "days": 30 }` (§1), made as soon as the number has registered again (a watcher in the code session checks every 30 s, for up to 3 hours).
+- Account: the new live account on the team test number (id not written here).
+- Tokens: none granted.
+- UNDO: `POST /admin/users/:id/subscription` `{ "action": "deactivate" }` returns it to no access.
