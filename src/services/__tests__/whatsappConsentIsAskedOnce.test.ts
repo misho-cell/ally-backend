@@ -108,7 +108,7 @@ describe('the chat question', () => {
     expect(CHAT_QUESTION).toContain(
       'გინდა, WhatsApp-ში შენი პირადი ასისტენტი ვიყო და აქვე გამოგიგზავნო შენი დავალებების შედეგები და შეხსენებები?',
     );
-    expect(CHAT_QUESTION).toContain('„გაჩერება"');
+    expect(CHAT_QUESTION).toContain('„გაჩერება“');
     expect(CHAT_BUTTONS).toEqual(['კი, თანახმა ვარ', 'მოგვიანებით']);
     expect(CHAT_BUTTONS.every((b) => b.length <= 20)).toBe(true);
   });
