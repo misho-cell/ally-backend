@@ -7085,3 +7085,10 @@ out, and only the admin logins named on the list.
 - UNDO: `scripts/ops/env.sh unset PILOT_CONVERSATION_READER_UNTIL`, then any push to
   main to restart (unset does not redeploy). The reader closes for everyone.
   On 7 Feb it closes by itself.
+
+## 144 · ERASE: THE TEAM TEST NUMBER AGAIN, FOR LIKA TO TRY THE NEW CONSENT FLOW FROM NOTHING (Misho, his chat, 30 Dec ~13:15Z: „ეს ნომერი შეგიძლია ისევ გაასუფთაო რომ ამ ნომრით გატესტოს ლიკამ თავიდან?")
+
+- What: the same as §141, for the one live account on the number Misho named in chat (id and number not written here). `POST /admin/users/:id/erase {"confirm": "ERASE FOR RETEST", "dry_run": true}` first, then with `dry_run: false`.
+- Effect: as §141. Since migration 307 the erasure also removes the WhatsApp consent and its history, so the number starts with no choice made, on the site and in the chat.
+- After: a fresh registration has no subscription (as after §141, see §142), so WhatsApp lines will be refused until access is granted again; that grant needs its own word and its own section.
+- UNDO: none for the erased data (an erasure is final, by design). `POST /admin/users/:id/restore` brings back only the emptied account row.
