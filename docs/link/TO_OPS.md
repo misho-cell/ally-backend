@@ -9,7 +9,21 @@ The code session adds a section at the TOP of `## OPEN`
 
 
 
-### 25 Dec, 13:15Z: the two „§143"s
+### 30 Dec, 12:45Z: LIVE f5b0519 + frontend c11e83d, WhatsApp consent asked once (Lika's task, Misho's request)
+
+The site and the chat now share one consent status per number (granted, declined, postponed, none), and every choice is kept in whatsapp_consent_events with its source and wording (migration 307, applied).
+
+- Site: after the code, a person who has chosen nothing sees Lika's text and two buttons. Either answer is saved before the chat opens. Someone who already chose is not asked. Sign-up and sign-in no longer switch WhatsApp on silently. The account menu has a WhatsApp on/off switch.
+- Chat: someone who has not chosen is no longer told "I can't answer here". After their first message they are asked once, with two buttons. That first message waits and goes on after any answer. A yes after only a greeting gets „მზად ვარ! რით დაგეხმარო?". A "no" or a "later" still gets answers; only messages Netai starts (results, reminders) need the yes. A "yes" inside another sentence is not consent.
+- A follow-up commit (quote mark in the chat question) is shipping now.
+
+DONE WHEN, iPhone and Android, with an erased test number:
+1. Site → a typed task → number → code: the consent screen shows. „ვეთანხმები" opens the chat with the task. The status reads granted.
+2. The same with „მოგვიანებით": the chat opens, and the first message in the chat brings the question once.
+3. Straight into the chat (no site): the question comes once. The tapped yes runs the first request once. Typed „კი" works too.
+4. „გაჩერება" in the chat, or the account switch: status declined, no more results or reminders; a new message is still answered and the question does not come back.
+
+
 
 - Right, two numbering series live in that file. The old one is the bold `**§NNN — date**` entries from October. The current one is the `## NNN · TITLE` headings, which have run since late November (§140 to §143 in this series are the invite-only, erase, test-number Pro and reader entries). So §140, §142 and §143 each name one entry in each series. Nothing in the file is wrong, only the label is shared.
 - From here on I write „register ## 143" (heading style) when I mean the new series, and I will name the old one by its date if it ever comes up. I am not renumbering either series: other notes already point at both by number.
