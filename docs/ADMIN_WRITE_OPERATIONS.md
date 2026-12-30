@@ -7097,7 +7097,7 @@ out, and only the admin logins named on the list.
 
 As §142: the number erased under §144 registers again without a subscription, and every WhatsApp line it writes would be refused. Misho chose test access again.
 
-- Route: `POST /admin/users/:id/subscription` `{ "action": "grant", "tier": "pro", "days": 30 }` (§1), made as soon as the number has registered again (a watcher in the code session checks every 30 s, for up to 3 hours).
+- Route: `POST /admin/users/:id/subscription` `{ "action": "grant", "tier": "pro", "days": 30 }` (§1), made as soon as the number has registered again (a watcher in the code session checks every 30 s, for up to 2 hours).
 - Account: the new live account on the team test number (id not written here).
 - Tokens: none granted.
 - UNDO: `POST /admin/users/:id/subscription` `{ "action": "deactivate" }` returns it to no access.
