@@ -2,7 +2,26 @@ import { createHmac, timingSafeEqual } from 'crypto';
 import jwt from 'jsonwebtoken';
 import { query } from '../db/postgres/client';
 import { getOrCreateDefaultThread } from './threads.service';
-import { ConsentSource, hasWhatsappConsent, setWhatsappConsent } from './whatsappConsent.service';
+import {
+  ConsentSource,
+  ConsentTextVersion,
+  WhatsAppConsent,
+  chatQuestionWaiting,
+  chatShouldAsk,
+  postponeWhatsappConsent,
+  setWhatsappConsent,
+  whatsappConsentOf,
+} from './whatsappConsent.service';
+import {
+  CHAT_BUTTONS,
+  CHAT_QUESTION,
+  ConsentAnswer,
+  READY_LINE,
+  closeChatQuestion,
+  consentAnswerOf,
+  isOnlyAGreeting,
+  markChatAsked,
+} from './whatsappConsentAsk.service';
 import { askForContactsOnce } from './whatsappContactsAsk.service';
 import {
   WHATSAPP_DEVICE,
@@ -46,9 +65,7 @@ const INTERNAL_TOKEN_TTL = '5m';
 const STOP_WORDS: ReadonlySet<string> = new Set(['stop', 'სტოპ', 'გამოწერა', 'გაჩერება']);
 
 const LINES = {
-  notChosen:
-    'Netai-ს აქ გამოსაყენებლად აპში, პროფილში ჩართე „შეტყობინებები ვოთსაფში". მანამდე აქ ვერ გიპასუხებ.',
-  stopped: 'კარგი — ვოთსაფში აღარაფერს მოგწერ. ხელახლა ჩართვა აპის პროფილიდან შეგიძლია.',
+  stopped: 'კარგი — ვოთსაფში აღარაფერს მოგწერ. ხელახლა ჩართვა პროფილიდან შეგიძლია.',
   // Misho, 24 Nov: the app is retired, so it is not offered as the way round.
   failed: 'ახლა ვერ მივიღე შენი შეტყობინება — სცადე ცოტა ხანში თავიდან.',
 } as const;
@@ -69,6 +86,8 @@ export interface InboundMessage {
   readonly replyTo: string | null;
   /** A voice note's media id at Meta; null for a typed message. */
   readonly voiceId: string | null;
+  /** True when the person tapped one of our buttons rather than typing. */
+  readonly tapped: boolean;
 }
 
 interface RawMessage {
@@ -111,6 +130,7 @@ export function inboundMessagesOf(payload: unknown): InboundMessage[] {
       text: textOf(m),
       replyTo: m.context?.id ?? null,
       voiceId: m.type === 'audio' && typeof m.audio?.id === 'string' ? m.audio.id : null,
+      tapped: m.type === 'interactive' || m.type === 'button',
     }))
     .filter((m) => m.from !== '' && m.wamid !== '' && (m.text !== '' || m.voiceId !== null));
 }
@@ -274,16 +294,88 @@ export async function handleInboundMessage(message: InboundMessage): Promise<voi
     await replyInWhatsapp(userId, message.from, LINES.stopped, null);
     return;
   }
-  if (!(await hasWhatsappConsent(userId))) {
-    await replyInWhatsapp(userId, message.from, LINES.notChosen, null);
-    return;
-  }
-  await routeInboundLine(userId, message);
+  const step = await consentQuestionStep(userId, message, await whatsappConsentOf(userId));
+  if (step === QuestionStep.Asked) return;
+  if (step === QuestionStep.NotAsked) await routeInboundLine(userId, message);
   // Misho, 15 Dec: a member with no contacts yet is asked for them, once.
   await askForContactsOnce(userId, message.from);
 }
 
-/** A member's line, after consent: answered held line, question, or its conversation. */
+// ── Lika, 30 Dec: the consent question, asked once in the chat ───────────────
+
+enum QuestionStep {
+  /** The question went out; the message waits with it. */
+  Asked = 'asked',
+  /** The message answered the question and was dealt with here. */
+  Answered = 'answered',
+  /** The question has nothing to do with this message. */
+  NotAsked = 'not_asked',
+}
+
+/** Asks the question after a first message, or reads the reply to it. */
+async function consentQuestionStep(
+  userId: number,
+  message: InboundMessage,
+  consent: WhatsAppConsent,
+): Promise<QuestionStep> {
+  if (chatQuestionWaiting(consent)) {
+    await replyToQuestion(userId, message);
+    return QuestionStep.Answered;
+  }
+  if (!chatShouldAsk(consent)) return QuestionStep.NotAsked;
+  const words = await typedOrHeard(userId, message, await conversationFor(userId, message.replyTo));
+  if (words === null) return QuestionStep.Asked;
+  if (!(await markChatAsked(userId, words))) return QuestionStep.NotAsked;
+  await replyInWhatsapp(userId, message.from, CHAT_QUESTION, null, CHAT_BUTTONS);
+  return QuestionStep.Asked;
+}
+
+/** Records what the reply chose, then goes on with the first message as a member's line. */
+async function replyToQuestion(userId: number, message: InboundMessage): Promise<void> {
+  const answer = message.voiceId === null ? consentAnswerOf(message.text) : ConsentAnswer.Other;
+  const source = message.tapped ? ConsentSource.WhatsAppButton : ConsentSource.WhatsAppText;
+  await recordAnswer(userId, answer, source);
+  const held = await closeChatQuestion(userId);
+  if (answer === ConsentAnswer.Other) {
+    // Not an answer: the waiting message and this one go on together, as one line.
+    const words = await typedOrHeard(userId, message, await conversationFor(userId, null));
+    if (words === null) return;
+    await routeInboundLine(userId, asLine(message, [held, words].filter(isText).join('\n\n')));
+    return;
+  }
+  if (held !== null && !isOnlyAGreeting(held)) {
+    await routeInboundLine(userId, asLine(message, held));
+  } else if (answer === ConsentAnswer.Yes) {
+    await replyInWhatsapp(userId, message.from, READY_LINE, null);
+  } else if (held !== null) {
+    await routeInboundLine(userId, asLine(message, held));
+  }
+}
+
+async function recordAnswer(
+  userId: number,
+  answer: ConsentAnswer,
+  source: ConsentSource,
+): Promise<void> {
+  if (answer === ConsentAnswer.Yes) {
+    await setWhatsappConsent(userId, true, source, ConsentTextVersion.Chat);
+  } else if (answer === ConsentAnswer.No) {
+    await setWhatsappConsent(userId, false, source, ConsentTextVersion.Chat);
+  } else if (answer === ConsentAnswer.Later) {
+    await postponeWhatsappConsent(userId, source, ConsentTextVersion.Chat);
+  }
+}
+
+function isText(value: string | null): value is string {
+  return value !== null && value.trim() !== '';
+}
+
+/** The person's words as a typed, unquoted line of the same delivery. */
+function asLine(message: InboundMessage, text: string): InboundMessage {
+  return { ...message, text, voiceId: null, replyTo: null, tapped: false };
+}
+
+/** A member's line: answered held line, question, or its conversation. */
 async function routeInboundLine(userId: number, message: InboundMessage): Promise<void> {
   const current = await conversationFor(userId, message.replyTo);
   const typed = await typedOrHeard(userId, message, current);

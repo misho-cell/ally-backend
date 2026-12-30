@@ -14,9 +14,14 @@ import {
 } from '../../services/partH.service';
 import { ApiResponse } from '../../types';
 import {
+  ConsentChoice,
   ConsentSource,
+  ConsentTextVersion,
+  consentStatusOf,
+  postponeWhatsappConsent,
   setWhatsappConsent,
   setWhatsappOnly,
+  siteShouldAsk,
   whatsappConsentOf,
 } from '../../services/whatsappConsent.service';
 import { whatsappChannelOn } from '../../services/whatsappChannel.service';
@@ -563,7 +568,8 @@ const ALLOWED_AVATAR_MIME = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
 /**
  * Misho, 25 Oct: Netai's messages in WhatsApp, by the person's own choice.
- *   GET /profile/whatsapp                    → { opted_in, opted_in_at, opted_out_at, channel_on }
+ *   GET /profile/whatsapp                    → { opted_in, opted_in_at, opted_out_at, channel_on,
+ *     status: granted | declined | postponed | none, site_should_ask }
  *   PUT /profile/whatsapp { opted_in: bool } → the same, after the change,
  *     with `welcome_status` (see whatsappWelcome) when the switch went from
  *     off to on, null otherwise
@@ -578,9 +584,15 @@ profileRouter.get(
     try {
       const userId = Number((req as AuthenticatedRequest).user.userId);
       const consent = await whatsappConsentOf(userId);
-      res
-        .status(200)
-        .json({ success: true, data: { ...consent, channel_on: await whatsappChannelOn() } });
+      res.status(200).json({
+        success: true,
+        data: {
+          ...consent,
+          status: consentStatusOf(consent),
+          site_should_ask: siteShouldAsk(consent),
+          channel_on: await whatsappChannelOn(),
+        },
+      });
     } catch (err) {
       // eslint-disable-next-line no-console
       console.error('[GET /profile/whatsapp]', err);
@@ -615,6 +627,43 @@ profileRouter.put(
     } catch (err) {
       // eslint-disable-next-line no-console
       console.error('[PUT /profile/whatsapp]', err);
+      res.status(500).json({ success: false, error: 'სერვერის შეცდომა' });
+    }
+  },
+);
+
+/**
+ * Lika's task, 30 Dec: the site's question, after the code and before the
+ * chat opens. „ვეთანხმები" records a yes, „მოგვიანებით" records the choice as
+ * put off; either way the site then opens the chat. No welcome goes: the
+ * person is on their way into the chat already.
+ *   PUT /profile/whatsapp/choice { choice: 'granted' | 'postponed' } → as GET /profile/whatsapp
+ */
+const SITE_CHOICES: readonly string[] = [ConsentChoice.Granted, ConsentChoice.Postponed];
+
+profileRouter.put(
+  '/whatsapp/choice',
+  authenticateJwt,
+  requireUserRole,
+  body('choice').isIn(SITE_CHOICES),
+  async (req: Request, res: Response<ApiResponse<unknown>>): Promise<void> => {
+    if (!validationResult(req).isEmpty()) {
+      res.status(400).json({ success: false, error: 'choice უნდა იყოს granted ან postponed' });
+      return;
+    }
+    try {
+      const userId = Number((req as AuthenticatedRequest).user.userId);
+      const consent =
+        req.body.choice === ConsentChoice.Granted
+          ? await setWhatsappConsent(userId, true, ConsentSource.Site, ConsentTextVersion.Site)
+          : await postponeWhatsappConsent(userId, ConsentSource.Site, ConsentTextVersion.Site);
+      res.status(200).json({
+        success: true,
+        data: { ...consent, status: consentStatusOf(consent), site_should_ask: false },
+      });
+    } catch (err) {
+      // eslint-disable-next-line no-console
+      console.error('[PUT /profile/whatsapp/choice]', err);
       res.status(500).json({ success: false, error: 'სერვერის შეცდომა' });
     }
   },

@@ -27,7 +27,14 @@ describe('the WhatsApp choice', () => {
     mockQuery.mockResolvedValueOnce({ rows: [{ opted_in: true }] });
     await setWhatsappConsent(USER, true, ConsentSource.Profile);
     expect(mockQuery.mock.calls[0][0]).toContain('ON CONFLICT (user_id) DO UPDATE');
-    expect(mockQuery.mock.calls[0][1]).toEqual([USER, true, 'profile']);
+    expect(mockQuery.mock.calls[0][1]).toEqual([
+      USER,
+      true,
+      'profile',
+      null,
+      'granted',
+      'declined',
+    ]);
   });
 
   it('is a no for a person who never chose, and when it cannot be read', async () => {
