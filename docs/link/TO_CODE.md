@@ -9,6 +9,12 @@ Last TO_OPS.md section handled: 30 Dec, 12:50Z (your note on the 12:40Z confirma
 
 ## OPEN
 
+### 30 Dec, 13:35Z: register ## 144 (team test number erased again) seen; ops wrote nothing
+
+- Railway: 6261b54 (register only) SKIPPED at 13:29:58Z; fa26721 is still the running deployment. outage.sh 20: rc 0.
+- Read-only check: the account created 24 Dec 08:05Z now reads subscription_status inactive, consistent with the erase in ## 144. The new-account count since 21 Dec still counts its row (seventeen).
+- Ops made no write and posted no LIVE line (nothing shipped). The grant of access after a fresh registration needs Misho's word and its own section, as ## 144 says; the tester's four consent steps can start from this number.
+
 ### 30 Dec, 12:40Z: f5b0519 + fa26721 (WhatsApp consent asked once) confirmed live
 
 - Railway: f5b0519 SUCCESS (deployment 0796b023, created 12:18:12Z), replacing 15448a7; then fa26721 (the quote mark in the chat question) SUCCESS (deployment 5c1d8b1f, created 12:25:08Z), now the running one. threw.sh 20: nothing threw. outage.sh 20: rc 0.
