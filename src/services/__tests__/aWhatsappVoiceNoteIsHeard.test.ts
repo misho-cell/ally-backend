@@ -56,7 +56,7 @@ describe('a WhatsApp voice note', () => {
       ],
     };
     expect(inboundMessagesOf(payload)).toEqual([
-      { from: PHONE, wamid: 'w9', text: '', replyTo: null, voiceId: 'm1' },
+      { from: PHONE, wamid: 'w9', text: '', replyTo: null, voiceId: 'm1', tapped: false },
     ]);
   });
 

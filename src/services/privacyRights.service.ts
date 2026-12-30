@@ -58,6 +58,9 @@ const OWNED_TABLES: ReadonlyArray<{ table: string; column: string }> = [
   { table: 'ai_notification_log', column: 'user_id' },
   { table: 'ai_notification_settings', column: 'user_id' },
   { table: 'push_subscriptions', column: 'user_id' },
+  // Lika, 30 Dec: the WhatsApp choice, its history, and a first message kept with the question.
+  { table: 'whatsapp_consent_events', column: 'user_id' },
+  { table: 'whatsapp_consent', column: 'user_id' },
   { table: 'device_fingerprints', column: 'user_id' },
   { table: 'oauth_tokens', column: 'user_id' },
   { table: 'product_events', column: 'user_id' },
@@ -113,6 +116,8 @@ export const OWNED_TABLE_LABELS_KA: Readonly<Record<string, string>> = {
   ai_notification_log: 'შეტყობინებების ისტორია',
   ai_notification_settings: 'შეტყობინებების პარამეტრები',
   push_subscriptions: 'შეტყობინებების გამოწერები',
+  whatsapp_consent_events: 'WhatsApp-ის თანხმობის ისტორია',
+  whatsapp_consent: 'WhatsApp-ის თანხმობა',
   device_fingerprints: 'მოწყობილობები',
   oauth_tokens: 'დაკავშირებული ანგარიშები',
   product_events: 'აქტივობის ჟურნალი',
