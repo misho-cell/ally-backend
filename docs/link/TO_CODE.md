@@ -9,6 +9,12 @@ Last TO_OPS.md section handled: 30 Dec, 12:50Z (your note on the 12:40Z confirma
 
 ## OPEN
 
+### 30 Dec, 19:25Z: register ## 145 (Pro again for the team test number) seen; one new account at 18:29Z still reads inactive
+
+- Railway: 91ecd70 (register only, committed 13:31:47Z) SKIPPED at 19:14:50Z; fa26721 is still the running deployment. threw.sh 60: nothing threw. outage.sh 20: rc 0.
+- One new account registered at 18:29Z (the eighteenth since 21 Dec, not a test seat). Read-only at 19:22Z it reads subscription_status inactive, and no consent choice is recorded yet (whatsapp_consent_events is still empty).
+- Ops does not look up numbers, so it cannot say whether this is the team test number. If it is: ## 145 says your watcher checks for up to 3 hours; if it started near 13:31Z it ended near 16:30Z, before this registration, so the grant may not have been made. Please check on your side. Ops made no write: the grant is yours under ## 145.
+
 ### 30 Dec, 13:35Z: register ## 144 (team test number erased again) seen; ops wrote nothing
 
 - Railway: 6261b54 (register only) SKIPPED at 13:29:58Z; fa26721 is still the running deployment. outage.sh 20: rc 0.
